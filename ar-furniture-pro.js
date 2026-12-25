@@ -33,34 +33,20 @@ function getSharedPBRTextures(THREE) {
     return tex;
   };
 
-  // 1) Tejido Bouclé / Lino Fotorrealista (Color neutro multiplicativo + Bump)
-  const fabricMap = mkTex(256, 3, 3, true, (ctx, N) => {
-    const rand = makeSeededRand(1041);
-    ctx.fillStyle = '#f2efe9';
-    ctx.fillRect(0, 0, N, N);
-    // Trama horizontal y vertical entrelazada
-    for (let y = 0; y < N; y += 3) {
-      const a = 0.04 + rand() * 0.06;
-      ctx.fillStyle = `rgba(120,108,94,${a.toFixed(3)})`;
-      ctx.fillRect(0, y, N, 1);
-      ctx.fillStyle = `rgba(255,255,255,${(a * 0.9).toFixed(3)})`;
-      ctx.fillRect(0, y + 1, N, 1);
-    }
-    for (let x = 0; x < N; x += 3) {
-      const a = 0.04 + rand() * 0.06;
-      ctx.fillStyle = `rgba(115,103,90,${a.toFixed(3)})`;
-      ctx.fillRect(x, 0, 1, N);
-    }
-    // Micro-fibras naturales
-    for (let i = 0; i < 1600; i++) {
-      const x = rand() * N;
-      const y = rand() * N;
-      ctx.fillStyle = rand() > 0.5 ? 'rgba(255,255,255,0.12)' : 'rgba(90,80,70,0.09)';
-      ctx.fillRect(x, y, 2, 1.5);
-    }
-  });
+  const loadSharedPhoto = (url, repX, repY) => {
+    const tex = new THREE.TextureLoader().load(url);
+    tex.wrapS = THREE.RepeatWrapping;
+    tex.wrapT = THREE.RepeatWrapping;
+    tex.repeat.set(repX, repY);
+    tex.anisotropy = 8;
+    if (THREE.SRGBColorSpace) tex.colorSpace = THREE.SRGBColorSpace;
+    return tex;
+  };
 
-  const fabricBump = mkTex(256, 4, 4, false, (ctx, N) => {
+  // 1) Tejido Bouclé / Lino Fotorrealista 1024x1024 + Bump 512x512
+  const fabricMap = loadSharedPhoto('./tex-lino-boucle-miami.webp?v=1', 3, 3);
+
+  const fabricBump = mkTex(512, 4, 4, false, (ctx, N) => {
     const rand = makeSeededRand(2042);
     ctx.fillStyle = '#808080';
     ctx.fillRect(0, 0, N, N);
@@ -74,29 +60,8 @@ function getSharedPBRTextures(THREE) {
     }
   });
 
-  // 2) Veta de Madera Natural Nogal/Roble (Color neutro multiplicativo + Bump)
-  const woodMap = mkTex(256, 2, 2, true, (ctx, N) => {
-    const rand = makeSeededRand(3073);
-    ctx.fillStyle = '#ebe4da';
-    ctx.fillRect(0, 0, N, N);
-    for (let y = 0; y < N; y++) {
-      const wave = Math.sin(y * 0.14) * 8 + Math.sin(y * 0.43) * 3;
-      const shade = 224 + Math.sin((y + wave) * 0.35) * 18 + (rand() - 0.5) * 10;
-      const r = Math.min(255, Math.max(150, shade));
-      const g = Math.min(250, Math.max(140, shade - 7));
-      const b = Math.min(242, Math.max(128, shade - 16));
-      ctx.fillStyle = `rgb(${r | 0},${g | 0},${b | 0})`;
-      ctx.fillRect(0, y, N, 1);
-    }
-    // Poros sutiles de madera
-    for (let i = 0; i < 420; i++) {
-      const x = rand() * N;
-      const y = rand() * N;
-      const w = 10 + rand() * 34;
-      ctx.fillStyle = 'rgba(70,48,30,0.11)';
-      ctx.fillRect(x, y, w, 1);
-    }
-  });
+  // 2) Veta de Madera Natural Nogal/Roble 1024x1024 + Bump
+  const woodMap = loadSharedPhoto('./tex-melamina-madera-18mm.webp?v=1', 2, 2);
 
   const woodBump = mkTex(256, 2, 2, false, (ctx, N) => {
     const rand = makeSeededRand(4084);

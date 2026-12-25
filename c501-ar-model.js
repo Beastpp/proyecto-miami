@@ -228,9 +228,9 @@ function buildTextures(THREE) {
     ivoryTileMap: loadPhotoTex('./tex-ceramico-marfil-60x60.jpg?v=1'),
     grassMap: loadPhotoTex('./tex-pasto-natural-miami.jpg?v=1'),
     rugMap: toTex(rugSpec),
-    subwayMap: toTex(subwaySpec),
-    bathWallMap: toTex(bathTile30x60Spec),
-    woodMelMap: toTex(woodMelSpec),
+    subwayMap: loadPhotoTex('./tex-enchape-ladrillo-107x27.webp?v=1'),
+    bathWallMap: loadPhotoTex('./tex-enchape-bano-30x60.webp?v=1'),
+    woodMelMap: loadPhotoTex('./tex-melamina-madera-18mm.webp?v=1'),
   };
 }
 
