@@ -814,6 +814,7 @@ export function createD101FlatModel(THREE) {
   addWall(wallsGroup, 15.27, 15.52, 0.00, 0.37);   // Jamba Norte puerta principal / foyer
   addWall(wallsGroup, 15.27, 15.52, 3.55, 6.58);   // Este Sala-Comedor (deja vano puerta 2.67..3.55)
   addDoor(wallsGroup, 15.27, 3.55, 0.88, Math.PI, 2.08, true); // Puerta Principal Cedro (bisagra Sur)
+  addWall(wallsGroup, 15.27, 15.52, 2.67, 3.55, WALL_H - 2.08, 2.08); // Dintel solido sobre puerta principal
   // Cierre neutro hall exterior detras de puerta principal (sin cielo azul)
   addWall(wallsGroup, 15.52, 16.20, 2.67, 2.79);
   addWall(wallsGroup, 15.52, 16.20, 3.43, 3.55);
@@ -821,7 +822,7 @@ export function createD101FlatModel(THREE) {
   addFloorBox(level1Group, 15.52, 16.08, 0.00, 0.014, 2.79, 3.43, mats.greyTile, 2.40, 2.40);
 
   // Ala Ascensor Directo + Foyer (x = 15.52..19.32, z = 0.12..2.67)
-  addWindowSegment(wallsGroup, 15.52, 17.02, 0.12, 0.37, 0.85, WALL_H, 2); // Ventana Norte Foyer
+  addWindowSegment(wallsGroup, 15.52, 17.02, 0.12, 0.37, 0.04, WALL_H, 2, true); // Mampara piso-techo Foyer
   addWall(wallsGroup, 15.27, 19.32, 2.42, 2.67);   // Muro Sur Foyer + Ascensor
   addWall(wallsGroup, 17.02, 19.32, 0.12, 0.37);   // Muro Norte Ascensor
   addWall(wallsGroup, 19.07, 19.32, 0.12, 2.67);   // Muro Este Ascensor
