@@ -809,7 +809,12 @@ export function createD101FlatModel(THREE) {
   addWall(wallsGroup, 2.30, 2.55, 5.58, 8.40);    // Oeste Sala-Comedor (deja vano puerta 4.70..5.58)
   addWall(wallsGroup, 2.30, 16.91, 8.20, 8.40);   // Sur total (0.20 m)
   addWall(wallsGroup, 16.76, 16.91, 2.15, 8.40);  // Este total
-  addDoor(wallsGroup, 2.55, 4.70, 0.88, 0, 2.08, true); // Puerta Principal Cedro
+  addDoor(wallsGroup, 2.55, 5.58, 0.88, 0, 2.08, true); // Puerta Principal Cedro (bisagra Sur)
+  // Cierre neutro hall exterior detras de puerta principal (sin cielo azul)
+  addWall(wallsGroup, 1.80, 2.30, 4.70, 4.82);
+  addWall(wallsGroup, 1.80, 2.30, 5.46, 5.58);
+  addWall(wallsGroup, 1.80, 1.92, 4.70, 5.58);
+  addFloorBox(level1Group, 1.92, 2.30, 0.00, 0.014, 4.82, 5.46, mats.greyTile, 2.40, 2.40);
 
   // Ala Ascensor Directo Oeste (x = 0.00..2.30, z = 2.15..4.70)
   addWall(wallsGroup, 0.00, 2.30, 2.15, 2.40);    // Norte Ascensor
@@ -859,7 +864,7 @@ export function createD101FlatModel(THREE) {
   addWall(wallsGroup, 11.12, 11.24, 4.48, 5.08); // Oeste tramo Norte (vano puerta 5.08..5.72)
   addWall(wallsGroup, 11.12, 11.90, 5.72, 6.50); // Ducto solido SW Bano 2
   addWall(wallsGroup, 11.90, 13.44, 6.38, 6.50); // Sur Bano 2 CERRADO
-  addDoor(wallsGroup, 11.24, 5.10, 0.64, 0);     // Abre 90° hacia adentro
+  addDoor(wallsGroup, 11.24, 5.72, 0.64, 0);     // Abre 90° hacia adentro a lo largo del muro del ducto
 
   // Divisor Dorm 2 | Dorm 1 (termina en z=7.30 dejando vano puerta Dorm 1 7.30..8.20)
   addWall(wallsGroup, 13.44, 13.56, 2.27, 7.30);
@@ -881,7 +886,7 @@ export function createD101FlatModel(THREE) {
   // Bano 2 (ovalin izq y inodoro der contra muro Norte z=4.48; ducha SE)
   addDetailedVanity(furnitureGroup, 11.82, 4.72, 0.56, 0, false);
   addDetailedToilet(furnitureGroup, 12.78, 4.82, 0);
-  addDetailedShowerX(furnitureGroup, 12.50, 5.72, 6.38, 13.42, 6.05);
+  addDetailedShowerZ(furnitureGroup, 5.72, 11.90, 13.44, 12.67, 6.36);
   // Bano 1 (ovalin izq, inodoro centro en muro Norte z=6.40; ducha derecha 15.96..16.76)
   addDetailedVanity(furnitureGroup, 15.22, 6.64, 0.56, 0, false);
   addDetailedToilet(furnitureGroup, 15.78, 6.74, 0);
@@ -902,7 +907,7 @@ export function createD101FlatModel(THREE) {
 
   // Sala-Comedor + Dormitorios
   addBox(furnitureGroup, 3.15, 5.55, 0.015, 0.024, 3.30, 5.60, mats.rug);
-  addDetailedSofa(furnitureGroup, 4.32, 2.85, 2.10, 0.86, 0, mats.oakWood, mats.fabricCream);
+  addDetailedSofa(furnitureGroup, 4.32, 2.85, 2.10, 0.86, Math.PI, mats.oakWood, mats.fabricCream);
   addDetailedCoffeeTable(furnitureGroup, 4.32, 4.05, 0.28, 0.52, 0.36);
   addDetailedTVConsole(furnitureGroup, 5.96, 4.05, 1.55, -Math.PI / 2);
   addDetailedDiningTable(furnitureGroup, 4.32, 6.85, 0.56, true);
@@ -910,8 +915,8 @@ export function createD101FlatModel(THREE) {
   addDetailedDiningChair(furnitureGroup, 4.78, 6.39,  Math.PI * 0.75);
   addDetailedDiningChair(furnitureGroup, 3.86, 7.31, -Math.PI * 0.25);
   addDetailedDiningChair(furnitureGroup, 4.78, 7.31,  Math.PI * 0.25);
-  addDetailedBed(furnitureGroup, 9.75, 3.25, 1.05, 1.92, 0, "left");
-  addDetailedBed(furnitureGroup, 12.25, 3.25, 1.05, 1.92, 0, "right");
+  addDetailedBed(furnitureGroup, 9.64, 3.35, 1.05, 1.92, -Math.PI / 2, "right");
+  addDetailedBed(furnitureGroup, 12.45, 3.20, 1.05, 1.92, Math.PI / 2, "left");
   addDetailedBed(furnitureGroup, 15.65, 4.15, 1.62, 2.02, Math.PI / 2, "both");
 
   // Zocalos 100% pegados a muro (SPC 0.07m / Ceramico 0.10m)

@@ -812,6 +812,34 @@
       sala: 90, cocina: 90, dormitorio: 90, bano: 180,
       terraza: 90, estar: 0, lavanderia: 0, bv: 270,
     },
+    'D-101': {
+      terraza: 0, sala: 0, cocina: 0, dormitorio: 0, bano: 0, dorm2: 0, bano2: 0,
+    },
+    'D-102': {
+      terraza: 0, sala: 0, cocina: 0, banovis: 0, bv: 0, dormitorio: 0, bano: 0, dorm2: 0, bano2: 0, dorm3: 0,
+    },
+    'D-201': {
+      sala: 0, cocina: 0, banovis: 0, bv: 0, dormitorio: 0, bano: 0, dorm2: 0, bano2: 0, dorm3: 0,
+    },
+    'D-301': {
+      sala: 0, cocina: 0, banovis: 0, bv: 0, dormitorio: 0, bano: 0, dorm2: 0, bano2: 0, dorm3: 0,
+    },
+    'D-401': {
+      sala: 0, cocina: 0, banovis: 0, bv: 0, dormitorio: 0, bano: 0, dorm2: 0, bano2: 0, dorm3: 0,
+    },
+    'D-202': {
+      sala: 0, cocina: 0, banovis: 0, bv: 0, dormitorio: 0, bano: 0, dorm2: 0, bano2: 0, dorm3: 0,
+    },
+    'D-302': {
+      sala: 0, cocina: 0, banovis: 0, bv: 0, dormitorio: 0, bano: 0, dorm2: 0, bano2: 0, dorm3: 0,
+    },
+    'D-402': {
+      sala: 0, cocina: 0, banovis: 0, bv: 0, dormitorio: 0, bano: 0, dorm2: 0, bano2: 0, dorm3: 0,
+    },
+    'D-502': {
+      sala: 0, cocina: 0, banovis: 0, bv: 0, dormitorio: 0, bano: 0, dorm2: 0, bano2: 0, dorm3: 0,
+      terraza: 0, estar: 0, bano_azotea: 0, lavanderia: 0,
+    },
   };
 
   // Rotación horaria adicional cuando el minimapa está en modo Plano Comercial vs Plano Acotado

@@ -813,7 +813,12 @@ export function createD101FlatModel(THREE) {
   addWall(wallsGroup, 0.00, 15.52, 6.38, 6.58);    // Sur bloque principal
   addWall(wallsGroup, 15.27, 15.52, 0.00, 0.37);   // Jamba Norte puerta principal / foyer
   addWall(wallsGroup, 15.27, 15.52, 3.55, 6.58);   // Este Sala-Comedor (deja vano puerta 2.67..3.55)
-  addDoor(wallsGroup, 15.27, 2.67, 0.88, Math.PI, 2.08, true); // Puerta Principal Cedro
+  addDoor(wallsGroup, 15.27, 3.55, 0.88, Math.PI, 2.08, true); // Puerta Principal Cedro (bisagra Sur)
+  // Cierre neutro hall exterior detras de puerta principal (sin cielo azul)
+  addWall(wallsGroup, 15.52, 16.20, 2.67, 2.79);
+  addWall(wallsGroup, 15.52, 16.20, 3.43, 3.55);
+  addWall(wallsGroup, 16.08, 16.20, 2.67, 3.55);
+  addFloorBox(level1Group, 15.52, 16.08, 0.00, 0.014, 2.79, 3.43, mats.greyTile, 2.40, 2.40);
 
   // Ala Ascensor Directo + Foyer (x = 15.52..19.32, z = 0.12..2.67)
   addWindowSegment(wallsGroup, 15.52, 17.02, 0.12, 0.37, 0.85, WALL_H, 2); // Ventana Norte Foyer
@@ -866,7 +871,7 @@ export function createD101FlatModel(THREE) {
   addWall(wallsGroup, 5.33, 5.45, 4.44, 5.26);     // Este Bano 2 tramo Sur (deja vano puerta 3.72..4.44)
   addWall(wallsGroup, 3.35, 5.33, 5.14, 5.26);     // Sur Bano 2 CERRADO
   addWall(wallsGroup, 4.55, 5.33, 4.35, 5.14);     // Ducto solido SE Bano 2
-  addDoor(wallsGroup, 5.33, 3.74, 0.68, Math.PI);  // Abre 90° hacia adentro contra muro Norte
+  addDoor(wallsGroup, 5.33, 4.35, 0.68, Math.PI);  // Abre 90° hacia adentro a lo largo del muro del ducto
 
   // Divisor Dorm 2 | Dorm 1 (x = 3.35..3.47)
   addWall(wallsGroup, 3.35, 3.47, 0.12, 5.48);     // Termina en z=5.48 (deja vano puerta Dorm 1 5.48..6.38)
@@ -889,7 +894,7 @@ export function createD101FlatModel(THREE) {
   // Bano 2 (inodoro izq y ovalin der contra muro Norte z=3.12; ducha abajo-izq 3.47..4.55)
   addDetailedToilet(furnitureGroup, 3.92, 3.46, 0);
   addDetailedVanity(furnitureGroup, 4.78, 3.36, 0.56, 0, false);
-  addDetailedShowerX(furnitureGroup, 4.55, 4.35, 5.14, 3.48, 4.74);
+  addDetailedShowerZ(furnitureGroup, 4.35, 3.47, 4.55, 3.95, 5.12);
   // Bano 1 (ducha izq 0.15..1.00, inodoro centro y ovalin der en muro Norte z=5.08)
   addDetailedShowerX(furnitureGroup, 1.00, 5.09, 6.37, 0.16, 5.72);
   addDetailedToilet(furnitureGroup, 1.40, 5.42, 0);
@@ -910,10 +915,10 @@ export function createD101FlatModel(THREE) {
 
   // Dormitorios + Sala-Comedor
   addDetailedBed(furnitureGroup, 1.45, 2.65, 1.62, 2.02, -Math.PI / 2, "both");
-  addDetailedBed(furnitureGroup, 4.86, 1.25, 1.05, 1.92, 0, "left");
-  addDetailedBed(furnitureGroup, 7.72, 1.25, 1.05, 1.92, 0, "right");
+  addDetailedBed(furnitureGroup, 4.46, 1.20, 1.05, 1.92, -Math.PI / 2, "right");
+  addDetailedBed(furnitureGroup, 8.08, 1.20, 1.05, 1.92, Math.PI / 2, "left");
   addBox(furnitureGroup, 12.15, 14.55, 0.015, 0.024, 1.35, 3.65, mats.rug);
-  addDetailedSofa(furnitureGroup, 13.35, 0.92, 2.10, 0.86, 0, mats.oakWood, mats.fabricCream);
+  addDetailedSofa(furnitureGroup, 13.35, 0.92, 2.10, 0.86, Math.PI, mats.oakWood, mats.fabricCream);
   addDetailedCoffeeTable(furnitureGroup, 13.35, 2.15, 0.28, 0.52, 0.36);
   addDetailedTVConsole(furnitureGroup, 11.78, 2.15, 1.55, Math.PI / 2);
   addDetailedDiningTable(furnitureGroup, 13.35, 4.85, 0.56, true);
