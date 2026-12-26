@@ -766,6 +766,19 @@
   // Cono radar 360° (triangulito de ángulo de visión) calibrado 1:1 con cada plano acotado/comercial
   // Convención CSS rotate(deg) sobre plano 2D: 0° = Arriba (Norte/-Z), 90° = Derecha (Este/+X Parque), 180° = Abajo (Sur/+Z), 270° = Izquierda (Oeste/-X Calle)
   var ROOM_BASE_YAW_ACOTADO = {
+    'C-501': { sala: 0, cocina: 0, estudio: 0, dormitorio: 0, bano: 0, estar: 0, terraza: 0, bano2: 0, lavanderia: 0 },
+    'C-204': { sala: 0, cocina: 0, dormitorio: 0, bano: 0 },
+    'C-304': { sala: 0, cocina: 0, dormitorio: 0, bano: 0 },
+    'C-404': { sala: 0, cocina: 0, dormitorio: 0, bano: 0 },
+    'C-205': { sala: 0, cocina: 0, lavanderia: 0, dormitorio: 0, bano: 0 },
+    'C-305': { sala: 0, cocina: 0, lavanderia: 0, dormitorio: 0, bano: 0 },
+    'C-405': { sala: 0, cocina: 0, lavanderia: 0, dormitorio: 0, bano: 0 },
+    'C-206': { sala: 0, cocina: 0, dormitorio: 0, bano: 0 },
+    'C-306': { sala: 0, cocina: 0, dormitorio: 0, bano: 0 },
+    'C-406': { sala: 0, cocina: 0, dormitorio: 0, bano: 0 },
+    'B-201': { sala: 0, cocina: 0, dormitorio: 0, bano: 0, bv: 0 },
+    'B-301': { sala: 0, cocina: 0, dormitorio: 0, bano: 0, bv: 0 },
+    'B-401': { sala: 0, cocina: 0, dormitorio: 0, bano: 0, bv: 0 },
     'P1-A': {
       lobby: 90, ascensores: 0, gimnasio: 270, coworking: 270,
       petspa: 270, sum: 0, piscina: 0, parrilla: 270, parque: 0,

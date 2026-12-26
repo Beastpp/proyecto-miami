@@ -1267,7 +1267,7 @@ export function createB204FlatModel(THREE) {
   addBox(furnitureGroup, 0.30, 3.05, 0.015, 0.024, 2.55, 5.15, mats.rug);
   addDetailedBed(furnitureGroup, 1.24, 3.85, 1.66, 2.04, -Math.PI / 2, "both");
 
-  addDetailedBed(furnitureGroup, 5.12, 4.80, 1.18, 1.94, -Math.PI / 2, "left");
+  addDetailedBed(furnitureGroup, 5.12, 4.80, 1.05, 1.90, -Math.PI / 2, "left");
   addDetailedBed(furnitureGroup, 8.50, 4.80, 1.18, 1.94, Math.PI / 2, "right");
 
   // =========================================================================

@@ -1084,7 +1084,7 @@ export function createB202FlatModel(THREE) {
   // 8. DORMITORIOS (CAMAS ACOLCHADAS REALISTAS 3D)
   // =========================================================================
   // Dormitorio 2 (cama 1.08 x 1.92 m, cabecera al Norte z=0.96, velador lado Este interior)
-  addDetailedBed(furnitureGroup, 6.08, 2.04, 1.06, 1.92, Math.PI, "left");
+  addDetailedBed(furnitureGroup, 6.08, 2.04, 0.90, 1.90, Math.PI, "left");
 
   // Dormitorio Principal (Queen 1.56 x 1.96 m, cabecera al Este x=13.25, 2 veladores)
   addBox(furnitureGroup, 10.75, 13.05, 0.015, 0.024, 2.15, 4.65, mats.rug);

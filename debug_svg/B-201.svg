@@ -1,0 +1,22 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="380" height="371" viewBox="0 0 380 371" style="background:#0f172a;font-family:sans-serif">
+  <text x="36" y="22" fill="#f8fafc" font-size="14" font-weight="bold">B-201 (B-201/B-301/B-401) · 64.36 m² · PASS</text>
+  <text x="36" y="38" fill="#94a3b8" font-size="10">Norte 44° NE | Top: Norte / Vista Posterior (-Z) | MinimapOffset: 0°</text>
+  <g transform="translate(36,56)">
+    <line x1="0.0" y1="0.0" x2="307.8" y2="0.0" stroke="#e2e8f0" stroke-width="4" />
+    <line x1="307.8" y1="0.0" x2="307.8" y2="259.2" stroke="#e2e8f0" stroke-width="4" />
+    <line x1="307.8" y1="259.2" x2="0.0" y2="259.2" stroke="#e2e8f0" stroke-width="4" />
+    <line x1="0.0" y1="259.2" x2="0.0" y2="0.0" stroke="#e2e8f0" stroke-width="4" />
+    <rect x="9.5" y="9.5" width="186.2" height="121.6" fill="#334155" fill-opacity="0.45" stroke="#64748b" stroke-width="1" />
+    <text x="13.3" y="26.6" fill="#f1f5f9" font-size="9">sala (4.9×3.62)</text>
+    <rect x="9.5" y="144.4" width="144.0" height="99.9" fill="#334155" fill-opacity="0.45" stroke="#64748b" stroke-width="1" />
+    <text x="13.3" y="161.5" fill="#f1f5f9" font-size="9">cocina (3.79×2.63)</text>
+    <rect x="9.5" y="257.6" width="140.6" height="120.5" fill="#1e3a8a" fill-opacity="0.45" stroke="#64748b" stroke-width="1" />
+    <text x="13.3" y="274.7" fill="#f1f5f9" font-size="9">dormitorio (3.7×3.17)</text>
+    <rect x="13.3" y="282.3" width="30.8" height="36.1" fill="#eab308" fill-opacity="0.7" />
+    <text x="13.3" y="299.4" fill="#86efac" font-size="8">2P libre 182cm</text>
+    <rect x="159.6" y="257.6" width="103.7" height="54.3" fill="#0f766e" fill-opacity="0.45" stroke="#64748b" stroke-width="1" />
+    <text x="163.4" y="274.7" fill="#f1f5f9" font-size="9">bano (2.73×1.43)</text>
+    <rect x="9.5" y="391.4" width="53.2" height="53.2" fill="#0f766e" fill-opacity="0.45" stroke="#64748b" stroke-width="1" />
+    <text x="13.3" y="408.5" fill="#f1f5f9" font-size="9">bv (1.4×1.4)</text>
+  </g>
+</svg>

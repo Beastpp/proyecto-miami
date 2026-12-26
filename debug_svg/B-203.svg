@@ -1,0 +1,28 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="452" height="358" viewBox="0 0 452 358" style="background:#0f172a;font-family:sans-serif">
+  <text x="36" y="22" fill="#f8fafc" font-size="14" font-weight="bold">B-203 (B-203/B-303) · 82.60 m² · PASS</text>
+  <text x="36" y="38" fill="#94a3b8" font-size="10">Norte 44° NE | Top: Norte / Vista Posterior (-Z) | MinimapOffset: 0°</text>
+  <g transform="translate(36,56)">
+    <line x1="0.0" y1="0.0" x2="380.0" y2="0.0" stroke="#e2e8f0" stroke-width="4" />
+    <line x1="380.0" y1="0.0" x2="380.0" y2="245.9" stroke="#e2e8f0" stroke-width="4" />
+    <line x1="380.0" y1="245.9" x2="0.0" y2="245.9" stroke="#e2e8f0" stroke-width="4" />
+    <line x1="0.0" y1="245.9" x2="0.0" y2="0.0" stroke="#e2e8f0" stroke-width="4" />
+    <rect x="9.5" y="9.5" width="258.4" height="121.6" fill="#334155" fill-opacity="0.45" stroke="#64748b" stroke-width="1" />
+    <text x="13.3" y="26.6" fill="#f1f5f9" font-size="9">sala (6.8×3.27)</text>
+    <rect x="9.5" y="144.4" width="149.0" height="102.6" fill="#334155" fill-opacity="0.45" stroke="#64748b" stroke-width="1" />
+    <text x="13.3" y="161.5" fill="#f1f5f9" font-size="9">cocina (3.92×2.7)</text>
+    <rect x="168.0" y="144.4" width="58.9" height="53.6" fill="#0f766e" fill-opacity="0.45" stroke="#64748b" stroke-width="1" />
+    <text x="171.8" y="161.5" fill="#f1f5f9" font-size="9">bv (1.55×1.41)</text>
+    <rect x="9.5" y="260.3" width="137.6" height="106.8" fill="#1e3a8a" fill-opacity="0.45" stroke="#64748b" stroke-width="1" />
+    <text x="13.3" y="277.4" fill="#f1f5f9" font-size="9">dormitorio (3.62×2.81)</text>
+    <rect x="13.3" y="285.0" width="30.8" height="36.1" fill="#eab308" fill-opacity="0.7" />
+    <text x="13.3" y="302.1" fill="#86efac" font-size="8">2P libre 146cm</text>
+    <rect x="156.6" y="260.3" width="68.4" height="68.0" fill="#0f766e" fill-opacity="0.45" stroke="#64748b" stroke-width="1" />
+    <text x="160.4" y="277.4" fill="#f1f5f9" font-size="9">bano (1.8×1.79)</text>
+    <rect x="234.5" y="260.3" width="101.8" height="94.2" fill="#1e3a8a" fill-opacity="0.45" stroke="#64748b" stroke-width="1" />
+    <text x="238.3" y="277.4" fill="#f1f5f9" font-size="9">dorm2 (2.68×2.48)</text>
+    <rect x="238.3" y="285.0" width="30.8" height="36.1" fill="#eab308" fill-opacity="0.7" />
+    <text x="238.3" y="302.1" fill="#86efac" font-size="8">2P libre 113cm</text>
+    <rect x="9.5" y="380.4" width="68.4" height="68.0" fill="#0f766e" fill-opacity="0.45" stroke="#64748b" stroke-width="1" />
+    <text x="13.3" y="397.5" fill="#f1f5f9" font-size="9">bano2 (1.8×1.79)</text>
+  </g>
+</svg>

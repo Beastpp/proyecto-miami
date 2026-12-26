@@ -1,0 +1,20 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="346" height="355" viewBox="0 0 346 355" style="background:#0f172a;font-family:sans-serif">
+  <text x="36" y="22" fill="#f8fafc" font-size="14" font-weight="bold">C-206 (C-206/C-306/C-406) · 42.81 m² · PASS</text>
+  <text x="36" y="38" fill="#94a3b8" font-size="10">Norte 44° NE | Top: Oeste / Parque Privado (-X) | MinimapOffset: 90°</text>
+  <g transform="translate(36,56)">
+    <line x1="0.0" y1="0.0" x2="273.6" y2="0.0" stroke="#e2e8f0" stroke-width="4" />
+    <line x1="273.6" y1="0.0" x2="273.6" y2="243.2" stroke="#e2e8f0" stroke-width="4" />
+    <line x1="273.6" y1="243.2" x2="0.0" y2="243.2" stroke="#e2e8f0" stroke-width="4" />
+    <line x1="0.0" y1="243.2" x2="0.0" y2="0.0" stroke="#e2e8f0" stroke-width="4" />
+    <rect x="9.5" y="9.5" width="106.4" height="87.4" fill="#334155" fill-opacity="0.45" stroke="#64748b" stroke-width="1" />
+    <text x="13.3" y="26.6" fill="#f1f5f9" font-size="9">sala (2.8×2.3)</text>
+    <rect x="125.4" y="9.5" width="111.0" height="81.7" fill="#334155" fill-opacity="0.45" stroke="#64748b" stroke-width="1" />
+    <text x="129.2" y="26.6" fill="#f1f5f9" font-size="9">cocina (2.92×2.15)</text>
+    <rect x="9.5" y="110.2" width="149.0" height="102.6" fill="#1e3a8a" fill-opacity="0.45" stroke="#64748b" stroke-width="1" />
+    <text x="13.3" y="127.3" fill="#f1f5f9" font-size="9">dormitorio (3.92×2.7)</text>
+    <rect x="13.3" y="134.9" width="30.8" height="36.1" fill="#eab308" fill-opacity="0.7" />
+    <text x="13.3" y="152.0" fill="#86efac" font-size="8">2P libre 135cm</text>
+    <rect x="9.5" y="226.1" width="107.5" height="52.8" fill="#0f766e" fill-opacity="0.45" stroke="#64748b" stroke-width="1" />
+    <text x="13.3" y="243.2" fill="#f1f5f9" font-size="9">bano (2.83×1.39)</text>
+  </g>
+</svg>
