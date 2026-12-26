@@ -769,6 +769,32 @@ export function createB202FlatModel(THREE) {
     }
   }
 
+  
+  function addHornoNeo20FDV(parent, cx, cz, rotY = 0) {
+    // Horno a Gas Empotrado FDV Neo 2.0 GN (SAP 50533): 0.595 x 0.595 m + rejilla inferior h=0.10 m
+    const g = placeGroup(parent, cx, 0.02, cz, rotY);
+    addPart(g, new THREE.BoxGeometry(0.60, 0.86, 0.58), mats.blackFridge, 0, 0.43, 0);
+    // Rejilla ventilacion inferior h=0.10 m
+    addPart(g, new THREE.BoxGeometry(0.56, 0.10, 0.014), mats.darkFrame, 0, 0.08, 0.292);
+    // Franjas inox superior e inferior
+    addPart(g, new THREE.BoxGeometry(0.595, 0.045, 0.018), mats.inoxSatin, 0, 0.82, 0.294);
+    addPart(g, new THREE.BoxGeometry(0.595, 0.040, 0.018), mats.inoxSatin, 0, 0.18, 0.294);
+    // Panel central negro con 3 perillas
+    addPart(g, new THREE.BoxGeometry(0.595, 0.095, 0.018), mats.blackGlass, 0, 0.74, 0.294);
+    for (const kx of [-0.14, 0.0, 0.14]) {
+      addPart(g, new THREE.CylinderGeometry(0.018, 0.018, 0.022, 14), mats.chrome, kx, 0.74, 0.305, Math.PI / 2, 0, 0);
+    }
+    // Puerta cristal negro + tirador horizontal inox
+    addPart(g, new THREE.BoxGeometry(0.595, 0.46, 0.018), mats.blackGlass, 0, 0.44, 0.294);
+    addPart(g, new THREE.CylinderGeometry(0.010, 0.010, 0.48, 12), mats.inoxSatin, 0, 0.62, 0.322, 0, 0, Math.PI / 2);
+    return g;
+  }
+  function addTrioFDV(parent, cx, cz, wallX, wallZ, rotY = 0) {
+    addHornoNeo20FDV(parent, cx, cz, rotY);
+    addEncimeraGasFDV60(parent, cx, cz, 0.92, rotY);
+    addCampanaFDVClass60(parent, wallX, wallZ, 1.62, rotY);
+  }
+
   function addCampanaFDVClass60(parent, wallX, wallZ, yBottom, rotY = 0) {
     const g = placeGroup(parent, wallX, yBottom, wallZ, rotY);
     const shape = new THREE.Shape();
@@ -1022,7 +1048,8 @@ export function createB202FlatModel(THREE) {
   addEncimeraGasFDV60(furnitureGroup, 0.46, 4.35, 0.90, Math.PI / 2);
   addUpperCabinetRow(furnitureGroup, 0.16, 0.50, 3.50, 4.05, 1.56, WALL_H - 0.035, "+X", 1);
   addUpperCabinetRow(furnitureGroup, 0.16, 0.50, 4.05, 4.65, 1.70, WALL_H - 0.035, "+X", 2);
-  addCampanaFDVClass60(furnitureGroup, 0.16, 4.35, 1.56, Math.PI / 2);
+  addHornoNeo20FDV(furnitureGroup, 0.46, 4.35, Math.PI / 2);
+  addCampanaFDVClass60(furnitureGroup, 0.16, 4.35, 1.60, Math.PI / 2);
   addNichoMicroondas3D(furnitureGroup, 0.16, 0.52, 4.65, 5.26, 1.56, WALL_H - 0.035, "+X");
   addBox(furnitureGroup, 0.16, 0.44, 1.545, 1.56, 3.52, 4.03, mats.warmLed);
   addBox(furnitureGroup, 0.16, 0.44, 1.545, 1.56, 4.67, 5.24, mats.warmLed);

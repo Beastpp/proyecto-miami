@@ -910,6 +910,32 @@ export function createB204FlatModel(THREE) {
   // Campana Extractora Oficial MIAMI: FDV Class 60 (SAP 13446) — Acero inoxidable, instalación BAJO MUEBLE
   // Dimensiones reales Ficha Técnica: 140 mm alto × 600 mm ancho × 490 mm fondo (top 340 mm, labio frontal 40 mm)
   // Local: pared en z = 0, proyecta hacia +Z (rotY = 0 -> proyecta Sur +Z; rotY = +PI/2 -> proyecta Este +X)
+  
+  function addHornoNeo20FDV(parent, cx, cz, rotY = 0) {
+    // Horno a Gas Empotrado FDV Neo 2.0 GN (SAP 50533): 0.595 x 0.595 m + rejilla inferior h=0.10 m
+    const g = placeGroup(parent, cx, 0.02, cz, rotY);
+    addPart(g, new THREE.BoxGeometry(0.60, 0.86, 0.58), mats.blackFridge, 0, 0.43, 0);
+    // Rejilla ventilacion inferior h=0.10 m
+    addPart(g, new THREE.BoxGeometry(0.56, 0.10, 0.014), mats.darkFrame, 0, 0.08, 0.292);
+    // Franjas inox superior e inferior
+    addPart(g, new THREE.BoxGeometry(0.595, 0.045, 0.018), mats.inoxSatin, 0, 0.82, 0.294);
+    addPart(g, new THREE.BoxGeometry(0.595, 0.040, 0.018), mats.inoxSatin, 0, 0.18, 0.294);
+    // Panel central negro con 3 perillas
+    addPart(g, new THREE.BoxGeometry(0.595, 0.095, 0.018), mats.blackGlass, 0, 0.74, 0.294);
+    for (const kx of [-0.14, 0.0, 0.14]) {
+      addPart(g, new THREE.CylinderGeometry(0.018, 0.018, 0.022, 14), mats.chrome, kx, 0.74, 0.305, Math.PI / 2, 0, 0);
+    }
+    // Puerta cristal negro + tirador horizontal inox
+    addPart(g, new THREE.BoxGeometry(0.595, 0.46, 0.018), mats.blackGlass, 0, 0.44, 0.294);
+    addPart(g, new THREE.CylinderGeometry(0.010, 0.010, 0.48, 12), mats.inoxSatin, 0, 0.62, 0.322, 0, 0, Math.PI / 2);
+    return g;
+  }
+  function addTrioFDV(parent, cx, cz, wallX, wallZ, rotY = 0) {
+    addHornoNeo20FDV(parent, cx, cz, rotY);
+    addEncimeraGasFDV60(parent, cx, cz, 0.92, rotY);
+    addCampanaFDVClass60(parent, wallX, wallZ, 1.62, rotY);
+  }
+
   function addCampanaFDVClass60(parent, wallX, wallZ, yBottom, rotY = 0) {
     const g = placeGroup(parent, wallX, yBottom, wallZ, rotY);
     const shape = new THREE.Shape();
@@ -1179,7 +1205,8 @@ export function createB204FlatModel(THREE) {
   addUpperCabinetRow(furnitureGroup, 9.68, 10.02, 2.48, 3.13, 1.56, WALL_H - 0.035, "+X", 2);
   addUpperCabinetRow(furnitureGroup, 9.68, 10.02, 3.13, 3.73, 1.70, WALL_H - 0.035, "+X", 2); // Sobre Campana FDV Class 60
   addUpperCabinetRow(furnitureGroup, 9.68, 10.02, 3.73, 4.42, 1.56, WALL_H - 0.035, "+X", 2);
-  addCampanaFDVClass60(furnitureGroup, 9.68, 3.43, 1.56, Math.PI / 2);
+  addHornoNeo20FDV(furnitureGroup, 9.99, 3.43, Math.PI / 2);
+  addCampanaFDVClass60(furnitureGroup, 9.68, 3.43, 1.60, Math.PI / 2);
   addBox(furnitureGroup, 9.68, 9.96, 1.545, 1.56, 2.50, 3.12, mats.warmLed);
   addBox(furnitureGroup, 9.68, 9.96, 1.545, 1.56, 3.74, 4.40, mats.warmLed);
 
