@@ -822,7 +822,7 @@ export function createD101FlatModel(THREE) {
   addFloorBox(level1Group, 15.52, 16.08, 0.00, 0.014, 2.79, 3.43, mats.greyTile, 2.40, 2.40);
 
   // Ala Ascensor Directo + Foyer (x = 15.52..19.32, z = 0.12..2.67)
-  addWindowSegment(wallsGroup, 15.52, 17.02, 0.12, 0.37, 0.04, WALL_H, 2, true); // Mampara piso-techo Foyer
+  addWindowSegment(wallsGroup, 15.52, 17.02, 0.12, 0.37, 0.04, WALL_H, 2, false); // Ventanal Sistema Nova Foyer
   addWall(wallsGroup, 15.27, 19.32, 2.42, 2.67);   // Muro Sur Foyer + Ascensor
   addWall(wallsGroup, 17.02, 19.32, 0.12, 0.37);   // Muro Norte Ascensor
   addWall(wallsGroup, 19.07, 19.32, 0.12, 2.67);   // Muro Este Ascensor
@@ -834,7 +834,7 @@ export function createD101FlatModel(THREE) {
 
   // Fachada Norte (z = 0.00..0.12) — Ventanales piso-techo en bloques internos (CERO balcon/baranda)
   addWall(wallsGroup, 0.15, 0.30, 0.00, 0.12);
-  addWindowSegment(wallsGroup, 0.30, 3.10, 0.00, 0.12, 0.04, WALL_H, 3, true);   // Ventanal piso-techo Dorm 1
+  addWindowSegment(wallsGroup, 0.30, 3.10, 0.00, 0.12, 0.04, WALL_H, 3, false);   // Ventanal Sistema Nova Dorm 1
   addWall(wallsGroup, 3.10, 3.95, 0.00, 0.12);
   addWindowSegment(wallsGroup, 3.95, 5.55, 0.00, 0.12, 0.85, WALL_H, 2);         // Ventana Dorm 2
   addWall(wallsGroup, 5.55, 6.75, 0.00, 0.12);
@@ -842,7 +842,7 @@ export function createD101FlatModel(THREE) {
   addWall(wallsGroup, 8.35, 9.19, 0.00, 0.12);
   addCelosia(wallsGroup, 9.19, 11.49, 0.00, 0.12, 0.04, WALL_H);                 // Celosia Aluminio Lavanderia
   addWall(wallsGroup, 11.49, 11.61, 0.00, 0.12);
-  addWindowSegment(wallsGroup, 11.61, 13.85, 0.00, 0.12, 0.04, WALL_H, 3, true); // Ventanal piso-techo Sala
+  addWindowSegment(wallsGroup, 11.61, 13.85, 0.00, 0.12, 0.04, WALL_H, 3, false); // Ventanal Sistema Nova Sala
   addWall(wallsGroup, 13.85, 15.27, 0.00, 0.12);
 
   // =========================================================================

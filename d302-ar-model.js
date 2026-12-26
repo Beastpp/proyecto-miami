@@ -826,8 +826,8 @@ export function createD101FlatModel(THREE) {
   addBox(wallsGroup, 2.29, 2.31, 0.015, 2.15, 3.395, 3.405, mats.darkFrame);
 
   // Fachada Interior Norte (z = 2.15..2.27) — Ventanales piso-techo sin balcon saliente
-  addWindowSegment(wallsGroup, 2.30, 3.80, 2.15, 2.27, 0.85, WALL_H, 2);       // Ventana Foyer
-  addWindowSegment(wallsGroup, 3.80, 5.96, 2.15, 2.27, 0.04, WALL_H, 3, true); // Ventanal piso-techo Sala
+  addWindowSegment(wallsGroup, 2.30, 3.80, 2.15, 2.27, 0.04, WALL_H, 2, false); // Ventanal Sistema Nova Foyer
+  addWindowSegment(wallsGroup, 3.80, 5.96, 2.15, 2.27, 0.04, WALL_H, 3, false); // Ventanal Sistema Nova Sala
   addWall(wallsGroup, 5.96, 6.23, 2.15, 2.27);
   addCelosia(wallsGroup, 6.23, 8.53, 2.15, 2.27, 0.04, WALL_H);                // Celosia Lavanderia
   addWall(wallsGroup, 8.53, 8.65, 2.15, 2.27);
@@ -835,7 +835,7 @@ export function createD101FlatModel(THREE) {
   addWall(wallsGroup, 10.20, 11.12, 2.15, 2.27);
   addWindowSegment(wallsGroup, 11.12, 12.62, 2.15, 2.27, 0.85, WALL_H, 2);     // Ventana Dorm 2
   addWall(wallsGroup, 12.62, 13.86, 2.15, 2.27);
-  addWindowSegment(wallsGroup, 13.86, 16.46, 2.15, 2.27, 0.04, WALL_H, 3, true); // Ventanal piso-techo Dorm 1
+  addWindowSegment(wallsGroup, 13.86, 16.46, 2.15, 2.27, 0.04, WALL_H, 3, false); // Ventanal Sistema Nova Dorm 1
   addWall(wallsGroup, 16.46, 16.76, 2.15, 2.27);
 
   // =========================================================================
