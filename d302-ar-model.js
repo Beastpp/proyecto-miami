@@ -799,8 +799,8 @@ export function createD101FlatModel(THREE) {
   // Cocina-Lavanderia (Ceramico Marfil 60x60)
   addFloorBox(level1Group, 6.23, 8.53, 0.002, 0.016, 2.15, 6.52, mats.ivoryTile, 2.40, 2.40);
   // Bano Visita, Bano 2, Bano 1 (Porcelanato Gris 60x60)
-  addFloorBox(level1Group, 9.17, 10.43, 0.002, 0.016, 5.15, 6.65, mats.greyTile, 2.40, 2.40);
-  addFloorBox(level1Group, 11.24, 13.44, 0.002, 0.016, 4.48, 6.50, mats.greyTile, 2.40, 2.40);
+  addFloorBox(level1Group, 8.65, 10.43, 0.002, 0.016, 5.15, 6.65, mats.greyTile, 2.40, 2.40);
+  addFloorBox(level1Group, 11.90, 13.44, 0.002, 0.016, 4.48, 6.50, mats.greyTile, 2.40, 2.40);
   addFloorBox(level1Group, 14.91, 16.76, 0.002, 0.016, 6.40, 8.20, mats.greyTile, 2.40, 2.40);
 
   // =========================================================================
@@ -828,48 +828,53 @@ export function createD101FlatModel(THREE) {
   addBox(wallsGroup, 2.29, 2.31, 0.015, 2.15, 3.395, 3.405, mats.darkFrame);
 
   // Fachada Interior Norte (z = 2.15..2.27) — Ventanales piso-techo sin balcon saliente
-  addWindowSegment(wallsGroup, 2.30, 3.80, 2.15, 2.27, 0.04, WALL_H, 2, false); // Ventanal Sistema Nova Foyer
-  addWindowSegment(wallsGroup, 3.80, 5.96, 2.15, 2.27, 0.04, WALL_H, 3, false); // Ventanal Sistema Nova Sala
-  addWall(wallsGroup, 5.96, 6.23, 2.15, 2.27);
+  addWall(wallsGroup, 2.30, 2.85, 2.15, 2.27); // Mocheta solida Foyer junto al ascensor
+  addWindowSegment(wallsGroup, 2.85, 6.11, 2.15, 2.27, 0.04, WALL_H, 3, false); // Ventanal Sistema Nova Sala (3.41 m)
+  addWall(wallsGroup, 6.11, 6.23, 2.15, 2.27);
   addCelosia(wallsGroup, 6.23, 8.53, 2.15, 2.27, 0.04, WALL_H);                // Celosia Lavanderia
   addWall(wallsGroup, 8.53, 8.65, 2.15, 2.27);
   addWindowSegment(wallsGroup, 8.65, 10.20, 2.15, 2.27, 0.85, WALL_H, 2);      // Ventana Dorm 3
   addWall(wallsGroup, 10.20, 11.12, 2.15, 2.27);
   addWindowSegment(wallsGroup, 11.12, 12.62, 2.15, 2.27, 0.85, WALL_H, 2);     // Ventana Dorm 2
-  addWall(wallsGroup, 12.62, 13.86, 2.15, 2.27);
-  addWindowSegment(wallsGroup, 13.86, 16.46, 2.15, 2.27, 0.04, WALL_H, 3, false); // Ventanal Sistema Nova Dorm 1
-  addWall(wallsGroup, 16.46, 16.76, 2.15, 2.27);
+  addWall(wallsGroup, 12.62, 14.30, 2.15, 2.27); // Muro solido detras closet Dorm 1
+  addWindowSegment(wallsGroup, 14.30, 15.80, 2.15, 2.27, 0.04, WALL_H, 2, false); // Ventanal Sistema Nova Dorm 1
+  addWall(wallsGroup, 15.80, 16.76, 2.15, 2.27);
 
   // =========================================================================
   // 3. TABIQUES INTERIORES Y PUERTAS (1:1 ACOTADO D-202/D-302/D-402)
   // =========================================================================
-  // Cocina (6.23..8.53, z = 2.27..6.52)
-  addWall(wallsGroup, 6.11, 6.23, 2.27, 6.64); // Divisor Sala | Cocina
-  addWall(wallsGroup, 7.15, 8.53, 6.52, 6.64); // Sur Cocina (solo detras refri; vano puerta 6.23..7.15)
+  // Cocina (6.23..8.53, z = 2.27..6.52) — Puerta en muro SUR (z=6.52), muro OESTE 100% solido
+  addWall(wallsGroup, 6.11, 6.23, 2.27, 6.64); // Divisor Sala | Cocina continuo
+  addWall(wallsGroup, 7.15, 8.53, 6.52, 6.64); // Sur Cocina detras refri
+  addWall(wallsGroup, 6.23, 7.15, 6.52, 6.64, WALL_H - 2.08, 2.08); // Dintel puerta cocina
   addDoor(wallsGroup, 6.25, 6.52, 0.82, Math.PI / 2);
   addWall(wallsGroup, 8.53, 8.65, 2.27, 6.64); // Divisor Cocina | Dorm 3
 
-  // Bano Visita (9.17..10.43, z = 5.15..6.53) + Ducto (8.65..9.17)
+  // Bano Visita (8.65..10.43, z = 5.15..6.53) + Ducto corto NW (8.65..9.17, z = 5.15..5.88)
   addWall(wallsGroup, 8.65, 10.43, 5.03, 5.15); // Norte Bano Vis + Ducto
-  addWall(wallsGroup, 8.65, 9.17, 5.15, 6.65);  // Ducto Oeste Bano Vis
+  addWall(wallsGroup, 8.65, 9.17, 5.15, 5.88);  // Ducto corto NW Bano Vis (deja receso SW libre)
+  addWall(wallsGroup, 8.53, 8.65, 5.88, 6.65);  // Oeste receso SW Bano Vis
   addWall(wallsGroup, 10.43, 10.55, 5.03, 6.65);// Este Bano Vis
-  addWall(wallsGroup, 9.17, 9.72, 6.53, 6.65);  // Sur parcial Bano Vis (vano puerta 9.72..10.43)
-  addDoor(wallsGroup, 10.41, 6.53, 0.68, Math.PI / 2);
+  addWall(wallsGroup, 8.65, 9.65, 6.53, 6.65);  // Sur parcial Bano Vis (vano puerta 9.65..10.35)
+  addDoor(wallsGroup, 10.35, 6.53, 0.70, Math.PI / 2);
 
-  // Tabique Dorm 3 | Dorm 2 (termina en z=5.05 dejando Hall 100% libre)
+  // Tabique Dorm 3 | Dorm 2 + laterales closets (acotado 1:1)
   addWall(wallsGroup, 11.00, 11.12, 2.27, 5.05);
-  addDoor(wallsGroup, 10.98, 5.05, 0.78, Math.PI / 2);
-  addDoor(wallsGroup, 11.14, 5.05, 0.78, Math.PI / 2);
+  addWall(wallsGroup, 10.35, 10.47, 4.48, 5.05); // Lateral Este closet Dorm 3
+  addWall(wallsGroup, 11.78, 11.90, 3.81, 5.08); // Lateral Oeste closet Dorm 2 bajando a Bano 2
+  addDoor(wallsGroup, 10.98, 5.05, 0.53, Math.PI / 2);
+  addDoor(wallsGroup, 11.14, 5.05, 0.64, Math.PI / 2);
 
-  // Bano 2 (11.24..13.44, z = 4.48..6.38) + Ducto SW (11.12..11.90, z = 5.72..6.50)
-  addWall(wallsGroup, 11.12, 13.44, 4.36, 4.48); // Norte Bano 2
-  addWall(wallsGroup, 11.12, 11.24, 4.48, 5.08); // Oeste tramo Norte (vano puerta 5.08..5.72)
-  addWall(wallsGroup, 11.12, 11.90, 5.72, 6.50); // Ducto solido SW Bano 2
-  addWall(wallsGroup, 11.90, 13.44, 6.38, 6.50); // Sur Bano 2 CERRADO
-  addDoor(wallsGroup, 11.24, 5.72, 0.64, 0);     // Abre 90° hacia adentro a lo largo del muro del ducto
+  // Bano 2 (11.90..13.44, z = 4.48..6.38) + Ducto SW (11.78..12.35, z = 5.72..6.50)
+  addWall(wallsGroup, 11.78, 13.44, 4.36, 4.48); // Norte Bano 2
+  addWall(wallsGroup, 11.78, 11.90, 5.72, 6.50); // Oeste ducto Bano 2 (vano puerta 5.08..5.72)
+  addWall(wallsGroup, 11.90, 12.35, 5.72, 6.50); // Ducto solido SW Bano 2
+  addWall(wallsGroup, 12.35, 13.44, 6.38, 6.50); // Sur Bano 2 CERRADO
+  addDoor(wallsGroup, 11.90, 5.72, 0.64, 0);     // Puerta Bano 2
 
   // Divisor Dorm 2 | Dorm 1 (termina en z=7.30 dejando vano puerta Dorm 1 7.30..8.20)
   addWall(wallsGroup, 13.44, 13.56, 2.27, 7.30);
+  addWall(wallsGroup, 13.56, 14.15, 6.50, 6.62); // Tabique remate Sur closet Dorm 1
   addDoor(wallsGroup, 13.56, 8.18, 0.82, 0);
 
   // Bano 1 SE (14.91..16.76, z = 6.40..8.20)
@@ -877,22 +882,23 @@ export function createD101FlatModel(THREE) {
   addWall(wallsGroup, 14.79, 14.91, 6.28, 7.40); // Oeste tramo Norte (vano puerta 7.40..8.20)
   addDoor(wallsGroup, 14.91, 8.18, 0.76, 0);
 
-  // Closets piso a techo + Banos + Cocina + Mobiliario Pro
-  addBox(furnitureGroup, 13.56, 14.11, 0.015, 2.30, 2.27, 5.60, mats.closetWhite); // Closet Oeste Dorm 1
-  addBox(furnitureGroup, 11.12, 13.00, 0.015, 2.30, 3.81, 4.36, mats.closetWhite); // Closet Sur Dorm 2
-  addBox(furnitureGroup, 8.65, 10.55, 0.015, 2.30, 4.48, 5.03, mats.closetWhite);  // Closet Sur Dorm 3
+  // Closets piso a techo + Banos + Cocina + Mobiliario Pro (1:1 ACOTADO)
+  addBox(furnitureGroup, 13.56, 14.11, 0.015, 2.30, 2.27, 6.50, mats.closetWhite); // Closet Oeste corrido Dorm 1 hasta remate Sur
+  addBox(furnitureGroup, 11.90, 13.44, 0.015, 2.30, 3.81, 4.36, mats.closetWhite); // Closet Este Dorm 2 (puerta libre al Oeste!)
+  addBox(furnitureGroup, 8.65, 10.35, 0.015, 2.30, 4.48, 5.03, mats.closetWhite);  // Closet Sur Dorm 3
 
-  // Bano Visita (inodoro y ovalin contra muro Oeste x=9.17 mirando +X)
-  addDetailedToilet(furnitureGroup, 9.52, 5.52, Math.PI / 2);
-  addDetailedVanity(furnitureGroup, 9.45, 6.15, 0.52, Math.PI / 2, true);
+  // Bano Visita (ovalin en receso SW contra muro Oeste x=8.65; inodoro contra muro Norte z=5.15)
+  addDetailedVanity(furnitureGroup, 8.95, 6.22, 0.50, Math.PI / 2, true);
+  addDetailedToilet(furnitureGroup, 9.80, 5.48, 0);
   // Bano 2 (ovalin izq y inodoro der contra muro Norte z=4.48; ducha SE)
-  addDetailedVanity(furnitureGroup, 11.82, 4.72, 0.56, 0, false);
-  addDetailedToilet(furnitureGroup, 12.78, 4.82, 0);
-  addDetailedShowerZ(furnitureGroup, 5.72, 11.90, 13.44, 12.67, 6.36);
-  // Bano 1 (ovalin izq, inodoro centro en muro Norte z=6.40; ducha derecha 15.96..16.76)
-  addDetailedVanity(furnitureGroup, 15.22, 6.64, 0.56, 0, false);
-  addDetailedToilet(furnitureGroup, 15.78, 6.74, 0);
-  addDetailedShowerX(furnitureGroup, 15.98, 6.41, 8.19, 16.74, 7.30);
+  addDetailedVanity(furnitureGroup, 12.25, 4.72, 0.56, 0, false);
+  addDetailedToilet(furnitureGroup, 12.95, 4.82, 0);
+  addDetailedShowerZ(furnitureGroup, 5.72, 12.35, 13.44, 12.90, 6.36);
+  // Bano 1 (ovalin muro Norte izq, ducha esquina NE 15.96..16.76 x 6.40..7.35, inodoro muro Este abajo mirando -X)
+  addDetailedVanity(furnitureGroup, 15.32, 6.64, 0.56, 0, false);
+  addDetailedShowerX(furnitureGroup, 15.96, 6.41, 7.35, 16.74, 6.88);
+  addBox(furnitureGroup, 15.96, 16.76, 0.02, 2.00, 7.33, 7.36, mats.glass);
+  addDetailedToilet(furnitureGroup, 16.42, 7.78, -Math.PI / 2);
 
   // Lavanderia + Cocina (6.23..8.53, z = 2.27..6.52)
   addLavarropaAmazonas3D(furnitureGroup, 6.58, 2.55, Math.PI / 2);
