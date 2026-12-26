@@ -923,8 +923,8 @@ export function createD101FlatModel(THREE) {
   addDetailedDiningChair(furnitureGroup, 4.78, 6.39,  Math.PI * 0.75);
   addDetailedDiningChair(furnitureGroup, 3.86, 7.31, -Math.PI * 0.25);
   addDetailedDiningChair(furnitureGroup, 4.78, 7.31,  Math.PI * 0.25);
-  addDetailedBed(furnitureGroup, 9.64, 2.95, 1.05, 1.92, -Math.PI / 2, "right");
-  addDetailedBed(furnitureGroup, 12.44, 2.95, 1.05, 1.92, Math.PI / 2, "left");
+  addDetailedBed(furnitureGroup, 9.60, 2.78, 0.90, 1.88, -Math.PI / 2, "right");
+  addDetailedBed(furnitureGroup, 12.48, 2.78, 0.90, 1.88, Math.PI / 2, "left");
   addDetailedBed(furnitureGroup, 15.65, 4.15, 1.62, 2.02, Math.PI / 2, "both");
 
   // Zocalos 100% pegados a muro (SPC 0.07m / Ceramico 0.10m)
