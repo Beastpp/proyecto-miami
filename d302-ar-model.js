@@ -810,6 +810,8 @@ export function createD101FlatModel(THREE) {
   addWall(wallsGroup, 2.30, 16.91, 8.20, 8.40);   // Sur total (0.20 m)
   addWall(wallsGroup, 16.76, 16.91, 2.15, 8.40);  // Este total
   addDoor(wallsGroup, 2.55, 5.58, 0.88, 0, 2.08, true); // Puerta Principal Cedro (bisagra Sur)
+  addWall(wallsGroup, 2.30, 2.55, 4.70, 5.58, WALL_H - 2.08, 2.08); // Dintel puerta principal
+  addWall(wallsGroup, 2.05, 2.30, 2.85, 3.95, WALL_H - 2.15, 2.15); // Dintel ascensor
   // Cierre neutro hall exterior detras de puerta principal (sin cielo azul)
   addWall(wallsGroup, 1.80, 2.30, 4.70, 4.82);
   addWall(wallsGroup, 1.80, 2.30, 5.46, 5.58);
@@ -915,8 +917,8 @@ export function createD101FlatModel(THREE) {
   addDetailedDiningChair(furnitureGroup, 4.78, 6.39,  Math.PI * 0.75);
   addDetailedDiningChair(furnitureGroup, 3.86, 7.31, -Math.PI * 0.25);
   addDetailedDiningChair(furnitureGroup, 4.78, 7.31,  Math.PI * 0.25);
-  addDetailedBed(furnitureGroup, 9.64, 3.35, 1.05, 1.92, -Math.PI / 2, "right");
-  addDetailedBed(furnitureGroup, 12.45, 3.20, 1.05, 1.92, Math.PI / 2, "left");
+  addDetailedBed(furnitureGroup, 9.64, 2.95, 1.05, 1.92, -Math.PI / 2, "right");
+  addDetailedBed(furnitureGroup, 12.44, 2.95, 1.05, 1.92, Math.PI / 2, "left");
   addDetailedBed(furnitureGroup, 15.65, 4.15, 1.62, 2.02, Math.PI / 2, "both");
 
   // Zocalos 100% pegados a muro (SPC 0.07m / Ceramico 0.10m)
