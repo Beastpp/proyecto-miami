@@ -778,6 +778,8 @@ export function createD502DuplexModel(THREE) {
   addWall(level1Group, 2.05, 2.30, 0.00, 0.45);
   addWall(level1Group, 2.05, 2.30, 1.78, 2.25);
   addWall(level1Group, 2.05, 2.30, 3.18, 6.25); // Muro Oeste Sala (puerta Cedro 2.25..3.18)
+  addWall(level1Group, 2.05, 2.30, 0.45, 1.78, WALL_H - 2.24, 2.24); // Dintel ascensor
+  addWall(level1Group, 2.05, 2.30, 2.25, 3.18, WALL_H - 2.08, 2.08); // Dintel puerta secundaria
   addDoor(level1Group, 2.345, 3.16, 0.88, -Math.PI / 2, 2.08, true); // Puerta Cedro secundaria abierta 90° libre de zócalo!
   addWall(level1Group, 2.05, 16.61, 6.05, 6.25); // Muro Sur total
   addWall(level1Group, 16.36, 16.61, 0.00, 6.25); // Muro Este total
