@@ -822,7 +822,7 @@ export function createB101FlatModel(THREE) {
 
   
   const addWindow = (p, x0, x1, z0, z1, sillH, topH) => addWindowSegment(p, x0, x1, z0, z1, sillH, Math.min(WALL_H, sillH + topH), 2, false);
-  const addDoorPanel = (p, hx, hz, w, rotY) => addDoor(p, hx, hz, w, rotY);
+  const addDoorPanel = (p, hx, hz, w, dirRad, swingRad = 0, isMain = false) => addDoor(p, hx, hz, w, dirRad + swingRad, 2.08, isMain);
   const addDetailedCloset = (p, x0, x1, z0, z1, faceDir, n = 3) => addUpperCabinetRow(p, x0, x1, z0, z1, 0.02, 2.40, faceDir, n);
   const addDetailedKitchenCounter = (p, x0, x1, z0, z1) => {
     addBox(p, x0, x1, 0.02, 0.88, z0, z1, mats.oakWood);
@@ -890,7 +890,7 @@ export function createB101FlatModel(THREE) {
   addWall(wallsGroup, 12.20, 12.45, 3.60, 3.72);
 
   // Puertas 90 deg
-  addDoorPanel(wallsGroup, 11.40, 5.02, 0.92, 0.0, -Math.PI / 2);        // Ingreso SE
+  addDoorPanel(wallsGroup, 11.40, 5.02, 0.92, 0.0, -Math.PI / 2, true);        // Ingreso SE
   addDoorPanel(wallsGroup, 3.32, 3.90, 0.90, Math.PI / 2, -Math.PI / 2); // Dorm 1
   addDoorPanel(wallsGroup, 3.44, 2.00, 0.75, Math.PI / 2, Math.PI / 2);  // Bano 1
   addDoorPanel(wallsGroup, 9.45, 3.91, 0.80, 0.0, -Math.PI / 2);         // Cocina

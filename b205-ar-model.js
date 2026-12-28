@@ -335,6 +335,26 @@ export function createB205FlatModel(THREE) {
 
   function addWindowSegment(parent, x0, x1, z0, z1, sillH, topH = WALL_H, panes = 3, isMampara = false) {
     if (sillH > 0.02) addWall(parent, x0, x1, z0, z1, sillH, 0);
+    const isZWall = (z1 - z0) > (x1 - x0);
+    const railMat = mats.novaAlum || mats.novaRail;
+    if (isZWall) {
+      const cx = (x0 + x1) * 0.5;
+      addBox(parent, cx - 0.026, cx + 0.026, sillH, sillH + 0.032, z0, z1, railMat);
+      addBox(parent, cx - 0.026, cx + 0.026, topH - 0.04, topH, z0, z1, railMat);
+      addBox(parent, cx - 0.026, cx + 0.026, sillH, topH, z0, z0 + 0.022, railMat);
+      addBox(parent, cx - 0.026, cx + 0.026, sillH, topH, z1 - 0.022, z1, railMat);
+      for (let i = 0; i < panes; i++) {
+        const za = z0 + 0.022 + ((z1 - z0 - 0.044) * i) / panes;
+        const zb = z0 + 0.022 + ((z1 - z0 - 0.044) * (i + 1)) / panes;
+        const off = (i % 2 === 0) ? -0.008 : 0.008;
+        addBox(parent, cx + off - 0.005, cx + off + 0.005, sillH + 0.032, topH - 0.04, za, zb, mats.glass);
+      }
+      for (let i = 1; i < panes; i++) {
+        const mz = z0 + ((z1 - z0) * i) / panes;
+        addBox(parent, cx - 0.014, cx + 0.014, sillH + 0.032, topH - 0.04, mz - 0.004, mz + 0.004, mats.novaSeam);
+      }
+      return;
+    }
     const cz = (z0 + z1) * 0.5;
     const isFullHeight = sillH <= 0.15 && (topH - sillH) > 1.80;
     const railY0 = 0.93, railY1 = 1.02;
@@ -821,7 +841,7 @@ export function createB205FlatModel(THREE) {
   }
 
   const addWindow = (p, x0, x1, z0, z1, sillH, topH) => addWindowSegment(p, x0, x1, z0, z1, sillH, Math.min(WALL_H, sillH + topH), 2, false);
-  const addDoorPanel = (p, hx, hz, w, rotY) => addDoor(p, hx, hz, w, rotY);
+  const addDoorPanel = (p, hx, hz, w, dirRad, swingRad = 0, isMain = false) => addDoor(p, hx, hz, w, dirRad + swingRad, 2.08, isMain);
   const addDetailedCloset = (p, x0, x1, z0, z1, faceDir, n = 3) => addUpperCabinetRow(p, x0, x1, z0, z1, 0.02, 2.40, faceDir, n);
   const addDetailedKitchenCounter = (p, x0, x1, z0, z1) => {
     addBox(p, x0, x1, 0.02, 0.88, z0, z1, mats.oakWood);
@@ -849,7 +869,7 @@ export function createB205FlatModel(THREE) {
   addWall(wallsGroup, 3.18, 10.17, 5.10, 5.25);
   addWall(wallsGroup, 10.02, 10.17, 6.10, 11.89);
   addWall(wallsGroup, 0.00, 3.75, 11.77, 11.89);
-  addWindow(wallsGroup, 3.75, 7.02, 11.78, 11.87, 0.15, 2.25);
+  addWindow(wallsGroup, 3.75, 7.02, 11.78, 11.87, 0.90, 1.50);
   addWall(wallsGroup, 7.02, 10.17, 11.77, 11.89);
   addWall(wallsGroup, 3.03, 3.18, 0.12, 5.10);
 
@@ -861,7 +881,7 @@ export function createB205FlatModel(THREE) {
   addWall(wallsGroup, 0.25, 3.03, 5.12, 5.24);
   addWall(wallsGroup, 0.25, 3.03, 7.04, 7.16);
 
-  addDoorPanel(wallsGroup, 10.02, 5.25, 0.90, -Math.PI / 2);
+  addDoorPanel(wallsGroup, 10.02, 5.25, 0.90, -Math.PI / 2, 0, true);
   addDoorPanel(wallsGroup, 7.32, 6.40, 0.80, Math.PI / 2);
 
   // 3. MOBILIARIO Y COCINA TRIO FDV

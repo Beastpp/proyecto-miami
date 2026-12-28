@@ -335,6 +335,26 @@ export function createC204FlatModel(THREE) {
 
   function addWindowSegment(parent, x0, x1, z0, z1, sillH, topH = WALL_H, panes = 3, isMampara = false) {
     if (sillH > 0.02) addWall(parent, x0, x1, z0, z1, sillH, 0);
+    const isZWall = (z1 - z0) > (x1 - x0);
+    const railMat = mats.novaAlum || mats.novaRail;
+    if (isZWall) {
+      const cx = (x0 + x1) * 0.5;
+      addBox(parent, cx - 0.026, cx + 0.026, sillH, sillH + 0.032, z0, z1, railMat);
+      addBox(parent, cx - 0.026, cx + 0.026, topH - 0.04, topH, z0, z1, railMat);
+      addBox(parent, cx - 0.026, cx + 0.026, sillH, topH, z0, z0 + 0.022, railMat);
+      addBox(parent, cx - 0.026, cx + 0.026, sillH, topH, z1 - 0.022, z1, railMat);
+      for (let i = 0; i < panes; i++) {
+        const za = z0 + 0.022 + ((z1 - z0 - 0.044) * i) / panes;
+        const zb = z0 + 0.022 + ((z1 - z0 - 0.044) * (i + 1)) / panes;
+        const off = (i % 2 === 0) ? -0.008 : 0.008;
+        addBox(parent, cx + off - 0.005, cx + off + 0.005, sillH + 0.032, topH - 0.04, za, zb, mats.glass);
+      }
+      for (let i = 1; i < panes; i++) {
+        const mz = z0 + ((z1 - z0) * i) / panes;
+        addBox(parent, cx - 0.014, cx + 0.014, sillH + 0.032, topH - 0.04, mz - 0.004, mz + 0.004, mats.novaSeam);
+      }
+      return;
+    }
     const cz = (z0 + z1) * 0.5;
     const isFullHeight = sillH <= 0.15 && (topH - sillH) > 1.80;
     const railY0 = 0.93, railY1 = 1.02;
@@ -796,7 +816,7 @@ export function createC204FlatModel(THREE) {
 
   
   const addWindow = (p, x0, x1, z0, z1, sillH, topH) => addWindowSegment(p, x0, x1, z0, z1, sillH, Math.min(WALL_H, sillH + topH), 2, false);
-  const addDoorPanel = (p, hx, hz, w, rotY) => addDoor(p, hx, hz, w, rotY);
+  const addDoorPanel = (p, hx, hz, w, dirRad, swingRad = 0, isMain = false) => addDoor(p, hx, hz, w, dirRad + swingRad, 2.08, isMain);
   const addDetailedCloset = (p, x0, x1, z0, z1, faceDir, n = 3) => addUpperCabinetRow(p, x0, x1, z0, z1, 0.02, 2.40, faceDir, n);
   const addDetailedKitchenCounter = (p, x0, x1, z0, z1) => {
     addBox(p, x0, x1, 0.02, 0.88, z0, z1, mats.oakWood);
@@ -808,7 +828,27 @@ export function createC204FlatModel(THREE) {
     addPart(g, new THREE.CylinderGeometry(0.20, 0.20, 0.04, 16), mats.darkFrame, 0, 0.44, 0.30, Math.PI / 2, 0, 0);
   };
   const addDetailedLaundrySink = (p, cx, cz, rotY) => addLavarropaAmazonas3D(p, cx, cz, rotY);
-  const addDetailedStove = (p, cx, cz, rotY) => addEncimeraGasFDV60(p, cx, cz, 0.92, rotY);
+
+  function addHornoNeo20FDV(parent, cx, cz, rotY = 0) {
+    const g = placeGroup(parent, cx, 0.016, cz, rotY);
+    addPart(g, new THREE.BoxGeometry(0.60, 0.86, 0.58), mats.blackFridge, 0, 0.43, 0);
+    addPart(g, new THREE.BoxGeometry(0.56, 0.10, 0.014), mats.darkFrame, 0, 0.08, 0.292);
+    addPart(g, new THREE.BoxGeometry(0.595, 0.045, 0.018), mats.inoxSatin, 0, 0.82, 0.294);
+    addPart(g, new THREE.BoxGeometry(0.595, 0.040, 0.018), mats.inoxSatin, 0, 0.18, 0.294);
+    addPart(g, new THREE.BoxGeometry(0.595, 0.095, 0.018), mats.blackGlass, 0, 0.74, 0.294);
+    for (const kx of [-0.14, 0.0, 0.14]) {
+      addPart(g, new THREE.CylinderGeometry(0.018, 0.018, 0.022, 14), mats.chrome, kx, 0.74, 0.305, Math.PI / 2, 0, 0);
+    }
+    addPart(g, new THREE.BoxGeometry(0.595, 0.46, 0.018), mats.blackGlass, 0, 0.44, 0.294);
+    addPart(g, new THREE.CylinderGeometry(0.010, 0.010, 0.48, 12), mats.inoxSatin, 0, 0.62, 0.322, 0, 0, Math.PI / 2);
+    return g;
+  }
+
+  const addDetailedStove = (p, cx, cz, rotY = 0) => {
+    addHornoNeo20FDV(p, cx, cz, rotY);
+    addEncimeraGasFDV60(p, cx, cz, 0.92, rotY);
+    addCampanaFDVClass60(p, cx - 0.30 * Math.sin(rotY), cz - 0.30 * Math.cos(rotY), 1.62, rotY);
+  };
   const addDetailedFridge = (p, cx, cz, rotY) => addRefriNegra3D(p, cx, cz, rotY);
   const _origAddToilet = addDetailedToilet;
   const _origAddVanity = addDetailedVanity;
@@ -831,8 +871,8 @@ export function createC204FlatModel(THREE) {
   addWall(wallsGroup, 0.00, 0.12, 2.85, 6.10);   // Oeste Cocina
   addWall(wallsGroup, 0.00, 0.12, 8.65, 8.93);   // Oeste Sala
   // Ventanales Oeste
-  addWindow(wallsGroup, 0.04, 0.10, 1.45, 2.85, 0.15, 2.25);
-  addWindow(wallsGroup, 0.04, 0.10, 6.10, 8.65, 0.15, 2.25);
+  addWindow(wallsGroup, 0.04, 0.10, 1.45, 2.85, 0.90, 1.50);
+  addWindow(wallsGroup, 0.04, 0.10, 6.10, 8.65, 0.90, 1.50);
   addWindow(wallsGroup, 0.04, 0.10, 3.15, 5.30, 0.90, 1.45); // Ventana Cocina
 
   // Tabiques internos
@@ -846,7 +886,7 @@ export function createC204FlatModel(THREE) {
   addWall(wallsGroup, 0.12, 4.52, 5.44, 5.56);   // Sur Cocina
 
   // Puertas 90 deg
-  addDoorPanel(wallsGroup, 4.65, 8.78, 0.92, 0.0, Math.PI / 2);          // Ingreso SE
+  addDoorPanel(wallsGroup, 4.65, 8.78, 0.92, 0.0, Math.PI / 2, true);          // Ingreso SE
   addDoorPanel(wallsGroup, 4.55, 2.89, 0.85, Math.PI, -Math.PI / 2);     // Dorm 1
   addDoorPanel(wallsGroup, 4.92, 1.86, 0.72, 0.0, -Math.PI / 2);         // Bano 1
   addDoorPanel(wallsGroup, 4.40, 4.70, 0.88, -Math.PI / 2, Math.PI / 2); // Cocina
