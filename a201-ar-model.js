@@ -707,6 +707,13 @@ export function createA201FlatModel(THREE) {
     }
   }
 
+  function addHornoNeo20FDV(parent, cx, cz, rotY = 0) {
+    const g = placeGroup(parent, cx, 0.44, cz, rotY);
+    addPart(g, new THREE.BoxGeometry(0.595, 0.595, 0.028), mats.blackGlass, 0, 0, 0);
+    addPart(g, new THREE.BoxGeometry(0.595, 0.10, 0.032), mats.steel, 0, 0.245, 0);
+    addPart(g, new THREE.BoxGeometry(0.48, 0.018, 0.036), mats.chrome, 0, 0.14, 0.024);
+  }
+
   function addCampanaFDVClass60(parent, wallX, wallZ, yBottom, rotY = 0) {
     const g = placeGroup(parent, wallX, yBottom, wallZ, rotY);
     const shape = new THREE.Shape();
@@ -977,6 +984,7 @@ export function createA201FlatModel(THREE) {
   addBox(furnitureGroup, 1.04, 3.44, 0.86, 0.90, 13.40, 14.02, mats.quartz);
   addWallTilePanel(furnitureGroup, 1.04, 3.44, 0.90, 1.62, 13.998, 14.02, mats.subwayTile, 0.81, 0.856);
   addEncimeraGasFDV60(furnitureGroup, 2.10, 13.71, 0.90, Math.PI);
+  addHornoNeo20FDV(furnitureGroup, 2.10, 13.42, Math.PI);
   addUpperCabinetRow(furnitureGroup, 1.06, 1.80, 13.66, 14.01, 1.56, WALL_H - 0.035, "-Z", 2);
   addUpperCabinetRow(furnitureGroup, 1.80, 2.40, 13.66, 14.01, 1.70, WALL_H - 0.035, "-Z", 2);
   addCampanaFDVClass60(furnitureGroup, 2.10, 14.01, 1.56, Math.PI);
@@ -1006,7 +1014,7 @@ export function createA201FlatModel(THREE) {
   // =========================================================================
   // Dormitorio Principal (Queen 1.56 x 1.96, cabecera Norte z=0.20, 2 veladores)
   addBox(furnitureGroup, 1.55, 4.30, 0.015, 0.024, 0.65, 2.75, mats.rug);
-  addDetailedBed(furnitureGroup, 2.92, 1.26, 1.56, 1.96, Math.PI, "both");
+  addDetailedBed(furnitureGroup, 2.92, 1.20, 1.56, 1.96, Math.PI, "both");
 
   // Dormitorio 2 (cama 1.25 x 1.92, cabecera Norte z=3.02, velador al Este)
   addBox(furnitureGroup, 1.50, 3.45, 0.015, 0.024, 3.25, 5.25, mats.rug);

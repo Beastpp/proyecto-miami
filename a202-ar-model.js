@@ -160,7 +160,7 @@ export function createA202FlatModel(THREE) {
   const px = (x) => x - CX;
   const pz = (z) => z - CZ;
 
-  const { addDetailedSofa, addDetailedArmchair, addDetailedDiningChair, addDetailedDiningTable, addDetailedCoffeeTable, addDetailedBed, addDetailedToilet, addDetailedPlant } = createProFurniture(THREE, mats, px, pz);
+  const { addDetailedSofa, addDetailedArmchair, addDetailedDiningChair, addDetailedDiningTable, addDetailedCoffeeTable, addDetailedTVConsole, addDetailedBed, addDetailedToilet, addDetailedPlant } = createProFurniture(THREE, mats, px, pz);
 
   function addBox(parent, x0, x1, y0, y1, z0, z1, mat) {
     const mesh = new THREE.Mesh(new THREE.BoxGeometry(Math.max(0.005, x1 - x0), Math.max(0.005, y1 - y0), Math.max(0.005, z1 - z0)), mat);
@@ -367,6 +367,13 @@ export function createA202FlatModel(THREE) {
       }
     }
   }
+  function addHornoNeo20FDV(parent, cx, cz, rotY = 0) {
+    const g = placeGroup(parent, cx, 0.44, cz, rotY);
+    addPart(g, new THREE.BoxGeometry(0.595, 0.595, 0.028), mats.blackGlass, 0, 0, 0);
+    addPart(g, new THREE.BoxGeometry(0.595, 0.10, 0.032), mats.steel, 0, 0.245, 0);
+    addPart(g, new THREE.BoxGeometry(0.48, 0.018, 0.036), mats.chrome, 0, 0.14, 0.024);
+  }
+
   function addCampanaFDVClass60(parent, wallX, wallZ, yBottom, rotY = 0) {
     const g = placeGroup(parent, wallX, yBottom, wallZ, rotY);
     const shape = new THREE.Shape(); shape.moveTo(0, 0); shape.lineTo(0.49, 0); shape.lineTo(0.49, 0.04); shape.lineTo(0.34, 0.14); shape.lineTo(0, 0.14); shape.closePath();
@@ -534,6 +541,7 @@ export function createA202FlatModel(THREE) {
   addBox(furnitureGroup, 3.22, 5.46, 0.86, 0.90, 3.00, 3.66, mats.quartz);
   addWallTilePanel(furnitureGroup, 3.22, 5.46, 0.90, 1.62, 3.00, 3.022, mats.subwayTile, 0.81, 0.856);
   addEncimeraGasFDV60(furnitureGroup, 4.32, 3.34, 0.90, 0);
+  addHornoNeo20FDV(furnitureGroup, 4.32, 3.64, 0);
   addUpperCabinetRow(furnitureGroup, 3.24, 4.02, 3.02, 3.36, 1.56, WALL_H - 0.035, "+Z", 2);
   addUpperCabinetRow(furnitureGroup, 4.02, 4.62, 3.02, 3.36, 1.70, WALL_H - 0.035, "+Z", 2);
   addUpperCabinetRow(furnitureGroup, 4.62, 5.44, 3.02, 3.36, 1.56, WALL_H - 0.035, "+Z", 2);
@@ -563,9 +571,10 @@ export function createA202FlatModel(THREE) {
     addDetailedDiningChair(furnitureGroup, cx, cz, Math.atan2(-(dtX - cx), -(dtZ - cz)));
   }
   addBox(furnitureGroup, 3.92, 6.48, 0.015, 0.024, 6.32, 8.62, mats.rug);
-  addDetailedSofa(furnitureGroup, 5.26, 8.38, 1.82, 0.82, 0);         // Espalda Sur, mira Norte
-  addDetailedCoffeeTable(furnitureGroup, 5.26, 7.22, 0.44, 0.26, 0.36);
-  addDetailedArmchair(furnitureGroup, 4.30, 6.68, -Math.PI * 0.35);
+  addDetailedSofa(furnitureGroup, 5.15, 6.52, 1.82, 0.82, Math.PI);         // Espalda Norte, mira Sur al TV
+  addDetailedCoffeeTable(furnitureGroup, 5.15, 7.52, 0.44, 0.26, 0.36);
+  addDetailedArmchair(furnitureGroup, 3.92, 7.45, Math.PI * 0.5);
+  addDetailedTVConsole(furnitureGroup, 5.15, 8.66, 1.50, Math.PI);            // Muro Sur Sala, mira Norte
   addDetailedPlant(furnitureGroup, 6.22, 6.12, 0.60, 0.02);
 
   // Baño Visita (B-V)
