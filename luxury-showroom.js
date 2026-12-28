@@ -792,6 +792,11 @@
     'B-205': { sala: 0, cocina: 0, bv: 0, dormitorio: 0, bano: 0, dorm2: 0, bano2: 0 },
     'B-305': { sala: 0, cocina: 0, bv: 0, dormitorio: 0, bano: 0, dorm2: 0, bano2: 0 },
     'B-405': { sala: 0, cocina: 0, bv: 0, dormitorio: 0, bano: 0, dorm2: 0, bano2: 0 },
+    'B-501': { sala: 0, cocina: 0, dormitorio: 0, bano: 0, bv: 0, estar: 0, terraza: 0, bano_az: 0, lavanderia: 0 },
+    'B-502': { sala: 0, cocina: 0, estudio: 0, bano2: 0, bano: 0, dormitorio: 0, terraza: 0, estar: 0, bano_az: 0, lavanderia: 0 },
+    'B-503': { sala: 0, cocina: 0, bv: 0, dormitorio: 0, bano: 0, dorm2: 0, bano2: 0, estar: 0, terraza: 0, bano_az: 0, lavanderia: 0 },
+    'B-504': { sala: 0, cocina: 0, bv: 0, dormitorio: 0, bano: 0, dorm2: 0, bano2: 0, dorm3: 0, terraza: 0, lavanderia: 0, bano_az: 0, estar: 0 },
+    'B-505': { sala: 0, cocina: 0, bv: 0, dormitorio: 0, bano: 0, dorm2: 0, bano2: 0, estar: 0, terraza: 0, bano_az: 0, lavanderia: 0 },
     'P1-A': {
       lobby: 90, ascensores: 0, gimnasio: 270, coworking: 270,
       petspa: 270, sum: 0, piscina: 0, parrilla: 270, parque: 0,

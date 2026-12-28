@@ -291,6 +291,7 @@ function makeMaterials(THREE, texs) {
       metalness: 0.22,
     }),
     novaRail: new THREE.MeshStandardMaterial({ color: 0x2f2722, roughness: 0.34, metalness: 0.56 }),
+    novaAlum: new THREE.MeshStandardMaterial({ color: 0xc8cfd6, roughness: 0.28, metalness: 0.45 }),
     fabricLight: new THREE.MeshStandardMaterial({ color: 0xdcd7cf, roughness: 0.88, metalness: 0.0 }),
     fabricCream: new THREE.MeshStandardMaterial({ color: 0xe8e4dc, roughness: 0.86, metalness: 0.0 }),
     fabricWarm: new THREE.MeshStandardMaterial({ color: 0x9b8e7e, roughness: 0.86, metalness: 0.0 }),
@@ -452,12 +453,12 @@ export function createC501DuplexModel(THREE) {
 
     if (isNS) {
       // Rieles superior/inferior y jambas extremas (Sistema Nova)
-      addBox(parent, cx - 0.026, cx + 0.026, sillH, sillH + 0.032, z0, z1, mats.novaRail);
-      addBox(parent, cx - 0.026, cx + 0.026, topH - 0.04, topH, z0, z1, mats.novaRail);
-      addBox(parent, cx - 0.026, cx + 0.026, sillH, topH, z0, z0 + 0.022, mats.novaRail);
-      addBox(parent, cx - 0.026, cx + 0.026, sillH, topH, z1 - 0.022, z1, mats.novaRail);
+      addBox(parent, cx - 0.026, cx + 0.026, sillH, sillH + 0.032, z0, z1, (mats.novaAlum || mats.novaRail));
+      addBox(parent, cx - 0.026, cx + 0.026, topH - 0.04, topH, z0, z1, (mats.novaAlum || mats.novaRail));
+      addBox(parent, cx - 0.026, cx + 0.026, sillH, topH, z0, z0 + 0.022, (mats.novaAlum || mats.novaRail));
+      addBox(parent, cx - 0.026, cx + 0.026, sillH, topH, z1 - 0.022, z1, (mats.novaAlum || mats.novaRail));
       if (isFullHeight && !isMampara) {
-        addBox(parent, cx - 0.038, cx + 0.038, railY0, railY1, z0, z1, mats.novaRail);
+        addBox(parent, cx - 0.038, cx + 0.038, railY0, railY1, z0, z1, (mats.novaAlum || mats.novaRail));
         addBox(parent, cx - 0.008, cx + 0.008, sillH + 0.032, railY0, z0 + 0.022, z1 - 0.022, mats.glass);
         for (let i = 0; i < panes; i++) {
           const za = z0 + 0.022 + ((z1 - z0 - 0.044) * i) / panes;
@@ -482,7 +483,7 @@ export function createC501DuplexModel(THREE) {
           addBox(parent, cx - 0.014, cx + 0.014, sillH + 0.032, topH - 0.04, mz - 0.004, mz + 0.004, mats.novaSeam);
         }
         if (isMampara && panes >= 2) {
-          const hMat = mats.chrome || mats.novaRail;
+          const hMat = mats.chrome || (mats.novaAlum || mats.novaRail);
           for (let i = 1; i < panes; i++) {
             const mz = z0 + ((z1 - z0) * i) / panes;
             addBox(parent, cx - 0.022, cx + 0.022, 0.96, 1.26, mz + 0.047, mz + 0.063, hMat);
@@ -490,12 +491,12 @@ export function createC501DuplexModel(THREE) {
         }
       }
     } else {
-      addBox(parent, x0, x1, sillH, sillH + 0.032, cz - 0.026, cz + 0.026, mats.novaRail);
-      addBox(parent, x0, x1, topH - 0.04, topH, cz - 0.026, cz + 0.026, mats.novaRail);
-      addBox(parent, x0, x0 + 0.022, sillH, topH, cz - 0.026, cz + 0.026, mats.novaRail);
-      addBox(parent, x1 - 0.022, x1, sillH, topH, cz - 0.026, cz + 0.026, mats.novaRail);
+      addBox(parent, x0, x1, sillH, sillH + 0.032, cz - 0.026, cz + 0.026, (mats.novaAlum || mats.novaRail));
+      addBox(parent, x0, x1, topH - 0.04, topH, cz - 0.026, cz + 0.026, (mats.novaAlum || mats.novaRail));
+      addBox(parent, x0, x0 + 0.022, sillH, topH, cz - 0.026, cz + 0.026, (mats.novaAlum || mats.novaRail));
+      addBox(parent, x1 - 0.022, x1, sillH, topH, cz - 0.026, cz + 0.026, (mats.novaAlum || mats.novaRail));
       if (isFullHeight && !isMampara) {
-        addBox(parent, x0, x1, railY0, railY1, cz - 0.038, cz + 0.038, mats.novaRail);
+        addBox(parent, x0, x1, railY0, railY1, cz - 0.038, cz + 0.038, (mats.novaAlum || mats.novaRail));
         addBox(parent, x0 + 0.022, x1 - 0.022, sillH + 0.032, railY0, cz - 0.008, cz + 0.008, mats.glass);
         for (let i = 0; i < panes; i++) {
           const xa = x0 + 0.022 + ((x1 - x0 - 0.044) * i) / panes;
@@ -520,7 +521,7 @@ export function createC501DuplexModel(THREE) {
           addBox(parent, mx - 0.004, mx + 0.004, sillH + 0.032, topH - 0.04, cz - 0.014, cz + 0.014, mats.novaSeam);
         }
         if (isMampara && panes >= 2) {
-          const hMat = mats.chrome || mats.novaRail;
+          const hMat = mats.chrome || (mats.novaAlum || mats.novaRail);
           for (let i = 1; i < panes; i++) {
             const mx = x0 + ((x1 - x0) * i) / panes;
             addBox(parent, mx + 0.047, mx + 0.063, 0.96, 1.26, cz - 0.022, cz + 0.022, hMat);
@@ -595,6 +596,7 @@ export function createC501DuplexModel(THREE) {
     return g;
   }
 
+  // Estandar DECAL: marco +0.015m y herrajes segun Memoria Acabados MIAMI (trimProtrude = 0.015)
   function addDoor(parent, hx, hz, width, dirRad, swingRad, height = 2.08, isMain = false) {
     const pivot = new THREE.Group();
     pivot.position.set(px(hx), 0, pz(hz));
@@ -609,9 +611,13 @@ export function createC501DuplexModel(THREE) {
       handle.position.set(width - 0.09, 0.98, 0);
       pivot.add(handle);
     } else {
-      for (const sz of [-0.042, 0.042]) {
-        const knob = new THREE.Mesh(new THREE.SphereGeometry(0.026, 12, 10), mats.chrome);
-        knob.position.set(width - 0.09, 0.96, sz);
+      for (const sz of [-1, 1]) {
+        const rosette = new THREE.Mesh(new THREE.CylinderGeometry(0.028, 0.028, 0.008, 16), mats.chrome);
+        rosette.rotation.x = Math.PI * 0.5;
+        rosette.position.set(width - 0.085, 0.95, sz * 0.024);
+        pivot.add(rosette);
+        const knob = new THREE.Mesh(new THREE.SphereGeometry(0.028, 16, 12), mats.chrome);
+        knob.position.set(width - 0.085, 0.95, sz * 0.052);
         pivot.add(knob);
       }
     }
@@ -815,8 +821,8 @@ export function createC501DuplexModel(THREE) {
       g.add(new THREE.Mesh(new THREE.TubeGeometry(spoutCurve, 14, 0.010, 10, false), mats.chrome));
       addPart(g, new THREE.BoxGeometry(0.012, 0.012, 0.065), mats.chrome, 0, 0.925, -0.13, -0.22, 0, 0);
     }
-    addPart(g, new THREE.BoxGeometry(width * 0.86, 0.78, 0.025), mats.warmLed, 0, 1.48, -0.215);
-    addPart(g, new THREE.BoxGeometry(width * 0.82, 0.74, 0.03), mats.mirrorGlass, 0, 1.48, -0.205);
+    addPart(g, new THREE.BoxGeometry(width * 0.836, 0.756, 0.014), (mats.inoxSatin || mats.chrome), 0, 1.48, -0.215);
+    addPart(g, new THREE.BoxGeometry(width * 0.82, 0.74, 0.022), mats.mirrorGlass, 0, 1.48, -0.205);
     return g;
   }
 
@@ -1233,6 +1239,7 @@ export function createC501DuplexModel(THREE) {
 
   // Clóset Oficial Memoria MIAMI: melamina blanca 18mm, canto grueso, hojas moduladas y tiradores de aluminio 3D reales (1 por puerta)
   function addClosetMIAMI(parent, x0, x1, z0, z1, faceDir, doors, yTop = 2.24, singleEdge = "min") {
+    // Closet melamina blanca 18mm con tiradores verticales de aluminio (Memoria Acabados MIAMI)
     const doorT = 0.018;
     const isX = faceDir === "+X" || faceDir === "-X";
     const span = isX ? (z1 - z0) : (x1 - x0);

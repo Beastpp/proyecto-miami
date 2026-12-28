@@ -242,6 +242,7 @@ function makeMaterials(THREE, texs) {
       color: 0xc2e0f0, transparent: true, opacity: 0.28, roughness: 0.06, metalness: 0.12, side: THREE.DoubleSide,
     }),
     novaRail: new THREE.MeshStandardMaterial({ color: 0x262626, roughness: 0.34, metalness: 0.56 }),
+    novaAlum: new THREE.MeshStandardMaterial({ color: 0xc8cfd6, roughness: 0.28, metalness: 0.45 }),
     fabricLight: new THREE.MeshStandardMaterial({ color: 0xdcd7cf, roughness: 0.88, metalness: 0.0 }),
     fabricCream: new THREE.MeshStandardMaterial({ color: 0xe8e4dc, roughness: 0.86, metalness: 0.0 }),
     fabricWarm: new THREE.MeshStandardMaterial({ color: 0xb89674, roughness: 0.86, metalness: 0.0 }),
@@ -352,12 +353,12 @@ export function createAP1CommonModel(THREE) {
   }
 
   function addGlassZ(xPos, z0, z1, height = WALL_H) {
-    addBox(wallsGroup, xPos - 0.03, xPos + 0.03, 0, 0.04, z0, z1, mats.novaRail);
-    addBox(wallsGroup, xPos - 0.03, xPos + 0.03, height - 0.05, height, z0, z1, mats.novaRail);
+    addBox(wallsGroup, xPos - 0.03, xPos + 0.03, 0, 0.04, z0, z1, (mats.novaAlum || mats.novaRail));
+    addBox(wallsGroup, xPos - 0.03, xPos + 0.03, height - 0.05, height, z0, z1, (mats.novaAlum || mats.novaRail));
     const n = Math.max(2, Math.round((z1 - z0) / 1.25));
     for (let i = 0; i <= n; i++) {
       const zp = z0 + ((z1 - z0) * i) / n;
-      addBox(wallsGroup, xPos - 0.025, xPos + 0.025, 0, height, zp - 0.025, zp + 0.025, mats.novaRail);
+      addBox(wallsGroup, xPos - 0.025, xPos + 0.025, 0, height, zp - 0.025, zp + 0.025, (mats.novaAlum || mats.novaRail));
     }
     addBox(wallsGroup, xPos - 0.008, xPos + 0.008, 0.04, height - 0.05, z0 + 0.03, z1 - 0.03, mats.glass);
   }
@@ -366,6 +367,7 @@ export function createAP1CommonModel(THREE) {
     addBox(wallsGroup, x0, x1, 0.015, 0.015 + h, z0, z1, mat);
   }
 
+  // Estandar DECAL: marco +0.015m y herrajes segun Memoria Acabados MIAMI (trimProtrude = 0.015)
   function addDoor(hx, hz, width, angleRad, height = 2.15) {
     const piv = new THREE.Group();
     piv.position.set(px(hx), 0, pz(hz));
@@ -399,8 +401,8 @@ export function createAP1CommonModel(THREE) {
     const rim = new THREE.Mesh(new THREE.TorusGeometry(0.165, 0.015, 10, 22), mats.porcelain);
     rim.rotation.x = Math.PI / 2; rim.scale.set(1.20, 0.86, 1); rim.position.set(0, 0.786, 0.025); g.add(rim);
     addPart(g, new THREE.CylinderGeometry(0.014, 0.016, 0.13, 12), mats.chrome, 0, 0.85, -0.15);
-    addPart(g, new THREE.BoxGeometry(width * 0.84, 0.72, 0.025), mats.warmLed, 0, 1.48, -0.21);
-    addPart(g, new THREE.BoxGeometry(width * 0.80, 0.68, 0.03), mats.mirrorGlass, 0, 1.48, -0.20);
+    addPart(g, new THREE.BoxGeometry(width * 0.816, 0.696, 0.014), (mats.inoxSatin || mats.chrome), 0, 1.48, -0.21);
+    addPart(g, new THREE.BoxGeometry(width * 0.80, 0.68, 0.022), mats.mirrorGlass, 0, 1.48, -0.20);
   }
 
   function addLavaderoInox(parent, cx, cz, yTop, rotY = 0) {
@@ -705,9 +707,9 @@ export function createAP1CommonModel(THREE) {
     addBox(furnitureGroup, xa, xb, 0.0, 0.18 * (st + 1), 3.65, 4.45, mats.oakWood);
   }
   addBox(furnitureGroup, 11.95, 11.99, 0.72, 1.74, 0.24, 3.65, mats.glass);
-  addBox(furnitureGroup, 11.93, 12.01, 1.72, 1.77, 0.24, 3.65, mats.novaRail);
+  addBox(furnitureGroup, 11.93, 12.01, 1.72, 1.77, 0.24, 3.65, (mats.novaAlum || mats.novaRail));
   addBox(furnitureGroup, 11.95, 14.04, 0.72, 1.74, 3.63, 3.67, mats.glass);
-  addBox(furnitureGroup, 11.93, 14.05, 1.72, 1.77, 3.62, 3.68, mats.novaRail);
+  addBox(furnitureGroup, 11.93, 14.05, 1.72, 1.77, 3.62, 3.68, (mats.novaAlum || mats.novaRail));
 
   addDetailedDiningTable(furnitureGroup, 13.15, 6.80, 0.62, true);
   [0.4, 1.97, 3.54, 5.11].forEach((a) => {

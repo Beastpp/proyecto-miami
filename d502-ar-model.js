@@ -191,6 +191,7 @@ function makeMaterials(THREE, texs) {
       color: 0xf0f6fa, transparent: true, opacity: 0.52, roughness: 0.1, metalness: 0.22,
     }),
     novaRail: new THREE.MeshStandardMaterial({ color: 0x2f2722, roughness: 0.34, metalness: 0.45 }),
+    novaAlum: new THREE.MeshStandardMaterial({ color: 0xc8cfd6, roughness: 0.28, metalness: 0.45 }),
     fabricLight: new THREE.MeshStandardMaterial({ color: 0xdcd7cf, roughness: 0.88, metalness: 0.0 }),
     fabricCream: new THREE.MeshStandardMaterial({ color: 0xe8e4dc, roughness: 0.86, metalness: 0.0 }),
     fabricWarm: new THREE.MeshStandardMaterial({ color: 0x9b8e7e, roughness: 0.86, metalness: 0.0 }),
@@ -303,12 +304,12 @@ export function createD502DuplexModel(THREE) {
     const cz = (z0 + z1) * 0.5;
     const isFullHeight = sillH <= 0.15 && (topH - sillH) > 1.80;
     const railY0 = 0.93, railY1 = 1.02;
-    addBox(parent, x0, x1, sillH, sillH + 0.032, cz - 0.026, cz + 0.026, mats.novaRail);
-    addBox(parent, x0, x1, topH - 0.04, topH, cz - 0.026, cz + 0.026, mats.novaRail);
-    addBox(parent, x0, x0 + 0.022, sillH, topH, cz - 0.026, cz + 0.026, mats.novaRail);
-    addBox(parent, x1 - 0.022, x1, sillH, topH, cz - 0.026, cz + 0.026, mats.novaRail);
+    addBox(parent, x0, x1, sillH, sillH + 0.032, cz - 0.026, cz + 0.026, (mats.novaAlum || mats.novaRail));
+    addBox(parent, x0, x1, topH - 0.04, topH, cz - 0.026, cz + 0.026, (mats.novaAlum || mats.novaRail));
+    addBox(parent, x0, x0 + 0.022, sillH, topH, cz - 0.026, cz + 0.026, (mats.novaAlum || mats.novaRail));
+    addBox(parent, x1 - 0.022, x1, sillH, topH, cz - 0.026, cz + 0.026, (mats.novaAlum || mats.novaRail));
     if (isFullHeight && !isMampara) {
-      addBox(parent, x0, x1, railY0, railY1, cz - 0.038, cz + 0.038, mats.novaRail);
+      addBox(parent, x0, x1, railY0, railY1, cz - 0.038, cz + 0.038, (mats.novaAlum || mats.novaRail));
       addBox(parent, x0 + 0.022, x1 - 0.022, sillH + 0.032, railY0, cz - 0.008, cz + 0.008, mats.glass);
       for (let i = 0; i < panes; i++) {
         const xa = x0 + 0.022 + ((x1 - x0 - 0.044) * i) / panes;
@@ -333,7 +334,7 @@ export function createD502DuplexModel(THREE) {
         addBox(parent, mx - 0.004, mx + 0.004, sillH + 0.032, topH - 0.04, cz - 0.014, cz + 0.014, mats.novaSeam);
       }
         if (isMampara && panes >= 2) {
-          const hMat = mats.chrome || mats.novaRail;
+          const hMat = mats.chrome || (mats.novaAlum || mats.novaRail);
           for (let i = 1; i < panes; i++) {
             const mx = x0 + ((x1 - x0) * i) / panes;
             addBox(parent, mx + 0.047, mx + 0.063, 0.96, 1.26, cz - 0.022, cz + 0.022, hMat);
@@ -370,6 +371,7 @@ export function createD502DuplexModel(THREE) {
     parent.add(g); return g;
   }
 
+  // Estandar DECAL: marco +0.015m y herrajes segun Memoria Acabados MIAMI (trimProtrude = 0.015)
   function addDoor(parent, hx, hz, width, angleRad, height = 2.08, isMain = false) {
     const pivot = new THREE.Group(); pivot.position.set(px(hx), 0, pz(hz)); pivot.rotation.y = angleRad;
     const leaf = new THREE.Mesh(new THREE.BoxGeometry(width, height, 0.042), isMain ? mats.cedarWood : mats.glossWhiteDoor);
@@ -422,8 +424,8 @@ export function createD502DuplexModel(THREE) {
       g.add(new THREE.Mesh(new THREE.TubeGeometry(spoutCurve, 14, 0.010, 10, false), mats.chrome));
       addPart(g, new THREE.BoxGeometry(0.012, 0.012, 0.065), mats.chrome, 0, 0.925, -0.13, -0.22, 0, 0);
     }
-    addPart(g, new THREE.BoxGeometry(width * 0.86, 0.76, 0.025), mats.warmLed, 0, 1.48, -0.215);
-    addPart(g, new THREE.BoxGeometry(width * 0.82, 0.72, 0.03), mats.mirrorGlass, 0, 1.48, -0.205);
+    addPart(g, new THREE.BoxGeometry(width * 0.836, 0.736, 0.014), mats.inoxSatin, 0, 1.48, -0.214);
+    addPart(g, new THREE.BoxGeometry(width * 0.82, 0.72, 0.022), mats.mirrorGlass, 0, 1.48, -0.206);
     return g;
   }
 
@@ -708,18 +710,17 @@ export function createD502DuplexModel(THREE) {
   function addGardenShrub(parent, cx, cz, scale = 1.0, yBase = 0.18) {
     const g = placeGroup(parent, cx, yBase, cz, 0);
     g.scale.setScalar(scale);
-    const leafGeo = new THREE.BoxGeometry(0.11, 0.014, 0.50);
-    for (let i = 0; i < 12; i++) {
-      const a = (i / 12) * Math.PI * 2 + (i % 2) * 0.18;
-      const tier = i % 2;
-      const pivot = new THREE.Group();
-      pivot.position.set(0, 0.06 + tier * 0.08, 0);
-      pivot.rotation.y = a;
-      const blade = new THREE.Mesh(leafGeo, tier === 0 ? mats.plantLeaf : mats.plantLeafLight);
-      blade.position.set(0, 0.20, 0.22);
-      blade.rotation.x = tier === 0 ? 0.50 : 0.86;
-      pivot.add(blade);
-      g.add(pivot);
+    // Arbusto ornamental redondeado con macetero bajo limpio (sin puntas poligonales)
+    addPart(g, new THREE.CylinderGeometry(0.18, 0.14, 0.14, 16), mats.concrete, 0, 0.07, 0);
+    const spheres = [
+      [0, 0.28, 0, 0.22, mats.plantLeaf],
+      [-0.14, 0.23, 0.08, 0.16, mats.plantLeafLight],
+      [0.14, 0.24, -0.06, 0.16, mats.plantLeafLight],
+      [0.05, 0.22, 0.14, 0.15, mats.plantLeaf],
+      [-0.08, 0.24, -0.12, 0.15, mats.plantLeaf],
+    ];
+    for (const [sx, sy, sz, sr, sm] of spheres) {
+      addPart(g, new THREE.SphereGeometry(sr, 14, 12), sm, sx, sy, sz);
     }
     return g;
   }
@@ -807,7 +808,7 @@ export function createD502DuplexModel(THREE) {
   addWall(level1Group, 8.25, 8.75, 3.42, 4.12); // Ducto NW B-V
   addWall(level1Group, 8.25, 8.95, 4.93, 5.05); // Sur B-V tramo Oeste (vano puerta 8.95..9.68 = 0.73 m)
   addWall(level1Group, 9.68, 9.80, 2.75, 5.05); // Este B-V continuo cerrando lateral Clóset Dorm 2 (z=2.75..5.05 exacto acotado!)
-  addDoor(level1Group, 9.64, 4.98, 0.71, Math.PI / 2); // Puerta B-V abierta 90° Norte libre de zócalo!
+  addDoor(level1Group, 9.64, 4.98, 0.71, Math.PI); // Puerta B-V cerrada
   // Separación Dorm 2 | Dorm 3 (termina en z=3.55 ALINEADO 1:1 con jamba Oeste de Baño 2!) + Puertas 0.80 m simétricas
   addWall(level1Group, 10.60, 10.72, 0.15, 3.55);
   addDoor(level1Group, 10.562, 3.55, 0.78, Math.PI / 2); // Puerta Dorm 2 (vano 9.80..10.60, libre de zócalo!)
@@ -818,7 +819,7 @@ export function createD502DuplexModel(THREE) {
   addWall(level1Group, 11.52, 12.10, 4.21, 5.05); // Ducto SW B-2 (vano puerta B-2 z=3.55..4.21 = 0.66 m exacto!)
   addWall(level1Group, 11.52, 13.71, 4.93, 5.05); // Sur B-2 + remate Sur Clóset Dorm Principal (exacto acotado!)
   addWall(level1Group, 13.04, 13.16, 0.15, 5.21); // Muro Este Dorm 3 + B-2 | Dorm Principal + mocheta Sur z=5.05..5.21 para puerta!
-  addDoor(level1Group, 11.64, 4.18, 0.64, 0);     // Puerta B-2 delante del ducto (z=4.18), 100% libre y ADELANTE de la mampara (z=4.29)!
+  addDoor(level1Group, 11.64, 4.18, 0.64, -Math.PI / 2); // Puerta B-2 cerrada
   // Puerta ingreso Dorm Principal en Pasillo Sur (vano z=5.21..6.05, bisagra libre de zócalo Sur!)
   addDoor(level1Group, 13.16, 6.005, 0.82, 0);
   // Baño Principal B-P (x = 14.80..16.36, z = 4.25..6.05 -> deja ingreso amplio de 0.97 m entre clóset x=13.71 y muro Oeste B-P x=14.68!)
@@ -828,6 +829,7 @@ export function createD502DuplexModel(THREE) {
 
   // Clósets N1 (Melamina Blanca 18mm + tiradores de aluminio 3D reales — Memoria MIAMI)
   function addClosetMIAMI(parent, x0, x1, z0, z1, faceDir, doors, yTop = 2.30, singleEdge = "min") {
+    // Closet melamina blanca 18mm con tiradores verticales de aluminio (Memoria Acabados MIAMI)
     const doorT = 0.018;
     const isX = faceDir === "+X" || faceDir === "-X";
     const span = isX ? (z1 - z0) : (x1 - x0);
@@ -1113,7 +1115,7 @@ export function createD502DuplexModel(THREE) {
   addWall(level2Group, 9.74, 10.72, 4.90, 5.02); // Sur B-V N2 tramo Este (cierra ducha)
   addWall(level2Group, 10.60, 10.72, 3.00, 5.02); // Este B-V N2
   addWall(level2Group, 9.92, 10.04, 5.02, 5.26); // Mocheta sobresaliente hacia Sur para recibir puerta de Lavandería (exacto acotado!)
-  addDoor(level2Group, 9.72, 4.90, 0.70, Math.PI / 2); // Puerta B-V N2 abre 90° hacia el lado de la ducha!
+  addDoor(level2Group, 9.72, 4.90, 0.70, Math.PI); // Puerta B-V N2 cerrada
   // Enchape 30×60 paredes Baño N2 + Sardinel + Ducha doble mampara Este + Ovalín + Inodoro
   addWallTilePanel(level2Group, 8.75, 10.60, 0.02, WALL_H - 0.04, 3.12, 3.136, mats.bathWallTile, 1.20, 1.20);
   addWallTilePanel(level2Group, 10.584, 10.60, 0.02, WALL_H - 0.04, 3.12, 4.90, mats.bathWallTile, 1.20, 1.20);

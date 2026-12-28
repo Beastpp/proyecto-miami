@@ -108,6 +108,7 @@ function makeMaterials(THREE, texs) {
     glass: new THREE.MeshPhysicalMaterial({ color: 0xc2e0f0, transparent: true, opacity: 0.26, roughness: 0.05, metalness: 0.12, side: THREE.DoubleSide }),
     novaSeam: new THREE.MeshStandardMaterial({ color: 0xf0f6fa, transparent: true, opacity: 0.52, roughness: 0.1, metalness: 0.22 }),
     novaRail: new THREE.MeshStandardMaterial({ color: 0x2f2722, roughness: 0.34, metalness: 0.56 }),
+    novaAlum: new THREE.MeshStandardMaterial({ color: 0xc8cfd6, roughness: 0.28, metalness: 0.45 }),
     fabricLight: new THREE.MeshStandardMaterial({ color: 0xdcd7cf, roughness: 0.88, metalness: 0.0 }),
     fabricCream: new THREE.MeshStandardMaterial({ color: 0xe8e4dc, roughness: 0.86, metalness: 0.0 }),
     fabricWarm: new THREE.MeshStandardMaterial({ color: 0x9b8e7e, roughness: 0.86, metalness: 0.0 }),
@@ -181,12 +182,12 @@ export function createA205FlatModel(THREE) {
     const isNS = (x1 - x0) < (z1 - z0), cx = (x0 + x1) * 0.5, cz = (z0 + z1) * 0.5;
     const isFullHeight = sillH <= 0.15 && (topH - sillH) > 1.80, railY0 = 0.93, railY1 = 1.02;
     if (isNS) {
-      addBox(parent, cx - 0.026, cx + 0.026, sillH, sillH + 0.032, z0, z1, mats.novaRail);
-      addBox(parent, cx - 0.026, cx + 0.026, topH - 0.04, topH, z0, z1, mats.novaRail);
-      addBox(parent, cx - 0.026, cx + 0.026, sillH, topH, z0, z0 + 0.022, mats.novaRail);
-      addBox(parent, cx - 0.026, cx + 0.026, sillH, topH, z1 - 0.022, z1, mats.novaRail);
+      addBox(parent, cx - 0.026, cx + 0.026, sillH, sillH + 0.032, z0, z1, (mats.novaAlum || mats.novaRail));
+      addBox(parent, cx - 0.026, cx + 0.026, topH - 0.04, topH, z0, z1, (mats.novaAlum || mats.novaRail));
+      addBox(parent, cx - 0.026, cx + 0.026, sillH, topH, z0, z0 + 0.022, (mats.novaAlum || mats.novaRail));
+      addBox(parent, cx - 0.026, cx + 0.026, sillH, topH, z1 - 0.022, z1, (mats.novaAlum || mats.novaRail));
       if (isFullHeight && !isMampara) {
-        addBox(parent, cx - 0.038, cx + 0.038, railY0, railY1, z0, z1, mats.novaRail);
+        addBox(parent, cx - 0.038, cx + 0.038, railY0, railY1, z0, z1, (mats.novaAlum || mats.novaRail));
         addBox(parent, cx - 0.008, cx + 0.008, sillH + 0.032, railY0, z0 + 0.022, z1 - 0.022, mats.glass);
         for (let i = 0; i < panes; i++) {
           const za = z0 + 0.022 + ((z1 - z0 - 0.044) * i) / panes, zb = z0 + 0.022 + ((z1 - z0 - 0.044) * (i + 1)) / panes, off = (i % 2 === 0) ? -0.009 : 0.009;
@@ -204,7 +205,7 @@ export function createA205FlatModel(THREE) {
         }
         for (let i = 1; i < panes; i++) { const mz = z0 + ((z1 - z0) * i) / panes; addBox(parent, cx - 0.014, cx + 0.014, sillH + 0.032, topH - 0.04, mz - 0.004, mz + 0.004, mats.novaSeam); }
         if (isMampara && panes >= 2) {
-          const hMat = mats.chrome || mats.novaRail;
+          const hMat = mats.chrome || (mats.novaAlum || mats.novaRail);
           for (let i = 1; i < panes; i++) {
             const mz = z0 + ((z1 - z0) * i) / panes;
             addBox(parent, cx - 0.022, cx + 0.022, 0.96, 1.26, mz + 0.047, mz + 0.063, hMat);
@@ -212,10 +213,10 @@ export function createA205FlatModel(THREE) {
         }
       }
     } else {
-      addBox(parent, x0, x1, sillH, sillH + 0.032, cz - 0.026, cz + 0.026, mats.novaRail);
-      addBox(parent, x0, x1, topH - 0.04, topH, cz - 0.026, cz + 0.026, mats.novaRail);
-      addBox(parent, x0, x0 + 0.022, sillH, topH, cz - 0.026, cz + 0.026, mats.novaRail);
-      addBox(parent, x1 - 0.022, x1, sillH, topH, cz - 0.026, cz + 0.026, mats.novaRail);
+      addBox(parent, x0, x1, sillH, sillH + 0.032, cz - 0.026, cz + 0.026, (mats.novaAlum || mats.novaRail));
+      addBox(parent, x0, x1, topH - 0.04, topH, cz - 0.026, cz + 0.026, (mats.novaAlum || mats.novaRail));
+      addBox(parent, x0, x0 + 0.022, sillH, topH, cz - 0.026, cz + 0.026, (mats.novaAlum || mats.novaRail));
+      addBox(parent, x1 - 0.022, x1, sillH, topH, cz - 0.026, cz + 0.026, (mats.novaAlum || mats.novaRail));
       for (let i = 0; i < panes; i++) {
         const xa = x0 + 0.022 + ((x1 - x0 - 0.044) * i) / panes, xb = x0 + 0.022 + ((x1 - x0 - 0.044) * (i + 1)) / panes, off = (i % 2 === 0) ? -0.008 : 0.008;
         addBox(parent, xa, xb, sillH + 0.032, topH - 0.04, cz + off - 0.005, cz + off + 0.005, mats.glass);
@@ -226,7 +227,7 @@ export function createA205FlatModel(THREE) {
     const cx = (x0 + x1) * 0.5;
     addBox(parent, x0, x1, 0.00, 0.14, z0, z1, mats.wallBody);
     addBox(parent, cx - 0.010, cx + 0.010, 0.14, 1.01, z0 + 0.01, z1 - 0.01, mats.glass);
-    addBox(parent, cx - 0.022, cx + 0.022, 1.01, 1.05, z0, z1, mats.novaRail);
+    addBox(parent, cx - 0.022, cx + 0.022, 1.01, 1.05, z0, z1, (mats.novaAlum || mats.novaRail));
   }
   // Celosía de aluminio negro piso-a-techo (Lavandería sin vidrio, según CAD y fachada)
   function addCelosia(parent, x0, x1, z0, z1, y0 = 0.04, y1 = WALL_H) {
@@ -249,6 +250,7 @@ export function createA205FlatModel(THREE) {
     uv.needsUpdate = true;
     const mesh = new THREE.Mesh(geo, mat); mesh.position.set(px((x0 + x1) * 0.5), (y0 + y1) * 0.5, pz((z0 + z1) * 0.5)); parent.add(mesh); return mesh;
   }
+  // Estandar DECAL: marco +0.015m y herrajes segun Memoria Acabados MIAMI (trimProtrude = 0.015)
   function addDoor(parent, hx, hz, width, angleRad, height = 2.08, isMain = false) {
     const pivot = new THREE.Group(); pivot.position.set(px(hx), 0, pz(hz)); pivot.rotation.y = angleRad;
     const leaf = new THREE.Mesh(new THREE.BoxGeometry(width, height, 0.042), isMain ? mats.cedarWood : mats.glossWhiteDoor);
@@ -270,8 +272,8 @@ export function createA205FlatModel(THREE) {
     inner.scale.set(1.18, 1, 0.84); inner.position.set(0, 0.775, 0.025); g.add(inner);
     addPart(g, new THREE.CylinderGeometry(0.022, 0.024, 0.01, 14), mats.chrome, 0, 0.785, -0.15);
     addPart(g, new THREE.CylinderGeometry(0.015, 0.017, 0.13, 14), mats.chrome, 0, 0.85, -0.15);
-    addPart(g, new THREE.BoxGeometry(width * 0.86, 0.76, 0.025), mats.warmLed, 0, 1.48, -0.205);
-    addPart(g, new THREE.BoxGeometry(width * 0.82, 0.72, 0.03), mats.mirrorGlass, 0, 1.48, -0.195);
+    addPart(g, new THREE.BoxGeometry(width * 0.836, 0.736, 0.014), (mats.inoxSatin || mats.chrome), 0, 1.48, -0.205);
+    addPart(g, new THREE.BoxGeometry(width * 0.82, 0.72, 0.022), mats.mirrorGlass, 0, 1.48, -0.195);
     return g;
   }
   function addLavaderoInox3D(parent, cx, cz, yTop, rotY = 0, wL = 0.48, wD = 0.40, depth = 0.17) {
@@ -386,6 +388,7 @@ export function createA205FlatModel(THREE) {
     return g;
   }
   function addClosetMIAMI(parent, x0, x1, z0, z1, faceDir, doors, yTop = 2.30) {
+    // Closet melamina blanca 18mm con tiradores verticales de aluminio (Memoria Acabados MIAMI)
     const doorT = 0.018, span = z1 - z0, step = span / doors;
     const drawHandle = (uPos) => {
       const y0 = 0.94, y1 = 1.36, p1a = 0.99, p1b = 1.006, p2a = 1.294, p2b = 1.310;

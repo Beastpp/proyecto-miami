@@ -239,7 +239,7 @@ function buildTextures(THREE) {
 function makeMaterials(THREE, texs) {
   return {
     wallBody: new THREE.MeshStandardMaterial({ color: 0xf1eee9, roughness: 0.85, metalness: 0.02 }),
-    wallCap: new THREE.MeshStandardMaterial({ color: 0x5c5a56, roughness: 0.75, metalness: 0.05 }),
+    wallCap: new THREE.MeshStandardMaterial({ color: 0xb8b5ae, roughness: 0.78, metalness: 0.04 }),
     slabEdge: new THREE.MeshStandardMaterial({ color: 0xd9d4cc, roughness: 0.88, metalness: 0.02 }),
     woodFloor: new THREE.MeshStandardMaterial({ map: texs.woodMap, bumpMap: texs.woodMap, bumpScale: 0.012, roughness: 0.56, metalness: 0.04 }),
     greyTile: new THREE.MeshStandardMaterial({ map: texs.greyTileMap, roughness: 0.48, metalness: 0.05 }),
@@ -251,7 +251,7 @@ function makeMaterials(THREE, texs) {
     closetWood: new THREE.MeshStandardMaterial({ color: 0xcdbca7, roughness: 0.54, metalness: 0.03 }),
     closetWhite: new THREE.MeshStandardMaterial({ color: 0xf5f3ef, roughness: 0.42, metalness: 0.03 }),
     cabinetWhiteDoor: new THREE.MeshStandardMaterial({ color: 0xf9f8f5, roughness: 0.36, metalness: 0.04 }),
-    cabinetGap: new THREE.MeshStandardMaterial({ color: 0x3b3f46, roughness: 0.72, metalness: 0.10 }),
+    cabinetGap: new THREE.MeshStandardMaterial({ color: 0xd8d5ce, roughness: 0.68, metalness: 0.02 }),
     woodMelamine: new THREE.MeshStandardMaterial({ map: texs.woodMelMap, roughness: 0.48, metalness: 0.04 }),
     subwayTile: new THREE.MeshStandardMaterial({ map: texs.subwayMap, roughness: 0.22, metalness: 0.06 }),
     bathWallTile: new THREE.MeshStandardMaterial({ map: texs.bathWallMap, roughness: 0.20, metalness: 0.06 }),
@@ -292,7 +292,8 @@ function makeMaterials(THREE, texs) {
       roughness: 0.1,
       metalness: 0.22,
     }),
-    novaRail: new THREE.MeshStandardMaterial({ color: 0x2f2722, roughness: 0.34, metalness: 0.56 }),
+    novaRail: new THREE.MeshStandardMaterial({ color: 0xc8cfd6, roughness: 0.28, metalness: 0.45 }),
+    novaAlum: new THREE.MeshStandardMaterial({ color: 0xc8cfd6, roughness: 0.28, metalness: 0.45 }),
     fabricLight: new THREE.MeshStandardMaterial({ color: 0xdcd7cf, roughness: 0.88, metalness: 0.0 }),
     fabricCream: new THREE.MeshStandardMaterial({ color: 0xe8e4dc, roughness: 0.86, metalness: 0.0 }),
     fabricWarm: new THREE.MeshStandardMaterial({ color: 0x9b8e7e, roughness: 0.86, metalness: 0.0 }),
@@ -437,7 +438,7 @@ export function createB504DuplexModel(THREE) {
     }
   }
 
-  // Ventanal / Ventana Sistema Nova (Memoria Oficial MIAMI)
+  // Ventanal / Mampara Sistema Nova Puro (Memoria Oficial MIAMI: aluminio anodizado claro, cero parantes negros)
   function addWindowSegment(parent, x0, x1, z0, z1, sillH, topH = WALL_H, panes = 3, isMampara = false) {
     if (sillH > 0.02) {
       addWall(parent, x0, x1, z0, z1, sillH, 0);
@@ -446,83 +447,51 @@ export function createB504DuplexModel(THREE) {
     const isNS = (x1 - x0) < (z1 - z0);
     const cx = (x0 + x1) * 0.5;
     const cz = (z0 + z1) * 0.5;
-    const isFullHeight = sillH <= 0.15 && (topH - sillH) > 1.80;
-    const railY0 = 0.93, railY1 = 1.02;
+    const railMat = mats.novaAlum || mats.novaRail;
 
     if (isNS) {
-      addBox(parent, cx - 0.026, cx + 0.026, sillH, sillH + 0.032, z0, z1, mats.novaRail);
-      addBox(parent, cx - 0.026, cx + 0.026, topH - 0.04, topH, z0, z1, mats.novaRail);
-      addBox(parent, cx - 0.026, cx + 0.026, sillH, topH, z0, z0 + 0.022, mats.novaRail);
-      addBox(parent, cx - 0.026, cx + 0.026, sillH, topH, z1 - 0.022, z1, mats.novaRail);
-      if (isFullHeight && !isMampara) {
-        addBox(parent, cx - 0.038, cx + 0.038, railY0, railY1, z0, z1, mats.novaRail);
-        addBox(parent, cx - 0.008, cx + 0.008, sillH + 0.032, railY0, z0 + 0.022, z1 - 0.022, mats.glass);
-        for (let i = 0; i < panes; i++) {
-          const za = z0 + 0.022 + ((z1 - z0 - 0.044) * i) / panes;
-          const zb = z0 + 0.022 + ((z1 - z0 - 0.044) * (i + 1)) / panes;
-          const off = (i % 2 === 0) ? -0.009 : 0.009;
-          addBox(parent, cx + off - 0.005, cx + off + 0.005, railY1, topH - 0.04, za, zb, mats.glass);
-        }
+      // Rieles superior/inferior + jambas perimetrales en extremos (encuentro limpio muro-cristal)
+      addBox(parent, cx - 0.018, cx + 0.018, sillH, sillH + 0.024, z0, z1, railMat);
+      addBox(parent, cx - 0.018, cx + 0.018, topH - 0.028, topH, z0, z1, railMat);
+      addBox(parent, cx - 0.018, cx + 0.018, sillH, topH, z0, z0 + 0.024, railMat);
+      addBox(parent, cx - 0.018, cx + 0.018, sillH, topH, z1 - 0.024, z1, railMat);
+      for (let i = 0; i < panes; i++) {
+        const za = z0 + ((z1 - z0) * i) / panes;
+        const zb = z0 + ((z1 - z0) * (i + 1)) / panes;
+        const off = (i % 2 === 0) ? -0.007 : 0.007;
+        addBox(parent, cx + off - 0.004, cx + off + 0.004, sillH + 0.024, topH - 0.028, za, zb, mats.glass);
+      }
+      for (let i = 1; i < panes; i++) {
+        const mz = z0 + ((z1 - z0) * i) / panes;
+        addBox(parent, cx - 0.011, cx + 0.011, sillH + 0.024, topH - 0.028, mz - 0.003, mz + 0.003, mats.novaSeam);
+      }
+      if (isMampara && panes >= 2) {
+        const hMat = mats.chrome || railMat;
         for (let i = 1; i < panes; i++) {
           const mz = z0 + ((z1 - z0) * i) / panes;
-          addBox(parent, cx - 0.012, cx + 0.012, sillH + 0.032, railY0, mz - 0.004, mz + 0.004, mats.novaSeam);
-          addBox(parent, cx - 0.015, cx + 0.015, railY1, topH - 0.04, mz - 0.004, mz + 0.004, mats.novaSeam);
-        }
-      } else {
-        for (let i = 0; i < panes; i++) {
-          const za = z0 + 0.022 + ((z1 - z0 - 0.044) * i) / panes;
-          const zb = z0 + 0.022 + ((z1 - z0 - 0.044) * (i + 1)) / panes;
-          const off = (i % 2 === 0) ? -0.008 : 0.008;
-          addBox(parent, cx + off - 0.005, cx + off + 0.005, sillH + 0.032, topH - 0.04, za, zb, mats.glass);
-        }
-        for (let i = 1; i < panes; i++) {
-          const mz = z0 + ((z1 - z0) * i) / panes;
-          addBox(parent, cx - 0.014, cx + 0.014, sillH + 0.032, topH - 0.04, mz - 0.004, mz + 0.004, mats.novaSeam);
-        }
-        if (isMampara && panes >= 2) {
-          const hMat = mats.chrome || mats.novaRail;
-          for (let i = 1; i < panes; i++) {
-            const mz = z0 + ((z1 - z0) * i) / panes;
-            addBox(parent, cx - 0.022, cx + 0.022, 0.96, 1.26, mz + 0.047, mz + 0.063, hMat);
-          }
+          addBox(parent, cx - 0.020, cx + 0.020, 0.96, 1.24, mz + 0.045, mz + 0.059, hMat);
         }
       }
     } else {
-      addBox(parent, x0, x1, sillH, sillH + 0.032, cz - 0.026, cz + 0.026, mats.novaRail);
-      addBox(parent, x0, x1, topH - 0.04, topH, cz - 0.026, cz + 0.026, mats.novaRail);
-      addBox(parent, x0, x0 + 0.022, sillH, topH, cz - 0.026, cz + 0.026, mats.novaRail);
-      addBox(parent, x1 - 0.022, x1, sillH, topH, cz - 0.026, cz + 0.026, mats.novaRail);
-      if (isFullHeight && !isMampara) {
-        addBox(parent, x0, x1, railY0, railY1, cz - 0.038, cz + 0.038, mats.novaRail);
-        addBox(parent, x0 + 0.022, x1 - 0.022, sillH + 0.032, railY0, cz - 0.008, cz + 0.008, mats.glass);
-        for (let i = 0; i < panes; i++) {
-          const xa = x0 + 0.022 + ((x1 - x0 - 0.044) * i) / panes;
-          const xb = x0 + 0.022 + ((x1 - x0 - 0.044) * (i + 1)) / panes;
-          const off = (i % 2 === 0) ? -0.009 : 0.009;
-          addBox(parent, xa, xb, railY1, topH - 0.04, cz + off - 0.005, cz + off + 0.005, mats.glass);
-        }
+      addBox(parent, x0, x1, sillH, sillH + 0.024, cz - 0.018, cz + 0.018, railMat);
+      addBox(parent, x0, x1, topH - 0.028, topH, cz - 0.018, cz + 0.018, railMat);
+      addBox(parent, x0, x0 + 0.024, sillH, topH, cz - 0.018, cz + 0.018, railMat);
+      addBox(parent, x1 - 0.024, x1, sillH, topH, cz - 0.018, cz + 0.018, railMat);
+      for (let i = 0; i < panes; i++) {
+        const xa = x0 + ((x1 - x0) * i) / panes;
+        const xb = x0 + ((x1 - x0) * (i + 1)) / panes;
+        const off = (i % 2 === 0) ? -0.007 : 0.007;
+        addBox(parent, xa, xb, sillH + 0.024, topH - 0.028, cz + off - 0.004, cz + off + 0.004, mats.glass);
+      }
+      for (let i = 1; i < panes; i++) {
+        const mx = x0 + ((x1 - x0) * i) / panes;
+        addBox(parent, mx - 0.003, mx + 0.003, sillH + 0.024, topH - 0.028, cz - 0.011, cz + 0.011, mats.novaSeam);
+      }
+      if (isMampara && panes >= 2) {
+        const hMat = mats.chrome || railMat;
         for (let i = 1; i < panes; i++) {
           const mx = x0 + ((x1 - x0) * i) / panes;
-          addBox(parent, mx - 0.004, mx + 0.004, sillH + 0.032, railY0, cz - 0.012, cz + 0.012, mats.novaSeam);
-          addBox(parent, mx - 0.004, mx + 0.004, railY1, topH - 0.04, cz - 0.015, cz + 0.015, mats.novaSeam);
-        }
-      } else {
-        for (let i = 0; i < panes; i++) {
-          const xa = x0 + 0.022 + ((x1 - x0 - 0.044) * i) / panes;
-          const xb = x0 + 0.022 + ((x1 - x0 - 0.044) * (i + 1)) / panes;
-          const off = (i % 2 === 0) ? -0.008 : 0.008;
-          addBox(parent, xa, xb, sillH + 0.032, topH - 0.04, cz + off - 0.005, cz + off + 0.005, mats.glass);
-        }
-        for (let i = 1; i < panes; i++) {
-          const mx = x0 + ((x1 - x0) * i) / panes;
-          addBox(parent, mx - 0.004, mx + 0.004, sillH + 0.032, topH - 0.04, cz - 0.014, cz + 0.014, mats.novaSeam);
-        }
-        if (isMampara && panes >= 2) {
-          const hMat = mats.chrome || mats.novaRail;
-          for (let i = 1; i < panes; i++) {
-            const mx = x0 + ((x1 - x0) * i) / panes;
-            addBox(parent, mx + 0.047, mx + 0.063, 0.96, 1.26, cz - 0.022, cz + 0.022, hMat);
-          }
+          addBox(parent, mx + 0.045, mx + 0.059, 0.96, 1.24, cz - 0.020, cz + 0.020, hMat);
         }
       }
     }
@@ -602,9 +571,17 @@ export function createB504DuplexModel(THREE) {
       handle.position.set(width - 0.09, 0.98, 0);
       pivot.add(handle);
     } else {
-      for (const sz of [-0.042, 0.042]) {
-        const knob = new THREE.Mesh(new THREE.SphereGeometry(0.026, 12, 10), mats.chrome);
-        knob.position.set(width - 0.09, 0.96, sz);
+      for (const sz of [-1, 1]) {
+        const rosette = new THREE.Mesh(new THREE.CylinderGeometry(0.028, 0.028, 0.008, 16), mats.chrome);
+        rosette.rotation.x = Math.PI * 0.5;
+        rosette.position.set(width - 0.085, 0.95, sz * 0.024);
+        pivot.add(rosette);
+        const neck = new THREE.Mesh(new THREE.CylinderGeometry(0.011, 0.011, 0.026, 12), mats.chrome);
+        neck.rotation.x = Math.PI * 0.5;
+        neck.position.set(width - 0.085, 0.95, sz * 0.037);
+        pivot.add(neck);
+        const knob = new THREE.Mesh(new THREE.SphereGeometry(0.028, 16, 12), mats.chrome);
+        knob.position.set(width - 0.085, 0.95, sz * 0.056);
         pivot.add(knob);
       }
     }
@@ -692,8 +669,8 @@ export function createB504DuplexModel(THREE) {
       g.add(new THREE.Mesh(new THREE.TubeGeometry(spoutCurve, 14, 0.010, 10, false), mats.chrome));
       addPart(g, new THREE.BoxGeometry(0.012, 0.012, 0.065), mats.chrome, 0, 0.925, -0.13, -0.22, 0, 0);
     }
-    addPart(g, new THREE.BoxGeometry(width * 0.86, 0.76, 0.025), mats.warmLed, 0, 1.48, -0.215);
-    addPart(g, new THREE.BoxGeometry(width * 0.82, 0.72, 0.03), mats.mirrorGlass, 0, 1.48, -0.205);
+    addPart(g, new THREE.BoxGeometry(width * 0.836, 0.736, 0.014), mats.inoxSatin, 0, 1.48, -0.214);
+    addPart(g, new THREE.BoxGeometry(width * 0.82, 0.72, 0.022), mats.mirrorGlass, 0, 1.48, -0.206);
     return g;
   }
 
@@ -867,7 +844,7 @@ export function createB504DuplexModel(THREE) {
 
   // Muebles Altos Cocina Memoria MIAMI: melamina blanca 18mm HASTA EL TECHO con puertas moduladas y bruñas finas
   function addUpperCabinetRow(parent, x0, x1, z0, z1, y0, y1, faceDir, numDoors) {
-    const gap = 0.008;
+    const gap = 0.002;
     const doorT = 0.020;
     const isXFace = (faceDir === "+X" || faceDir === "-X");
     const span = isXFace ? (z1 - z0) : (x1 - x0);
@@ -880,6 +857,30 @@ export function createB504DuplexModel(THREE) {
         const za = z0 + i * step + gap * 0.5;
         const zb = z0 + (i + 1) * step - gap * 0.5;
         addBox(parent, x1 - doorT, x1, y0 + 0.004, y1 - 0.004, za, zb, mats.cabinetWhiteDoor);
+      }
+    } else if (faceDir === "-X") {
+      addBox(parent, x0 + doorT + 0.006, x1, y0, y1, z0, z1, mats.closetWhite);
+      addBox(parent, x0 + doorT + 0.001, x0 + doorT + 0.005, y0 + 0.005, y1 - 0.005, z0 + 0.005, z1 - 0.005, mats.cabinetGap);
+      for (let i = 0; i < doors; i++) {
+        const za = z0 + i * step + gap * 0.5;
+        const zb = z0 + (i + 1) * step - gap * 0.5;
+        addBox(parent, x0, x0 + doorT, y0 + 0.004, y1 - 0.004, za, zb, mats.cabinetWhiteDoor);
+      }
+    } else if (faceDir === "+Z") {
+      addBox(parent, x0, x1, y0, y1, z0, z1 - doorT - 0.006, mats.closetWhite);
+      addBox(parent, x0 + 0.005, x1 - 0.005, y0 + 0.005, y1 - 0.005, z1 - doorT - 0.005, z1 - doorT - 0.001, mats.cabinetGap);
+      for (let i = 0; i < doors; i++) {
+        const xa = x0 + i * step + gap * 0.5;
+        const xb = x0 + (i + 1) * step - gap * 0.5;
+        addBox(parent, xa, xb, y0 + 0.004, y1 - 0.004, z1 - doorT, z1, mats.cabinetWhiteDoor);
+      }
+    } else if (faceDir === "-Z") {
+      addBox(parent, x0, x1, y0, y1, z0 + doorT + 0.006, z1, mats.closetWhite);
+      addBox(parent, x0 + 0.005, x1 - 0.005, y0 + 0.005, y1 - 0.005, z0 + doorT + 0.001, z0 + doorT + 0.005, mats.cabinetGap);
+      for (let i = 0; i < doors; i++) {
+        const xa = x0 + i * step + gap * 0.5;
+        const xb = x0 + (i + 1) * step - gap * 0.5;
+        addBox(parent, xa, xb, y0 + 0.004, y1 - 0.004, z0, z0 + doorT, mats.cabinetWhiteDoor);
       }
     }
   }
@@ -935,7 +936,12 @@ export function createB504DuplexModel(THREE) {
       }
     } else if (faceDir === "-Z") {
       addBox(parent, x0 + 0.005, x1 - 0.005, yBottom, doorY0, z0 + 0.06, z1, mats.darkWood);
-      addBox(parent, x0, x1, doorY0, yTop, z0 + doorT + 0.006, z1, mats.woodMelamine);
+      addBox(parent, x0, x1, doorY0, bodyY1, z0 + doorT + 0.006, z1, mats.woodMelamine);
+      if (topDrop > 0) {
+        addBox(parent, x0, x0 + 0.02, bodyY1, yTop, z0 + doorT + 0.006, z1, mats.woodMelamine);
+        addBox(parent, x1 - 0.02, x1, bodyY1, yTop, z0 + doorT + 0.006, z1, mats.woodMelamine);
+        addBox(parent, x0, x1, bodyY1, yTop, z1 - 0.02, z1, mats.woodMelamine);
+      }
       addBox(parent, x0 + 0.005, x1 - 0.005, doorY0 + 0.005, doorY1, z0 + doorT + 0.001, z0 + doorT + 0.005, mats.cabinetGap);
       addBox(parent, x0, x1, doorY1, yTop, z0 + 0.004, z0 + doorT + 0.015, mats.darkFrame);
       for (let i = 0; i < doors; i++) {
@@ -943,10 +949,114 @@ export function createB504DuplexModel(THREE) {
         const xb = x0 + (i + 1) * step - gap * 0.5;
         addBox(parent, xa, xb, doorY0 + 0.004, doorY1 - 0.004, z0, z0 + doorT, mats.woodMelamine);
       }
+    } else if (faceDir === "+Z") {
+      addBox(parent, x0 + 0.005, x1 - 0.005, yBottom, doorY0, z0, z1 - 0.06, mats.darkWood);
+      addBox(parent, x0, x1, doorY0, bodyY1, z0, z1 - doorT - 0.006, mats.woodMelamine);
+      if (topDrop > 0) {
+        addBox(parent, x0, x0 + 0.02, bodyY1, yTop, z0, z1 - doorT - 0.006, mats.woodMelamine);
+        addBox(parent, x1 - 0.02, x1, bodyY1, yTop, z0, z1 - doorT - 0.006, mats.woodMelamine);
+        addBox(parent, x0, x1, bodyY1, yTop, z0, z0 + 0.02, mats.woodMelamine);
+      }
+      addBox(parent, x0 + 0.005, x1 - 0.005, doorY0 + 0.005, doorY1, z1 - doorT - 0.005, z1 - doorT - 0.001, mats.cabinetGap);
+      addBox(parent, x0, x1, doorY1, yTop, z1 - doorT - 0.015, z1 - 0.004, mats.darkFrame);
+      for (let i = 0; i < doors; i++) {
+        const xa = x0 + i * step + gap * 0.5;
+        const xb = x0 + (i + 1) * step - gap * 0.5;
+        addBox(parent, xa, xb, doorY0 + 0.004, doorY1 - 0.004, z1 - doorT, z1, mats.woodMelamine);
+      }
     }
   }
 
   // Campana Extractora Oficial MIAMI: FDV Class 60 (SAP 13446) — Acero inoxidable, instalación BAJO MUEBLE
+  
+  function addHornoNeo20FDV(parent, cx, cz, rotY = 0) {
+    // Horno a Gas Empotrado FDV Neo 2.0 GN (SAP 50533): 0.595 x 0.595 m + rejilla inferior
+    const g = placeGroup(parent, cx, 0.02, cz, rotY);
+    addPart(g, new THREE.BoxGeometry(0.60, 0.86, 0.58), mats.blackFridge, 0, 0.43, 0);
+    addPart(g, new THREE.BoxGeometry(0.56, 0.10, 0.014), mats.darkFrame, 0, 0.08, 0.292);
+    addPart(g, new THREE.BoxGeometry(0.595, 0.045, 0.018), mats.inoxSatin, 0, 0.82, 0.294);
+    addPart(g, new THREE.BoxGeometry(0.595, 0.040, 0.018), mats.inoxSatin, 0, 0.18, 0.294);
+    addPart(g, new THREE.BoxGeometry(0.595, 0.095, 0.018), mats.blackGlass, 0, 0.74, 0.294);
+    for (const kx of [-0.14, 0.0, 0.14]) {
+      addPart(g, new THREE.CylinderGeometry(0.018, 0.018, 0.022, 14), mats.chrome, kx, 0.74, 0.305, Math.PI / 2, 0, 0);
+    }
+    addPart(g, new THREE.BoxGeometry(0.595, 0.46, 0.018), mats.blackGlass, 0, 0.44, 0.294);
+    addPart(g, new THREE.CylinderGeometry(0.010, 0.010, 0.48, 12), mats.inoxSatin, 0, 0.62, 0.322, 0, 0, Math.PI / 2);
+    return g;
+  }
+  function addTrioFDV(parent, cx, cz, wallX, wallZ, rotY = 0) {
+    addHornoNeo20FDV(parent, cx, cz, rotY);
+    addEncimeraGasFDV60(parent, cx, cz, 0.92, rotY);
+    addCampanaFDVClass60(parent, wallX, wallZ, 1.62, rotY);
+  }
+  function addClosetLiso(parent, x0, x1, z0, z1, faceDir, doors = 3, yTop = 2.40) {
+    // Closet melamina blanca 18mm con tiradores verticales de aluminio (Memoria Acabados MIAMI)
+    addBox(parent, x0, x1, 0.015, 0.065, z0, z1, mats.closetWhite);
+    addUpperCabinetRow(parent, x0, x1, z0, z1, 0.065, yTop, faceDir, doors);
+    const h0 = 1.05, h1 = Math.min(1.23, yTop - 0.15);
+    if (h1 > h0) {
+      const span = (faceDir === "+X" || faceDir === "-X") ? (z1 - z0) : (x1 - x0);
+      const step = span / doors;
+      const edgeOff = Math.min(0.055, step * 0.16);
+      for (let i = 0; i < doors; i++) {
+        const pairRight = (i % 2 === 0);
+        if (faceDir === "+X") {
+          const zH = pairRight ? (z0 + (i + 1) * step - edgeOff) : (z0 + i * step + edgeOff);
+          addBox(parent, x1, x1 + 0.018, h0, h1, zH - 0.007, zH + 0.007, mats.inoxSatin);
+        } else if (faceDir === "-X") {
+          const zH = pairRight ? (z0 + (i + 1) * step - edgeOff) : (z0 + i * step + edgeOff);
+          addBox(parent, x0 - 0.018, x0, h0, h1, zH - 0.007, zH + 0.007, mats.inoxSatin);
+        } else if (faceDir === "+Z") {
+          const xH = pairRight ? (x0 + (i + 1) * step - edgeOff) : (x0 + i * step + edgeOff);
+          addBox(parent, xH - 0.007, xH + 0.007, h0, h1, z1, z1 + 0.018, mats.inoxSatin);
+        } else if (faceDir === "-Z") {
+          const xH = pairRight ? (x0 + (i + 1) * step - edgeOff) : (x0 + i * step + edgeOff);
+          addBox(parent, xH - 0.007, xH + 0.007, h0, h1, z0 - 0.018, z0, mats.inoxSatin);
+        }
+      }
+    }
+  }
+  function addDoorOpening(parent, axis, fixed0, fixed1, open0, open1, hx, hz, dirRad, swingRad = 0, height = 2.08, isMain = false) {
+    const frameMat = isMain ? mats.cedarWood : mats.closetWhite;
+    const frameT = 0.034;
+    const trimW = 0.06;
+    const trimProtrude = 0.015;
+    if (axis === "z") {
+      addWall(parent, fixed0, fixed1, open0, open1, WALL_H - height, height);
+      // Marco interior + umbral
+      addBox(parent, fixed0 - 0.004, fixed1 + 0.004, 0, height, open0, open0 + frameT, frameMat);
+      addBox(parent, fixed0 - 0.004, fixed1 + 0.004, 0, height, open1 - frameT, open1, frameMat);
+      addBox(parent, fixed0 - 0.004, fixed1 + 0.004, height - frameT, height, open0, open1, frameMat);
+      addBox(parent, fixed0 - 0.002, fixed1 + 0.002, 0, 0.018, open0, open1, frameMat);
+      // Tapajuntas visibles a ambos lados del muro
+      addBox(parent, fixed0 - trimProtrude, fixed1 + trimProtrude, 0, height + trimW * 0.6, open0 - trimW * 0.5, open0 + frameT, frameMat);
+      addBox(parent, fixed0 - trimProtrude, fixed1 + trimProtrude, 0, height + trimW * 0.6, open1 - frameT, open1 + trimW * 0.5, frameMat);
+      addBox(parent, fixed0 - trimProtrude, fixed1 + trimProtrude, height - frameT, height + trimW * 0.6, open0 - trimW * 0.5, open1 + trimW * 0.5, frameMat);
+    } else {
+      addWall(parent, open0, open1, fixed0, fixed1, WALL_H - height, height);
+      addBox(parent, open0, open0 + frameT, 0, height, fixed0 - 0.004, fixed1 + 0.004, frameMat);
+      addBox(parent, open1 - frameT, open1, 0, height, fixed0 - 0.004, fixed1 + 0.004, frameMat);
+      addBox(parent, open0, open1, height - frameT, height, fixed0 - 0.004, fixed1 + 0.004, frameMat);
+      addBox(parent, open0, open1, 0, 0.018, fixed0 - 0.002, fixed1 + 0.002, frameMat);
+      addBox(parent, open0 - trimW * 0.5, open0 + frameT, 0, height + trimW * 0.6, fixed0 - trimProtrude, fixed1 + trimProtrude, frameMat);
+      addBox(parent, open1 - frameT, open1 + trimW * 0.5, 0, height + trimW * 0.6, fixed0 - trimProtrude, fixed1 + trimProtrude, frameMat);
+      addBox(parent, open0 - trimW * 0.5, open1 + trimW * 0.5, height - frameT, height + trimW * 0.6, fixed0 - trimProtrude, fixed1 + trimProtrude, frameMat);
+    }
+    addDoor(parent, hx, hz, Math.max(0.68, open1 - open0 - frameT * 2), dirRad, swingRad, height, isMain);
+  }
+  function addStairLinearSolid(parent, x0, x1, z0, z1, dirX = 1, stepsShown = 15, totalSteps = 15, floorH = FLOOR_H) {
+    const riser = floorH / totalSteps;
+    const tread = (x1 - x0) / totalSteps;
+    const count = totalSteps;
+    for (let i = 0; i < count; i++) {
+      const yTop = (i + 1) * riser;
+      const yBase = i < 4 ? 0 : Math.max(0, yTop - 0.34);
+      const sx0 = dirX > 0 ? (x0 + i * tread) : (x1 - (i + 1) * tread);
+      const sx1 = dirX > 0 ? (x0 + (i + 1) * tread) : (x1 - i * tread);
+      addBox(parent, sx0, sx1, yBase, yTop, z0, z1, mats.oakWood);
+    }
+  }
+
   function addCampanaFDVClass60(parent, wallX, wallZ, yBottom, rotY = 0) {
     const g = placeGroup(parent, wallX, yBottom, wallZ, rotY);
     const shape = new THREE.Shape();
@@ -977,18 +1087,17 @@ export function createB504DuplexModel(THREE) {
   function addGardenShrub(parent, cx, cz, scale = 1.0, yBase = 0.18) {
     const g = placeGroup(parent, cx, yBase, cz, 0);
     g.scale.setScalar(scale);
-    const leafGeo = new THREE.BoxGeometry(0.11, 0.014, 0.50);
-    for (let i = 0; i < 12; i++) {
-      const a = (i / 12) * Math.PI * 2 + (i % 2) * 0.18;
-      const tier = i % 2;
-      const pivot = new THREE.Group();
-      pivot.position.set(0, 0.06 + tier * 0.08, 0);
-      pivot.rotation.y = a;
-      const blade = new THREE.Mesh(leafGeo, tier === 0 ? mats.plantLeaf : mats.plantLeafLight);
-      blade.position.set(0, 0.20, 0.22);
-      blade.rotation.x = tier === 0 ? 0.50 : 0.86;
-      pivot.add(blade);
-      g.add(pivot);
+    // Arbusto ornamental redondeado con macetero bajo limpio (sin puntas poligonales)
+    addPart(g, new THREE.CylinderGeometry(0.18, 0.14, 0.14, 16), mats.concrete, 0, 0.07, 0);
+    const spheres = [
+      [0, 0.28, 0, 0.22, mats.plantLeaf],
+      [-0.14, 0.23, 0.08, 0.16, mats.plantLeafLight],
+      [0.14, 0.24, -0.06, 0.16, mats.plantLeafLight],
+      [0.05, 0.22, 0.14, 0.15, mats.plantLeaf],
+      [-0.08, 0.24, -0.12, 0.15, mats.plantLeaf],
+    ];
+    for (const [sx, sy, sz, sr, sm] of spheres) {
+      addPart(g, new THREE.SphereGeometry(sr, 14, 12), sm, sx, sy, sz);
     }
     return g;
   }
@@ -1038,22 +1147,25 @@ export function createB504DuplexModel(THREE) {
 
   // Fachada Sur N1 (z = 7.05..7.17) con ventanas y mampara exactas
   addWall(level1Group, 0.00, 1.00, 7.05, 7.17);
-  addWindowSegment(level1Group, 1.00, 2.50, 7.05, 7.17, 0.80, WALL_H, 2);   // Ventana Dorm 1 (1.50 m CAD)
+  addWindowSegment(level1Group, 1.00, 2.50, 7.05, 7.17, 0.90, WALL_H, 2, false); // Ventanal Dorm 1 con antepecho
   addWall(level1Group, 2.50, 4.80, 7.05, 7.17);
-  addWindowSegment(level1Group, 4.80, 6.65, 7.05, 7.17, 0.80, WALL_H, 2);   // Ventana Dorm 2 (1.85 m CAD)
+  addWindowSegment(level1Group, 4.80, 6.65, 7.05, 7.17, 0.90, WALL_H, 2, false); // Ventanal Dorm 2 con antepecho
   addWall(level1Group, 6.65, 6.85, 7.05, 7.17);
-  addWindowSegment(level1Group, 6.85, 8.75, 7.05, 7.17, 0.80, WALL_H, 2);   // Ventana Dorm 3 (1.90 m CAD)
+  addWindowSegment(level1Group, 6.85, 8.75, 7.05, 7.17, 0.90, WALL_H, 2, false); // Ventanal Dorm 3 con antepecho
   addWall(level1Group, 8.75, 9.90, 7.05, 7.17);
-  addWindowSegment(level1Group, 9.90, 11.70, 7.05, 7.17, 1.05, WALL_H, 2); // Ventana Cocina (1.80 m CAD)
+  addWindowSegment(level1Group, 9.90, 11.70, 7.05, 7.17, 1.05, WALL_H, 2, false); // Ventana Cocina
   addWall(level1Group, 11.70, 12.25, 7.05, 7.17);
-  addWindowSegment(level1Group, 12.25, 15.05, 7.05, 7.17, 0.05, WALL_H, 3); // Mampara Sala-Comedor
+  addWindowSegment(level1Group, 12.25, 15.05, 7.05, 7.17, 0.90, WALL_H, 3, false); // Ventanal Sala-Comedor con antepecho (sin balcon)
   addWall(level1Group, 15.05, 15.38, 7.05, 7.17);
 
   // Tabiques interiores Nivel 1
   // 1) Baño 1 + Ducto 1 + acceso suite Dorm 1
   addWall(level1Group, 0.15, 2.62, 3.13, 3.25); // Sur Baño 1
   addWall(level1Group, 2.50, 2.62, 2.25, 3.81); // Este Baño 1 + tabique 0.12 m costado Este clóset Dorm 1
-  addDoor(level1Group, 2.50, 1.49, 0.78, -Math.PI / 2, -Math.PI * 0.48); // Puerta Baño 1 abre hacia adentro (libre de enchape norte)
+  addDoorOpening(level1Group, "z", 2.50, 2.62, 1.45, 2.25, 2.56, 1.484, -Math.PI / 2, 0); // Puerta Baño 1 cerrada
+  addZocalo(level1Group, 2.486, 2.50, 2.28, 3.13, 0.10, mats.zocaloGris); // Este Baño 1 sur marco
+  addZocalo(level1Group, 0.15, 2.50, 3.116, 3.13, 0.10, mats.zocaloGris); // Sur Baño 1
+  addZocalo(level1Group, 0.15, 0.164, 1.15, 2.45, 0.10, mats.zocaloGris); // Oeste Baño 1
   // Ducto sanitario 1 (extremo oeste Baño 1 — cap limpio sin z-fighting)
   addWall(level1Group, 0.15, 0.58, 2.45, 3.13, WALL_H);
 
@@ -1070,7 +1182,10 @@ export function createB504DuplexModel(THREE) {
   addWall(level1Group, 4.78, 5.93, 2.45, 2.57); // Norte B-2 tramo Este SÓLIDO (sin puerta al pasillo)
   addWall(level1Group, 5.81, 5.93, 3.28, 4.66); // Este B-2 (vano puerta ESTE z = 2.57..3.28 + tabique clóset Dorm 2)
   addWall(level1Group, 3.35, 5.93, 3.98, 4.10); // Sur B-2 (tapa clóset Este Dorm 1 y clóset Dorm 2)
-  addDoor(level1Group, 5.81, 2.62, 0.70, Math.PI, 0); // Puerta B-2 en muro ESTE, abre 90° Oeste pegada muro Norte interior
+  addDoorOpening(level1Group, "z", 5.81, 5.93, 2.57, 3.28, 5.87, 2.604, -Math.PI / 2, 0); // Puerta Baño 2 cerrada
+  addZocalo(level1Group, 5.796, 5.81, 3.31, 3.98, 0.10, mats.zocaloGris); // Este Baño 2 sur marco
+  addZocalo(level1Group, 4.18, 5.81, 3.966, 3.98, 0.10, mats.zocaloGris); // Sur Baño 2
+  addZocalo(level1Group, 3.47, 3.484, 2.57, 3.46, 0.10, mats.zocaloGris); // Oeste Baño 2
   addWall(level1Group, 3.47, 4.18, 3.46, 3.98, WALL_H); // Ducto 2 (esquina SW de B-2)
 
   // 3) Tabique central Dorm 2 / Dorm 3 (sobresale hasta z = 3.55 en Hall) + puertas gemelas simétricas (1.72 m Hall)
@@ -1083,29 +1198,34 @@ export function createB504DuplexModel(THREE) {
   addWall(level1Group, 7.65, 8.05, 2.45, 2.57); // Norte B-V jamba Oeste
   addWall(level1Group, 7.65, 9.67, 3.98, 4.10); // Sur B-V
   addWall(level1Group, 9.55, 9.67, 2.45, 7.05); // Divisor B-V & Dorm 3 / Cocina
-  addDoor(level1Group, 8.73, 2.59, 0.72, -Math.PI / 2, 0); // Puerta B-V bisagra jamba Este, abre 90° Sur dentro de B-V
+  addDoorOpening(level1Group, "x", 2.45, 2.57, 8.05, 8.77, 8.084, 2.51, 0, 0); // Puerta B-V N1 cerrada
+  addZocalo(level1Group, 7.77, 8.02, 2.57, 2.584, 0.10, mats.zocaloGris); // Norte B-V oeste marco
+  addZocalo(level1Group, 7.77, 7.784, 2.57, 3.98, 0.10, mats.zocaloGris); // Oeste B-V
   addWall(level1Group, 8.77, 10.35, 2.45, 2.95, WALL_H); // Ducto Cocina (NE de B-V saliente hacia Norte Cocina)
   addWall(level1Group, 10.35, 10.90, 2.75, 2.95, WALL_H); // Mocheta estructural Norte Cocina continua a la cara Sur del ducto (z=2.95)
 
   // 5) Escalera en U N1 -> N2 exacta según CAD acotado (hueco abierto x: 13.33..15.23 [1.90m], z: 1.45..3.25 [1.80m])
-  // Tramo 1 (pasos 1..5 subiendo hacia +X en z: 1.45..2.33, 5 huellas de 0.25 m = 13.33..14.58)
+  // Tramo 1 solido (pasos 1..5 subiendo hacia +X en z: 1.45..2.33, apoyado al piso y=0)
   const riser = FLOOR_H / 15;
   for (let i = 0; i < 5; i++) {
     const yTop = (i + 1) * riser;
     const x0 = 13.33 + i * 0.25;
-    addBox(level1Group, x0, x0 + 0.255, Math.max(0, yTop - 0.16), yTop, 1.45, 2.33, mats.oakWood);
+    addBox(level1Group, x0, x0 + 0.255, 0, yTop, 1.45, 2.33, mats.oakWood);
   }
-  // Giro / Descanso Este (pasos 6..9 en x: 14.58..15.23, 0.65 m exactos)
-  addBox(level1Group, 14.58, 15.23, 5 * riser, 6 * riser, 1.45, 2.08, mats.oakWood);
-  addBox(level1Group, 14.58, 15.23, 6 * riser, 7 * riser, 2.08, 2.35, mats.oakWood);
-  addBox(level1Group, 14.58, 15.23, 7 * riser, 8 * riser, 2.35, 2.78, mats.oakWood);
-  addBox(level1Group, 14.58, 15.23, 8 * riser, 9 * riser, 2.78, 3.25, mats.oakWood);
-  // Tramo 2 (pasos 10..14 subiendo hacia -X en z: 2.37..3.25, 5 huellas de 0.25 m = 14.58..13.33; paso 15 desemboca directo en losa N2 x=13.33)
+  // Giro / Descanso Este solido (pasos 6..9 en x: 14.58..15.23)
+  addBox(level1Group, 14.58, 15.23, 0, 6 * riser, 1.45, 2.08, mats.oakWood);
+  addBox(level1Group, 14.58, 15.23, 0, 7 * riser, 2.08, 2.35, mats.oakWood);
+  addBox(level1Group, 14.58, 15.23, 0, 8 * riser, 2.35, 2.78, mats.oakWood);
+  addBox(level1Group, 14.58, 15.23, 0, 9 * riser, 2.78, 3.25, mats.oakWood);
+  // Tabique central caja escalera + muro bajo lateral Sur (cero peldanos volados)
+  addWall(level1Group, 13.33, 14.58, 2.33, 2.37, 1.75, 0);
+  addWall(level1Group, 13.33, 15.23, 3.25, 3.35, 1.05, 0);
+  // Tramo 2 solido (pasos 10..14 subiendo hacia -X en z: 2.37..3.25)
   for (let i = 0; i < 5; i++) {
     const stepNum = 10 + i;
     const yTop = stepNum * riser;
     const x1 = 14.58 - i * 0.25;
-    addBox(level1Group, x1 - 0.255, x1, Math.max(0, yTop - 0.16), yTop, 2.37, 3.25, mats.oakWood);
+    addBox(level1Group, x1 - 0.255, x1, 0, yTop, 2.37, 3.25, mats.oakWood);
   }
 
   // =========================================================================
@@ -1189,10 +1309,10 @@ export function createB504DuplexModel(THREE) {
 
   // Dormitorio Principal (Dorm 1)
   // Clóset Norte (debajo de Baño 1, 0 cm pegado) + Clóset Este (0.60 m exacto pegado a x=3.95 y z=7.05) con tiradores aluminio 3D
-  addClosetMIAMI(level1Group, 0.15, 2.50, 3.25, 3.81, "+Z", 4, 2.24);
-  addClosetMIAMI(level1Group, 3.35, 3.95, 4.10, 7.05, "-X", 4, 2.24);
+  addClosetLiso(level1Group, 0.15, 2.50, 3.25, 3.81, "+Z", 4, 2.40);
+  addClosetLiso(level1Group, 3.35, 3.95, 4.10, 7.05, "-X", 4, 2.40);
   addBox(level1Group, 0.25, 2.55, 0.015, 0.03, 4.30, 6.65, mats.rug);
-  addDetailedBed(level1Group, 1.24, 5.48, 1.62, 1.98, -Math.PI / 2, "both"); // Cabecera al Oeste
+  addDetailedBed(level1Group, 1.22, 5.48, 1.62, 1.98, -Math.PI / 2, "both"); // Cabecera al Oeste (pegada x=0.15)
 
   // Baño 1: Enchape cerámico blanco 30x60 + Sardinel + Ducha izquierda + Inodoro + Vanitorio
   addWallTilePanel(level1Group, 0.15, 0.166, 0.02, WALL_H - 0.04, 1.45, 2.45, mats.bathWallTile, 1.20, 1.20); // Oeste (hasta ducto)
@@ -1220,14 +1340,14 @@ export function createB504DuplexModel(THREE) {
   addDetailedVanity(level1Group, 5.34, 3.72, 0.72, Math.PI);
 
   // Dormitorio 2: Clóset melamina blanca 18mm + tiradores aluminio 3D (x=4.07..5.81) + Cama Plaza y Media
-  addClosetMIAMI(level1Group, 4.07, 5.81, 4.10, 4.66, "+Z", 3, 2.24);
+  addClosetLiso(level1Group, 4.07, 5.81, 4.10, 4.66, "+Z", 3, 2.40);
   addBox(level1Group, 4.55, 6.65, 0.015, 0.03, 5.30, 6.88, mats.rug);
-  addDetailedBed(level1Group, 5.66, 6.18, 1.05, 1.90, Math.PI / 2, "right"); // Plaza y media, cabecera al Este
+  addDetailedBed(level1Group, 5.10, 6.18, 1.05, 1.90, -Math.PI / 2, "left"); // Plaza y media, cabecera al Oeste (pegada x=4.07)
 
   // Dormitorio 3: Clóset melamina blanca 18mm + tiradores aluminio 3D (x=7.77..9.55) + Cama Plaza y Media
-  addClosetMIAMI(level1Group, 7.77, 9.55, 4.10, 4.66, "+Z", 3, 2.24);
+  addClosetLiso(level1Group, 7.77, 9.55, 4.10, 4.66, "+Z", 3, 2.40);
   addBox(level1Group, 6.95, 9.05, 0.015, 0.03, 5.30, 6.88, mats.rug);
-  addDetailedBed(level1Group, 7.92, 6.18, 1.05, 1.90, -Math.PI / 2, "left"); // Plaza y media, cabecera al Oeste
+  addDetailedBed(level1Group, 8.52, 6.18, 1.05, 1.90, Math.PI / 2, "right"); // Plaza y media, cabecera al Este (pegada x=9.55)
 
   // Baño Visita N1 (Bowl en muro OESTE, Inodoro en muro ESTE, SIN ducha)
   addDetailedVanity(level1Group, 8.01, 3.24, 0.72, Math.PI / 2, true); // Respaldado muro Oeste (x=7.77), mirando Este +X
@@ -1259,10 +1379,13 @@ export function createB504DuplexModel(THREE) {
     return g;
   }
   addRefriNegra3D(level1Group, 10.02, 3.45, Math.PI / 2, 0.74, 1.80, 0.64);
-  // Mueble bajo oeste madera modulado + salpicadero enchape ladrillo 10.7x27cm + cuarzo + Encimera a Gas FDV Black 60 + muebles altos blancos HASTA EL TECHO con Campana FDV Class 60
-  addLowerCabinetRow(level1Group, 9.69, 10.29, 4.02, 7.03, 0.015, 0.88, "+X", 5, 4);
+  addWallTilePanel(level1Group, 9.67, 9.695, 0.02, WALL_H - 0.04, 3.00, 4.02, mats.subwayTile, 0.81, 0.856); // Salpicadero ladrillo blanco tras refri
+  // Mueble bajo oeste madera modulado dividido alrededor del Horno Neo 2.0 GN (z=4.83..5.43) + salpicadero ladrillo 10.7x27cm + cuarzo
+  addLowerCabinetRow(level1Group, 9.69, 10.29, 4.02, 4.83, 0.015, 0.88, "+X", 2, 0);
+  addLowerCabinetRow(level1Group, 9.69, 10.29, 5.43, 7.03, 0.015, 0.88, "+X", 3, 1);
   addBox(level1Group, 9.69, 10.31, 0.88, 0.92, 4.02, 7.03, mats.quartz);
-  addWallTilePanel(level1Group, 9.67, 9.695, 0.92, 1.62, 4.02, 6.45, mats.subwayTile, 0.81, 0.856); // Salpicadero ladrillo blanco 10.7x27cm
+  addWallTilePanel(level1Group, 9.67, 9.695, 0.92, 1.62, 4.02, 7.03, mats.subwayTile, 0.81, 0.856); // Salpicadero ladrillo blanco continuo hasta esquina SW
+  addWallTilePanel(level1Group, 9.69, 11.95, 0.92, 1.05, 7.025, 7.04, mats.subwayTile, 0.81, 0.856); // Salpicadero bajo ventana sur
   // Nicho para Microondas empotrado en Muebles Altos + Microondas Línea Negra 3D + mueble alto blanco hasta el techo encima
   function addNichoMicroondas3D(parent, x0, x1, z0, z1, y0, yTop, faceDir) {
     const nichoH = 0.40;
@@ -1292,27 +1415,28 @@ export function createB504DuplexModel(THREE) {
     }
     addUpperCabinetRow(parent, x0, x1, z0, z1, yMid, yTop, faceDir, 2);
   }
-  addUpperCabinetRow(level1Group, 9.69, 10.03, 4.02, 4.83, 1.56, WALL_H - 0.035, "+X", 2);
-  addUpperCabinetRow(level1Group, 9.69, 10.03, 4.83, 5.43, 1.70, WALL_H - 0.035, "+X", 2);
-  addUpperCabinetRow(level1Group, 9.69, 10.03, 5.43, 5.80, 1.56, WALL_H - 0.035, "+X", 1);
-  addNichoMicroondas3D(level1Group, 9.69, 10.05, 5.80, 6.42, 1.56, WALL_H - 0.035, "+X");
-  addBox(level1Group, 9.75, 9.95, 1.54, 1.56, 4.06, 4.81, mats.warmLed);
-  addBox(level1Group, 9.75, 9.95, 1.54, 1.56, 5.45, 6.38, mats.warmLed);
-  // Encimera a Gas FDV Black 60 (4 hornillas + parrillas hierro fundido + perillas) + Campana FDV Class 60 bajo mueble
-  addEncimeraGasFDV60(level1Group, 9.99, 5.13, 0.92, Math.PI / 2);
-  addCampanaFDVClass60(level1Group, 9.69, 5.13, 1.56, Math.PI / 2);
-  // Tramo sur cocina + península barra Este con muebles madera modulados, lavadero inox 3D + grifería cuello de cisne cromada + 3 banquetas
-  addLowerCabinetRow(level1Group, 10.29, 11.95, 6.45, 7.03, 0.015, 0.88, "-Z", 3);
-  addBox(level1Group, 10.29, 11.97, 0.88, 0.92, 6.43, 7.03, mats.quartz);
-  addLowerCabinetRow(level1Group, 11.35, 11.95, 4.88, 6.45, 0.015, 0.88, "-X", 3, -1, 0.20);
-  // Tablero cuarzo península dividido alrededor de cubeta inox (hueco real x:11.46..11.82, z:5.46..5.90)
-  addBox(level1Group, 11.33, 12.02, 0.88, 0.92, 4.86, 5.46, mats.quartz);
-  addBox(level1Group, 11.33, 12.02, 0.88, 0.92, 5.90, 6.45, mats.quartz);
-  addBox(level1Group, 11.33, 11.46, 0.88, 0.92, 5.46, 5.90, mats.quartz);
-  addBox(level1Group, 11.82, 12.02, 0.88, 0.92, 5.46, 5.90, mats.quartz);
+  addUpperCabinetRow(level1Group, 9.69, 10.03, 4.02, 4.83, 1.62, WALL_H - 0.035, "+X", 2);
+  addUpperCabinetRow(level1Group, 9.69, 10.03, 4.83, 5.43, 1.76, WALL_H - 0.035, "+X", 2);
+  addUpperCabinetRow(level1Group, 9.69, 10.03, 5.43, 5.80, 1.62, WALL_H - 0.035, "+X", 1);
+  addNichoMicroondas3D(level1Group, 9.69, 10.05, 5.80, 6.42, 1.62, WALL_H - 0.035, "+X");
+  addBox(level1Group, 9.75, 9.95, 1.60, 1.62, 4.06, 4.81, mats.warmLed);
+  addBox(level1Group, 9.75, 9.95, 1.60, 1.62, 5.45, 6.38, mats.warmLed);
+  // Encimera a Gas FDV Black 60 + Horno Neo 2.0 GN + Campana FDV Class 60 bajo mueble (y=1.62)
+  addTrioFDV(level1Group, 9.99, 5.13, 9.69, 5.13, Math.PI / 2);
+  // Tramo sur cocina (bajo ventana sur): muebles bajos continuos -Z con cubeta inox FDV (x=10.95, z=6.73)
+  addLowerCabinetRow(level1Group, 10.29, 10.75, 6.45, 7.03, 0.015, 0.88, "-Z", 1);
+  addLowerCabinetRow(level1Group, 10.75, 11.15, 6.45, 7.03, 0.015, 0.88, "-Z", 1, -1, 0.20);
+  addLowerCabinetRow(level1Group, 11.15, 11.95, 6.45, 7.03, 0.015, 0.88, "-Z", 2);
+  // Tablero cuarzo Sur dividido alrededor de poza inox bajo cubierta (hueco x:10.75..11.15, z:6.55..6.91)
+  addBox(level1Group, 10.29, 10.75, 0.88, 0.92, 6.43, 7.03, mats.quartz);
+  addBox(level1Group, 11.15, 11.97, 0.88, 0.92, 6.43, 7.03, mats.quartz);
+  addBox(level1Group, 10.75, 11.15, 0.88, 0.92, 6.43, 6.55, mats.quartz);
+  addBox(level1Group, 10.75, 11.15, 0.88, 0.92, 6.91, 7.03, mats.quartz);
+  addLavaderoInox3D(level1Group, 10.95, 6.73, 0.92, Math.PI, 0.48, 0.40, 0.17);
+  // Península barra desayunadora Este con cuarzo continuo + muebles bajos madera + 3 banquetas
+  addLowerCabinetRow(level1Group, 11.35, 11.95, 4.88, 6.45, 0.015, 0.88, "-X", 3);
+  addBox(level1Group, 11.33, 12.05, 0.88, 0.92, 4.86, 6.45, mats.quartz);
   addBox(level1Group, 11.92, 11.96, 0.85, 0.875, 4.90, 6.40, mats.warmLed);
-  // Lavadero inox 3D + grifería cuello de cisne cromada en península
-  addLavaderoInox3D(level1Group, 11.64, 5.68, 0.92, -Math.PI / 2, 0.48, 0.40, 0.17);
   // 3 Banquetas en lado Este de la barra
   addDetailedBarstool(level1Group, 12.22, 5.20, Math.PI / 2);
   addDetailedBarstool(level1Group, 12.22, 5.72, Math.PI / 2);
@@ -1433,14 +1557,18 @@ export function createB504DuplexModel(THREE) {
   addWall(level2Group, 10.41, 10.53, 1.05, 2.91, WALL_H);// Divisor Lavandería / Baño Visita
   addWall(level2Group, 10.41, 12.46, 1.05, 1.17, WALL_H);// Norte Baño Visita
   addWall(level2Group, 12.34, 12.46, 1.95, 3.03, WALL_H);// Este Baño Visita (tramo sur)
-  addDoor(level2Group, 12.34, 1.17, 0.78, -Math.PI / 2, -Math.PI * 0.48); // Puerta Baño Visita N2
+  addDoorOpening(level2Group, "z", 12.34, 12.46, 1.17, 1.95, 12.40, 1.204, -Math.PI / 2, 0); // Puerta Baño Visita N2 cerrada
+  addZocalo(level2Group, 10.53, 12.34, 1.17, 1.184, 0.10, mats.zocaloGris); // Norte BV N2
+  addZocalo(level2Group, 10.53, 10.544, 1.17, 2.91, 0.10, mats.zocaloGris); // Oeste BV N2
+  addZocalo(level2Group, 10.53, 12.34, 2.896, 2.91, 0.10, mats.zocaloGris); // Sur BV N2
+  addZocalo(level2Group, 12.326, 12.34, 1.98, 2.91, 0.10, mats.zocaloGris); // Este BV N2 sur marco
   // Ductos alineados 1:1 con N1 (cap limpio sin z-fighting!)
   addWall(level2Group, 4.07, 4.75, 3.50, 4.10, 1.35);   // Ducto 2 en borde Area Verde/Terraza
   addWall(level2Group, 9.35, 10.30, 2.45, 2.91, WALL_H); // Ducto 3 en Lavandería
 
   // Mampara corrediza piso-techo Sala de Estar <-> Terraza (x = 12.34, z: 3.03..6.23) y Sur Sala Estar (z = 6.23, x: 12.34..15.23)
   addWindowSegment(level2Group, 12.34, 12.46, 3.03, 6.23, 0.04, WALL_H, 3, true);
-  addWindowSegment(level2Group, 12.34, 15.23, 6.23, 6.35, 0.60, WALL_H, 3);
+  addWindowSegment(level2Group, 12.34, 15.23, 6.23, 6.35, 0.90, WALL_H, 3, false);
 
   // Baranda cristal templado + pasamanos inox en Nivel 2 rodeando el hueco de escalera (x:13.33..15.23, z:1.45..3.25):
   // - Lado Norte (z=1.45, x=13.33..15.23) + Intersección en L en lado Oeste mitad Norte (x=13.33, z=1.45..2.35 sobre Tramo 1)
@@ -1457,7 +1585,7 @@ export function createB504DuplexModel(THREE) {
   addBox(level2Group, 13.30, 13.36, 0.02, 1.02, 3.22, 3.28, mats.chrome); // Parante esquina SW (remate junto a desembarco abierto)
 
   // Techo semitransparente opcional (techa Lavandería, Baño Visita y Sala de Estar)
-  addBox(roofGroup, 8.33, 15.38, WALL_H, WALL_H + 0.08, 0.00, 3.03, mats.roofGlass);
+  addBox(roofGroup, 10.41, 15.38, WALL_H, WALL_H + 0.08, 0.00, 3.03, mats.roofGlass);
   addBox(roofGroup, 12.21, 15.38, WALL_H, WALL_H + 0.08, 3.03, 6.35, mats.roofGlass);
 
   // =========================================================================
@@ -1478,8 +1606,7 @@ export function createB504DuplexModel(THREE) {
   // Enchape 30x60 en paredes de ducha Baño Visita Completo N2 + Sardinel
   addWallTilePanel(level2Group, 10.55, 10.566, 0.02, WALL_H - 0.04, 1.17, 2.91, mats.bathWallTile, 1.20, 1.20); // Oeste
   addWallTilePanel(level2Group, 10.55, 12.34, 0.02, WALL_H - 0.04, 2.894, 2.91, mats.bathWallTile, 1.20, 1.20); // Sur
-  addBox(level2Group, 10.55, 11.36, 0.016, 0.095, 2.02, 2.09, mats.greyTile);
-  addBox(level2Group, 11.30, 11.37, 0.016, 0.095, 2.02, 2.90, mats.greyTile);
+  // Bano Visita N2 sin ducha segun plano acotado CAD
   // Zócalos Oficiales N2 Azotea (Cerámico Gris h = 10 cm, 100% pegados a muro, respetando hueco escalera)
   addZocalo(level2Group, 15.218, 15.23, 0.15, 1.45, 0.10, mats.zocaloGris); // Este Hall N2 (norte escalera)
   addZocalo(level2Group, 15.218, 15.23, 3.25, 6.23, 0.10, mats.zocaloGris); // Este Sala Estar N2 (sur escalera)
@@ -1487,7 +1614,7 @@ export function createB504DuplexModel(THREE) {
   addZocalo(level2Group, 8.45, 12.21, 3.03, 3.042, 0.10, mats.zocaloGris);  // Norte Terraza (hasta mampara)
   addDetailedToilet(level2Group, 10.90, 1.54, Math.PI / 2);      // Tanque limpio frente a enchape Oeste
   addDetailedVanity(level2Group, 11.82, 2.64, 0.72, Math.PI);    // Respaldado frente a enchape Sur
-  addCornerLShower(level2Group, 10.55, 11.34, 2.06, 2.89);       // Ducha cuadrada esquina SW 90° con doble mampara en L
+  // Bano Visita N2 sin ducha segun acotado
 
   // Sala de Estar N2 (porcelanato gris + alfombra + sofá + mesa centro + poltrona)
   addBox(level2Group, 12.80, 15.05, 0.015, 0.03, 4.10, 6.00, mats.rug);
@@ -1500,7 +1627,7 @@ export function createB504DuplexModel(THREE) {
   addDetailedCoffeeTable(level2Group, 6.08, 4.44, 0.44, 0.26, 0.35);                         // Mesa de centro exterior entre ambos
   addDetailedArmchair(level2Group, 6.08, 3.62, Math.PI, mats.fabricCream);                   // Poltrona mirando al Sur (+Z), frente al sofá
   addDetailedPlant(level2Group, 4.56, 5.65, 0.76, 0.02);
-  addDetailedKamadoBBQ(level2Group, 9.22, 3.45); // Kamado 3D junto a muro norte
+  addDetailedKamadoBBQ(level2Group, 9.22, 3.60); // Kamado 3D con holgura frente a muro norte
 
   // Comedor Exterior Terraza (mesa cuadrada madera + 4 sillas)
   const extX = 9.95, extZ = 4.95;
@@ -1589,7 +1716,7 @@ export function createB504DuplexModel(THREE) {
     riseActive = false;
     level1Group.scale.y = 1.0;
     level2Group.scale.y = 1.0;
-    if (nextMode === "stacked") {
+    if (nextMode === "stacked" || nextMode === "full") {
       level1Group.visible = true;
       level2Group.visible = true;
       n2VisibleTarget = true;

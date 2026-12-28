@@ -274,6 +274,7 @@ function makeMaterials(THREE, texs) {
       metalness: 0.22,
     }),
     novaRail: new THREE.MeshStandardMaterial({ color: 0x2f2722, roughness: 0.34, metalness: 0.56 }),
+    novaAlum: new THREE.MeshStandardMaterial({ color: 0xc8cfd6, roughness: 0.28, metalness: 0.45 }),
     fabricLight: new THREE.MeshStandardMaterial({ color: 0xdcd7cf, roughness: 0.88, metalness: 0.0 }),
     fabricCream: new THREE.MeshStandardMaterial({ color: 0xe8e4dc, roughness: 0.86, metalness: 0.0 }),
     fabricWarm: new THREE.MeshStandardMaterial({ color: 0x9b8e7e, roughness: 0.86, metalness: 0.0 }),
@@ -429,14 +430,14 @@ export function createB104FlatModel(THREE) {
     const railY0 = 0.93, railY1 = 1.02;
 
     // Riel inferior y superior (aluminio bronce oscuro delgado) + jambas solo en los extremos del muro
-    addBox(parent, x0, x1, sillH, sillH + 0.032, cz - 0.026, cz + 0.026, mats.novaRail);
-    addBox(parent, x0, x1, topH - 0.04, topH, cz - 0.026, cz + 0.026, mats.novaRail);
-    addBox(parent, x0, x0 + 0.022, sillH, topH, cz - 0.026, cz + 0.026, mats.novaRail);
-    addBox(parent, x1 - 0.022, x1, sillH, topH, cz - 0.026, cz + 0.026, mats.novaRail);
+    addBox(parent, x0, x1, sillH, sillH + 0.032, cz - 0.026, cz + 0.026, (mats.novaAlum || mats.novaRail));
+    addBox(parent, x0, x1, topH - 0.04, topH, cz - 0.026, cz + 0.026, (mats.novaAlum || mats.novaRail));
+    addBox(parent, x0, x0 + 0.022, sillH, topH, cz - 0.026, cz + 0.026, (mats.novaAlum || mats.novaRail));
+    addBox(parent, x1 - 0.022, x1, sillH, topH, cz - 0.026, cz + 0.026, (mats.novaAlum || mats.novaRail));
 
     if (isFullHeight) {
       // Travesaño horizontal continuo Sistema Nova (baranda intermedia bronce oscuro)
-      addBox(parent, x0, x1, railY0, railY1, cz - 0.038, cz + 0.038, mats.novaRail);
+      addBox(parent, x0, x1, railY0, railY1, cz - 0.038, cz + 0.038, (mats.novaAlum || mats.novaRail));
       // Vidrio fijo inferior (bajo travesaño) y hojas corredizas superiores (vidrio a vidrio, sin parantes negros)
       addBox(parent, x0 + 0.022, x1 - 0.022, sillH + 0.032, railY0, cz - 0.008, cz + 0.008, mats.glass);
       for (let i = 0; i < panes; i++) {
@@ -551,6 +552,7 @@ export function createB104FlatModel(THREE) {
 
   // Puerta según Memoria de Acabados Oficial MIAMI:
   // Principal -> MDF enchapado en Cedro + chapa de palanca | Interiores -> MDF pintado en Gloss Blanco + chapa de perilla
+  // Estandar DECAL: marco +0.015m y herrajes segun Memoria Acabados MIAMI (trimProtrude = 0.015)
   function addDoor(parent, hx, hz, width, angleRad, height = 2.08, isMain = false) {
     const pivot = new THREE.Group();
     pivot.position.set(px(hx), 0, pz(hz));
@@ -563,9 +565,13 @@ export function createB104FlatModel(THREE) {
       handle.position.set(width - 0.09, 0.98, 0);
       pivot.add(handle);
     } else {
-      for (const sz of [-0.042, 0.042]) {
-        const knob = new THREE.Mesh(new THREE.SphereGeometry(0.026, 12, 10), mats.chrome);
-        knob.position.set(width - 0.09, 0.96, sz);
+      for (const sz of [-1, 1]) {
+        const rosette = new THREE.Mesh(new THREE.CylinderGeometry(0.028, 0.028, 0.008, 16), mats.chrome);
+        rosette.rotation.x = Math.PI * 0.5;
+        rosette.position.set(width - 0.085, 0.95, sz * 0.024);
+        pivot.add(rosette);
+        const knob = new THREE.Mesh(new THREE.SphereGeometry(0.028, 16, 12), mats.chrome);
+        knob.position.set(width - 0.085, 0.95, sz * 0.052);
         pivot.add(knob);
       }
     }
@@ -658,8 +664,8 @@ export function createB104FlatModel(THREE) {
       g.add(new THREE.Mesh(new THREE.TubeGeometry(spoutCurve, 14, 0.010, 10, false), mats.chrome));
       addPart(g, new THREE.BoxGeometry(0.012, 0.012, 0.065), mats.chrome, 0, 0.925, -0.13, -0.22, 0, 0);
     }
-    addPart(g, new THREE.BoxGeometry(width * 0.86, 0.76, 0.025), mats.warmLed, 0, 1.48, -0.215);
-    addPart(g, new THREE.BoxGeometry(width * 0.82, 0.72, 0.03), mats.mirrorGlass, 0, 1.48, -0.205);
+    addPart(g, new THREE.BoxGeometry(width * 0.836, 0.736, 0.014), mats.inoxSatin, 0, 1.48, -0.214);
+    addPart(g, new THREE.BoxGeometry(width * 0.82, 0.72, 0.022), mats.mirrorGlass, 0, 1.48, -0.206);
     return g;
   }
 
@@ -1063,6 +1069,7 @@ export function createB104FlatModel(THREE) {
   // 4. CLÓSETS MELAMINA BLANCA 18mm + TIRADORES ALUMINIO 3D (MEMORIA MIAMI)
   // =========================================================================
   function addClosetMIAMI(parent, x0, x1, z0, z1, faceDir, doors, yTop = 2.30, singleEdge = "min") {
+    // Closet melamina blanca 18mm con tiradores verticales de aluminio (Memoria Acabados MIAMI)
     const doorT = 0.018;
     const isX = faceDir === "+X" || faceDir === "-X";
     const span = isX ? (z1 - z0) : (x1 - x0);
