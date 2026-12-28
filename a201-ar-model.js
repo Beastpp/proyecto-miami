@@ -487,11 +487,26 @@ export function createA201FlatModel(THREE) {
 
   // Estandar DECAL: marco +0.015m y herrajes segun Memoria Acabados MIAMI (trimProtrude = 0.015)
   function addDoor(parent, hx, hz, width, angleRad, height = 2.08, isMain = false) {
+    const frameMat = isMain ? mats.cedarWood : mats.closetWhite;
+    const isZDoor = Math.abs(Math.sin(angleRad)) > 0.7;
+    const fg = new THREE.Group();
+    fg.position.set(px(hx), 0, pz(hz));
+    fg.rotation.y = isZDoor ? -Math.PI / 2 : 0;
+    const fW = 0.032, fD = 0.175;
+    const j1 = new THREE.Mesh(new THREE.BoxGeometry(fW, height, fD), frameMat);
+    j1.position.set(fW * 0.5, height * 0.5, 0);
+    const j2 = new THREE.Mesh(new THREE.BoxGeometry(fW, height, fD), frameMat);
+    j2.position.set(width - fW * 0.5, height * 0.5, 0);
+    const head = new THREE.Mesh(new THREE.BoxGeometry(width, fW, fD), frameMat);
+    head.position.set(width * 0.5, height - fW * 0.5, 0);
+    fg.add(j1, j2, head);
+    parent.add(fg);
+
     const pivot = new THREE.Group();
     pivot.position.set(px(hx), 0, pz(hz));
     pivot.rotation.y = angleRad;
-    const leaf = new THREE.Mesh(new THREE.BoxGeometry(width, height, 0.042), isMain ? mats.cedarWood : mats.glossWhiteDoor);
-    leaf.position.set(width * 0.5, height * 0.5, 0);
+    const leaf = new THREE.Mesh(new THREE.BoxGeometry(width - fW * 2, height - fW, 0.042), isMain ? mats.cedarWood : mats.glossWhiteDoor);
+    leaf.position.set(width * 0.5, (height - fW) * 0.5, 0);
     pivot.add(leaf);
     if (isMain) {
       const handle = new THREE.Mesh(new THREE.BoxGeometry(0.12, 0.026, 0.085), mats.chrome);
@@ -922,7 +937,7 @@ export function createA201FlatModel(THREE) {
   addDoor(wallsGroup, 4.20, 11.42, 0.82, -Math.PI / 2);               // Cocina: bisagra Este, abre 90° Sur al ras muro Cocina/B-V
   addDoor(wallsGroup, 5.66, 12.30, 0.68, -Math.PI / 2);               // Baño Visita: bisagra Este, abre 90° Sur al ras muro Este B-V
   addDoor(wallsGroup, 5.71, 2.04, 0.68, 0);                           // Baño 1: bisagra Norte, abre 90° Este al ras muro Norte B-1
-  addDoor(wallsGroup, 5.73, 4.46, 0.88, Math.PI / 2);                 // Suite Dorm 1 corredor: bisagra Sur-Este, abre 90° Norte contra muro B-1
+  // Paso libre corredor Dorm 1 sin puerta (segun acotado A-201)
   addDoor(wallsGroup, 4.71, 5.54, 0.76, Math.PI);                     // Dorm 2: bisagra Sur-Este (en divisor D2/D3), abre 90° Oeste al ras muro D2/D3
   addDoor(wallsGroup, 4.71, 5.72, 0.76, Math.PI);                     // Dorm 3: bisagra Norte-Este (en divisor D2/D3), abre 90° Oeste al ras muro D2/D3
   addDoor(wallsGroup, 5.73, 5.30, 0.68, 0);                           // Baño 2: bisagra Norte, abre 90° Este al ras muro Norte B-2

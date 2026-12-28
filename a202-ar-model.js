@@ -243,9 +243,27 @@ export function createA202FlatModel(THREE) {
   }
   // Estandar DECAL: marco +0.015m y herrajes segun Memoria Acabados MIAMI (trimProtrude = 0.015)
   function addDoor(parent, hx, hz, width, angleRad, height = 2.08, isMain = false) {
+    const frameMat = isMain ? mats.cedarWood : mats.closetWhite;
+    const isZDoor = Math.abs(Math.sin(angleRad)) > 0.7;
+    // Marco perimetral con relieve + dintel sobre vano
+    const fg = new THREE.Group();
+    fg.position.set(px(hx), 0, pz(hz));
+    fg.rotation.y = isZDoor ? -Math.PI / 2 : 0;
+    const fW = 0.032, fD = 0.175;
+    const j1 = new THREE.Mesh(new THREE.BoxGeometry(fW, height, fD), frameMat);
+    j1.position.set(fW * 0.5, height * 0.5, 0);
+    const j2 = new THREE.Mesh(new THREE.BoxGeometry(fW, height, fD), frameMat);
+    j2.position.set(width - fW * 0.5, height * 0.5, 0);
+    const head = new THREE.Mesh(new THREE.BoxGeometry(width, fW, fD), frameMat);
+    head.position.set(width * 0.5, height - fW * 0.5, 0);
+    const lintel = new THREE.Mesh(new THREE.BoxGeometry(width, WALL_H - height - 0.035, 0.14), mats.wallBody);
+    lintel.position.set(width * 0.5, height + (WALL_H - height - 0.035) * 0.5, 0);
+    fg.add(j1, j2, head, lintel);
+    parent.add(fg);
+
     const pivot = new THREE.Group(); pivot.position.set(px(hx), 0, pz(hz)); pivot.rotation.y = angleRad;
-    const leaf = new THREE.Mesh(new THREE.BoxGeometry(width, height, 0.042), isMain ? mats.cedarWood : mats.glossWhiteDoor);
-    leaf.position.set(width * 0.5, height * 0.5, 0); pivot.add(leaf);
+    const leaf = new THREE.Mesh(new THREE.BoxGeometry(width - fW * 2, height - fW, 0.042), isMain ? mats.cedarWood : mats.glossWhiteDoor);
+    leaf.position.set(width * 0.5, (height - fW) * 0.5, 0); pivot.add(leaf);
     if (isMain) { const h = new THREE.Mesh(new THREE.BoxGeometry(0.12, 0.026, 0.085), mats.chrome); h.position.set(width - 0.09, 0.98, 0); pivot.add(h); }
     else for (const sz of [-0.042, 0.042]) { const k = new THREE.Mesh(new THREE.SphereGeometry(0.026, 12, 10), mats.chrome); k.position.set(width - 0.09, 0.96, sz); pivot.add(k); }
     parent.add(pivot);
@@ -549,8 +567,10 @@ export function createA202FlatModel(THREE) {
   addBox(furnitureGroup, 3.26, 4.00, 1.545, 1.56, 3.04, 3.32, mats.warmLed);
   addBox(furnitureGroup, 4.64, 5.42, 1.545, 1.56, 3.04, 3.32, mats.warmLed);
 
-  // Península Sur con poza inox + 2 banquetas altas
+  // Península Sur con poza inox + remate lateral cascada cuarzo + 2 banquetas altas
   addLowerCabinetRow(furnitureGroup, 2.42, 5.44, 4.78, 5.38, 0.016, 0.86, "-Z", 5, 0, 0.20);
+  addBox(furnitureGroup, 2.40, 2.44, 0.016, 0.90, 4.76, 5.40, mats.quartz); // Cascada lateral limpia
+  addBox(furnitureGroup, 2.44, 5.44, 0.016, 0.86, 5.36, 5.40, mats.woodMelamine); // Respaldo limpio bajo barra
   addBox(furnitureGroup, 2.40, 4.66, 0.86, 0.90, 4.76, 5.40, mats.quartz);
   addBox(furnitureGroup, 5.18, 5.46, 0.86, 0.90, 4.76, 5.40, mats.quartz);
   addBox(furnitureGroup, 4.66, 5.18, 0.86, 0.90, 4.76, 4.88, mats.quartz);
