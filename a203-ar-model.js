@@ -868,6 +868,7 @@ export function createA203FlatModel(THREE) {
   addWall(wallsGroup, 1.29, 5.08, 5.18, 5.30);
   addWall(wallsGroup, 1.29, 1.41, 5.30, 7.00);          // Tabique vertical Oeste Dorm 2 detrás clóset
   addWall(wallsGroup, 1.07, 2.01, 7.00, 7.12);          // Barra T invertida: mocheta Oeste + cierre Sur clóset Dorm 2
+  addWall(wallsGroup, 0.15, 1.07, 7.00, 7.12, WALL_H - 2.08, 2.08); // Dintel puerta Suite Dorm 1
   addDoor(wallsGroup, 0.17, 7.08, 0.90, Math.PI / 2);   // Puerta ingreso Suite Dorm 1 abre 90° Norte pegada muro Oeste
 
   // Divisor Dorm 2 | Baño 2 + puerta Dorm 2 + caja B-2
