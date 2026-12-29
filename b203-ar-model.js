@@ -434,7 +434,7 @@ export function createB203FlatModel(THREE) {
     const len = Math.abs(end - start);
     const mid = (start + end) * 0.5;
     const y0 = 1.56;
-    const h = 0.82;
+    const h = 0.91;
     const bodyMid = backCoord + frontDir * (depth * 0.5);
     const frontPlane = backCoord + frontDir * (depth - 0.008);
     if (axis === "X") {
@@ -635,13 +635,12 @@ export function createB203FlatModel(THREE) {
   addBox(wallsGroup, 3.57, 0.016, 0.96, 4.755, 0.008, 12.37, mats.greyTile, false, true); // Balcon Sala
 
   // ==================== 2. MUROS PERIMETRALES E INTERIORES ====================
-  // Perimetro Oeste (x = 0.00..0.15)
-  addWallSegment(0.00, 5.24, 0.15, 11.89);
+  // Perimetro Oeste (x = 0.00..0.15) con Puerta Principal (z = 5.36..6.28)
+  addWallSegment(0.00, 6.28, 0.15, 11.89);
+  addDoorOpening("Z", 0.075, 0.15, 5.36, 6.28, 2.12, true, Math.PI * 0.5, true);
 
-  // Perimetro Norte bloque principal (z = 5.24..5.36, x = 0.00..6.99) con Puerta Principal (x = 3.05..3.97)
-  addWallSegment(0.00, 5.24, 3.05, 5.36);
-  addDoorOpening("X", 5.30, 0.12, 3.05, 3.97, 2.12, true, -Math.PI * 0.5, true);
-  addWallSegment(3.97, 5.24, 7.14, 5.36);
+  // Perimetro Norte bloque principal (z = 5.24..5.36, x = 0.00..7.14) 100% ciego
+  addWallSegment(0.00, 5.24, 7.14, 5.36);
 
   // Ala NE (Dorm 2 + Bano 2 + Pasadizo): x = 6.99..10.17, z = 0.00..5.24
   addWallSegment(6.99, 0.00, 7.14, 5.24); // Muro Oeste ala NE
@@ -650,10 +649,12 @@ export function createB203FlatModel(THREE) {
   addWallSegment(8.70, 0.00, 10.17, 0.12); // Norte Dorm 2 der
   addWallSegment(9.92, 0.12, 10.17, 11.89); // Perimetro Este completo (0.25m estructural)
 
-  // Perimetro Sur (z = 11.77..11.89): Cocina Ventanal, Sala MAMPARA, Dorm 1 Ventanal
-  addWallSegment(0.00, 11.77, 0.80, 11.89);
-  addWindowSegment("X", 11.83, 0.12, 0.80, 2.30, 0.90, false); // Ventanal Cocina
-  addWallSegment(2.30, 11.77, 3.15, 11.89);
+  // Perimetro Sur (z = 11.77..11.89): Cocina 2 Ventanas separadas por placa central, Sala MAMPARA, Dorm 1 Ventanal
+  addWallSegment(0.00, 11.77, 0.20, 11.89);
+  addWindowSegment("X", 11.83, 0.12, 0.20, 0.90, 0.90, false); // Ventana Cocina Oeste
+  addWallSegment(0.90, 11.77, 1.95, 11.89); // Placa central Cocina Sur
+  addWindowSegment("X", 11.83, 0.12, 1.95, 2.80, 0.90, false); // Ventana Cocina Este
+  addWallSegment(2.80, 11.77, 3.15, 11.89);
   addWindowSegment("X", 11.83, 0.12, 3.15, 6.42, 0.00, true); // MAMPARA Sala -> Balcon
   addWallSegment(6.42, 11.77, 6.75, 11.89);
   addWindowSegment("X", 11.83, 0.12, 6.75, 8.55, 0.90, false); // Ventanal Dorm 1
@@ -740,6 +741,7 @@ export function createB203FlatModel(THREE) {
   addUpperCabinetRow("Z", 0.15, 8.45, 10.85, 0.34, 1);
   addLavaderoInox3D(0.47, 9.65, Math.PI * 0.5);
   addLavarropaAmazonas3D(0.48, 11.35, Math.PI * 0.5);
+  addLavarropaAmazonas3D(2.50, 11.38, Math.PI);
 
   addLowerCabinetRow("Z", 2.85, 8.70, 11.20, 0.60, -1);
   addUpperCabinetRow("Z", 2.85, 8.70, 11.20, 0.34, -1);
@@ -747,8 +749,8 @@ export function createB203FlatModel(THREE) {
   addHornoNeo20FDV(2.26, 9.95, -Math.PI * 0.5);
   addCampanaFDVClass60(2.67, 9.95, -Math.PI * 0.5);
 
-  // BANO VISITA (sin ducha)
-  pro.addDetailedToilet(furnitureGroup, 0.52, 7.24, Math.PI * 0.5);
+  // BANO VISITA (sin ducha, inodoro contra muro Sur mirando al Norte)
+  pro.addDetailedToilet(furnitureGroup, 0.62, 7.30, Math.PI);
   addDetailedVanity(1.54, 6.58, 0.54, -Math.PI * 0.5);
   addMirror(1.78, 6.58, 0.52, 0.85, -Math.PI * 0.5);
 
@@ -764,14 +766,14 @@ export function createB203FlatModel(THREE) {
   addMirror(8.54, 5.10, 0.66, 0.88, Math.PI);
   pro.addDetailedToilet(furnitureGroup, 9.54, 3.70, -Math.PI * 0.5);
 
-  // DORMITORIO PRINCIPAL (Dorm 1)
+  // DORMITORIO PRINCIPAL (Dorm 1, cabecera pegada a muro Este x = 9.92)
   addClosetLiso("X", 7.16, 7.80, 9.92, 0.60, 1);
   addClosetLiso("X", 11.77, 8.72, 9.92, 0.60, -1);
-  pro.addDetailedBed(furnitureGroup, 8.86, 9.55, 1.60, 2.05, -Math.PI * 0.5, true);
+  pro.addDetailedBed(furnitureGroup, 8.92, 9.55, 1.56, 1.96, Math.PI * 0.5, "both");
 
-  // DORMITORIO 2 (Dorm 2)
+  // DORMITORIO 2 (Dorm 2, cabecera pegada a muro Este x = 9.92 en esquina NE)
   addClosetLiso("X", 3.20, 8.05, 9.92, 0.60, -1);
-  pro.addDetailedBed(furnitureGroup, 8.92, 1.45, 1.35, 1.95, -Math.PI * 0.5, true);
+  pro.addDetailedBed(furnitureGroup, 8.95, 0.88, 1.10, 1.90, Math.PI * 0.5, "right");
 
   // Techo de maqueta (oculto en modo cut)
   addBox(roofGroup, 10.17, 0.08, 6.65, 5.085, WALL_H + 0.04, 8.565, mats.roofGlass, false, false);

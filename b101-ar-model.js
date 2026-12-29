@@ -849,8 +849,11 @@ export function createB101FlatModel(THREE) {
   addWall(wallsGroup, 0.00, 9.82, -2.45, -2.30, 2.50);
   addWall(wallsGroup, 0.00, 0.15, -2.45, 0.00, 2.50);
   addWall(wallsGroup, 9.67, 9.82, -2.45, 0.00, 2.50);
-  addDetailedSofa(furnitureGroup, 6.20, -1.55, 1.90, 0.80, Math.PI, mats.oakWood, mats.fabricCream);
-  addDetailedCoffeeTable(furnitureGroup, 6.20, -0.70, 0.28, 0.45, 0.35);
+  addDetailedSofa(furnitureGroup, 6.20, -1.84, 2.00, 0.82, Math.PI, mats.oakWood, mats.fabricCream);
+  addDetailedCoffeeTable(furnitureGroup, 6.20, -0.98, 0.28, 0.45, 0.35);
+  addDetailedArmchair(furnitureGroup, 4.45, -1.15, -Math.PI / 2, mats.fabricCream);
+  addDetailedPlant(furnitureGroup, 1.00, -1.85, 0.95, 0.014);
+  addDetailedPlant(furnitureGroup, 8.80, -1.85, 0.95, 0.014);
   // 1. LOSA BASE Y PISOS (B-101 · 64.36 m2 + Terraza)
   addBox(level1Group, 0.00, 10.95, -0.14, 0.00, 0.00, 5.17, mats.slabEdge);
   addBox(level1Group, 10.95, 13.07, -0.14, 0.00, 1.22, 5.17, mats.slabEdge);
@@ -929,13 +932,14 @@ export function createB101FlatModel(THREE) {
   addDetailedLaundrySink(furnitureGroup, 9.02, 0.42, 0);
   addDetailedWasher(furnitureGroup, 10.42, 0.42, 0);
   addDetailedKitchenCounter(furnitureGroup, 8.74, 9.34, 1.15, 2.85);
+  addUpperCabinetRow(furnitureGroup, 8.74, 9.08, 1.15, 2.85, 1.48, 2.47, "+X", 4);
   addLavaderoInox3D(furnitureGroup, 9.04, 1.95, 0.92, Math.PI / 2, 0.48, 0.40, 0.17);
   addWallTilePanel(furnitureGroup, 8.74, 8.76, 0.92, 1.62, 1.15, 2.85, mats.subwayTile, 0.81, 0.856);
   addDetailedFridge(furnitureGroup, 9.09, 3.45, -Math.PI / 2);
   addDetailedKitchenCounter(furnitureGroup, 10.77, 11.37, 1.47, 3.91);
   addWallTilePanel(furnitureGroup, 11.35, 11.37, 0.92, 1.62, 1.47, 3.91, mats.subwayTile, 0.81, 0.856);
   addTrioFDV(furnitureGroup, 11.07, 2.65, 11.37, 2.65, -Math.PI / 2);
-  addUpperCabinetRow(furnitureGroup, 11.03, 11.37, 1.47, 3.91, 1.48, 2.15, "-X", 4);
+  addUpperCabinetRow(furnitureGroup, 11.03, 11.37, 1.47, 3.91, 1.48, 2.47, "-X", 4);
 
   root.add(level1Group);
   let mode = "full";
