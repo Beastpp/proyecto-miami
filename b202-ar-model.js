@@ -1117,11 +1117,11 @@ export function createB202FlatModel(THREE) {
   // 8. DORMITORIOS (CAMAS ACOLCHADAS REALISTAS 3D)
   // =========================================================================
   // Dormitorio 2 (cama 1.08 x 1.92 m, cabecera al Norte z=0.96, velador lado Este interior)
-  addDetailedBed(furnitureGroup, 6.08, 2.04, 0.90, 1.90, Math.PI, "left");
+  addDetailedBed(furnitureGroup, 5.98, 1.95, 0.92, 1.90, Math.PI, "left");
 
   // Dormitorio Principal (Queen 1.56 x 1.96 m, cabecera al Este x=13.25, 2 veladores)
-  addBox(furnitureGroup, 10.75, 13.05, 0.015, 0.024, 2.15, 4.65, mats.rug);
-  addDetailedBed(furnitureGroup, 12.16, 3.41, 1.56, 1.96, Math.PI / 2, "both");
+  addBox(furnitureGroup, 10.85, 13.15, 0.015, 0.024, 2.25, 4.55, mats.rug);
+  addDetailedBed(furnitureGroup, 12.28, 3.41, 1.52, 1.92, Math.PI / 2, "both");
 
   // =========================================================================
   // 8B. ZÓCALOS OFICIALES MEMORIA MIAMI (100% PEGADOS A MURO, CERO CRUCES DE PUERTA)

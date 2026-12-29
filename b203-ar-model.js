@@ -728,7 +728,7 @@ export function createB203FlatModel(THREE) {
   pro.addDetailedDiningChair(furnitureGroup, 5.48, 7.40, -Math.PI * 0.5);
 
   addBox(furnitureGroup, 2.30, 0.012, 1.80, 4.65, 0.020, 9.95, mats.rug, false, true);
-  pro.addDetailedSofa(furnitureGroup, 5.88, 9.95, 2.15, 0.88, -Math.PI * 0.5, mats.fabricCream, mats.fabricWarm);
+  pro.addDetailedSofa(furnitureGroup, 5.88, 9.95, 2.15, 0.88, Math.PI * 0.5, mats.fabricCream, mats.fabricWarm);
   pro.addDetailedCoffeeTable(furnitureGroup, 4.82, 9.95, 0.42, 0.62, 0.40);
   pro.addDetailedTVConsole(furnitureGroup, 3.24, 9.95, 1.65, Math.PI * 0.5);
   pro.addDetailedArmchair(furnitureGroup, 4.70, 8.68, 0, mats.fabricLight);
