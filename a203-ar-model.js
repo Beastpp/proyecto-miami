@@ -774,6 +774,13 @@ export function createA203FlatModel(THREE) {
     }
   }
 
+  function addHornoNeo20FDV(parent, cx, cz, rotY = 0) {
+    const g = placeGroup(parent, cx, 0.44, cz, rotY);
+    addPart(g, new THREE.BoxGeometry(0.595, 0.595, 0.028), mats.blackGlass, 0, 0, 0);
+    addPart(g, new THREE.BoxGeometry(0.595, 0.10, 0.032), mats.steel, 0, 0.245, 0);
+    addPart(g, new THREE.BoxGeometry(0.48, 0.018, 0.036), mats.chrome, 0, 0.14, 0.024);
+  }
+
   function addCampanaFDVClass60(parent, wallX, wallZ, yBottom, rotY = 0) {
     const g = placeGroup(parent, wallX, yBottom, wallZ, rotY);
     const shape = new THREE.Shape();
@@ -1027,6 +1034,7 @@ export function createA203FlatModel(THREE) {
   addBox(furnitureGroup, 1.53, 4.17, 0.86, 0.90, 11.22, 11.84, mats.quartz);
   addWallTilePanel(furnitureGroup, 1.53, 4.17, 0.90, 1.62, 11.818, 11.84, mats.subwayTile, 0.81, 0.856);
   addEncimeraGasFDV60(furnitureGroup, 2.85, 11.53, 0.90, Math.PI);
+  addHornoNeo20FDV(furnitureGroup, 2.85, 11.24, Math.PI);
   addUpperCabinetRow(furnitureGroup, 1.55, 2.55, 11.48, 11.83, 1.56, WALL_H - 0.035, "-Z", 2);
   addUpperCabinetRow(furnitureGroup, 2.55, 3.15, 11.48, 11.83, 1.70, WALL_H - 0.035, "-Z", 2);
   addCampanaFDVClass60(furnitureGroup, 2.85, 11.83, 1.56, Math.PI);
