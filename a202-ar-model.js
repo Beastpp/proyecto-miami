@@ -242,24 +242,24 @@ export function createA202FlatModel(THREE) {
     const mesh = new THREE.Mesh(geo, mat); mesh.position.set(px((x0 + x1) * 0.5), (y0 + y1) * 0.5, pz((z0 + z1) * 0.5)); parent.add(mesh); return mesh;
   }
   // Estandar DECAL: marco +0.015m y herrajes segun Memoria Acabados MIAMI (trimProtrude = 0.015)
-  function addDoor(parent, hx, hz, width, angleRad, height = 2.08, isMain = false) {
+  function addDoor(parent, hx, hz, width, angleRad, height = 2.08, isMain = false, frameAngleRad = null) {
     const frameMat = isMain ? mats.cedarWood : mats.closetWhite;
-    const isZDoor = Math.abs(Math.sin(angleRad)) > 0.7;
-    // Marco perimetral con relieve + dintel sobre vano
-    const fg = new THREE.Group();
-    fg.position.set(px(hx), 0, pz(hz));
-    fg.rotation.y = isZDoor ? -Math.PI / 2 : 0;
     const fW = 0.032, fD = 0.175;
-    const j1 = new THREE.Mesh(new THREE.BoxGeometry(fW, height, fD), frameMat);
-    j1.position.set(fW * 0.5, height * 0.5, 0);
-    const j2 = new THREE.Mesh(new THREE.BoxGeometry(fW, height, fD), frameMat);
-    j2.position.set(width - fW * 0.5, height * 0.5, 0);
-    const head = new THREE.Mesh(new THREE.BoxGeometry(width, fW, fD), frameMat);
-    head.position.set(width * 0.5, height - fW * 0.5, 0);
-    const lintel = new THREE.Mesh(new THREE.BoxGeometry(width, WALL_H - height - 0.035, 0.14), mats.wallBody);
-    lintel.position.set(width * 0.5, height + (WALL_H - height - 0.035) * 0.5, 0);
-    fg.add(j1, j2, head, lintel);
-    parent.add(fg);
+    if (frameAngleRad !== null) {
+      const fg = new THREE.Group();
+      fg.position.set(px(hx), 0, pz(hz));
+      fg.rotation.y = frameAngleRad;
+      const j1 = new THREE.Mesh(new THREE.BoxGeometry(fW, height, fD), frameMat);
+      j1.position.set(fW * 0.5, height * 0.5, 0);
+      const j2 = new THREE.Mesh(new THREE.BoxGeometry(fW, height, fD), frameMat);
+      j2.position.set(width - fW * 0.5, height * 0.5, 0);
+      const head = new THREE.Mesh(new THREE.BoxGeometry(width, fW, fD), frameMat);
+      head.position.set(width * 0.5, height - fW * 0.5, 0);
+      const lintel = new THREE.Mesh(new THREE.BoxGeometry(width, WALL_H - height - 0.035, 0.14), mats.wallBody);
+      lintel.position.set(width * 0.5, height + (WALL_H - height - 0.035) * 0.5, 0);
+      fg.add(j1, j2, head, lintel);
+      parent.add(fg);
+    }
 
     const pivot = new THREE.Group(); pivot.position.set(px(hx), 0, pz(hz)); pivot.rotation.y = angleRad;
     const leaf = new THREE.Mesh(new THREE.BoxGeometry(width - fW * 2, height - fW, 0.042), isMain ? mats.cedarWood : mats.glossWhiteDoor);
@@ -531,10 +531,10 @@ export function createA202FlatModel(THREE) {
   // =========================================================================
   // 3. PUERTAS ABIERTAS 90° AL RAS DE SU MURO (1:1 ACOTADO A-202)
   // =========================================================================
-  addDoor(wallsGroup, 2.36, 1.90, 0.72, Math.PI / 2);                 // B-P: bisagra Derecha, abre 90° Norte dentro B-P
-  addDoor(wallsGroup, 1.595, 2.88, 0.78, Math.PI / 2);                 // Dorm 1: bisagra Oeste, abre 90° Norte al ras muro Oeste
-  addDoor(wallsGroup, 0.42, 9.80, 0.86, Math.PI / 2, 2.08, true);     // Ingreso Cedro: bisagra Oeste, abre 90° Norte muro Foyer
-  addDoor(wallsGroup, 1.56, 9.10, 0.64, 0);                           // B-V: bisagra Norte, abre 90° Este muro Norte B-V
+  addDoor(wallsGroup, 2.36, 1.90, 0.72, Math.PI / 2, 2.08, false, Math.PI);    // B-P: vano -X, abre 90° Norte dentro B-P
+  addDoor(wallsGroup, 1.595, 2.88, 0.78, Math.PI / 2, 2.08, false, 0);         // Dorm 1: vano +X, abre 90° Norte al ras muro Oeste
+  addDoor(wallsGroup, 0.42, 9.80, 0.86, Math.PI / 2, 2.08, true, 0);           // Ingreso Cedro: vano +X, abre 90° Norte muro Foyer
+  addDoor(wallsGroup, 1.56, 9.10, 0.64, 0, 2.08, false, -Math.PI / 2);         // B-V: vano +Z, abre 90° Este muro Norte B-V
 
   // =========================================================================
   // 4. DORM PRINCIPAL + CLÓSET + B-P + B-V + KITCHENETTE + SALA

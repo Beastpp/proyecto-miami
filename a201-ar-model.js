@@ -486,21 +486,22 @@ export function createA201FlatModel(THREE) {
   }
 
   // Estandar DECAL: marco +0.015m y herrajes segun Memoria Acabados MIAMI (trimProtrude = 0.015)
-  function addDoor(parent, hx, hz, width, angleRad, height = 2.08, isMain = false) {
+  function addDoor(parent, hx, hz, width, angleRad, height = 2.08, isMain = false, frameAngleRad = null) {
     const frameMat = isMain ? mats.cedarWood : mats.closetWhite;
-    const isZDoor = Math.abs(Math.sin(angleRad)) > 0.7;
-    const fg = new THREE.Group();
-    fg.position.set(px(hx), 0, pz(hz));
-    fg.rotation.y = isZDoor ? -Math.PI / 2 : 0;
     const fW = 0.032, fD = 0.175;
-    const j1 = new THREE.Mesh(new THREE.BoxGeometry(fW, height, fD), frameMat);
-    j1.position.set(fW * 0.5, height * 0.5, 0);
-    const j2 = new THREE.Mesh(new THREE.BoxGeometry(fW, height, fD), frameMat);
-    j2.position.set(width - fW * 0.5, height * 0.5, 0);
-    const head = new THREE.Mesh(new THREE.BoxGeometry(width, fW, fD), frameMat);
-    head.position.set(width * 0.5, height - fW * 0.5, 0);
-    fg.add(j1, j2, head);
-    parent.add(fg);
+    if (frameAngleRad !== null) {
+      const fg = new THREE.Group();
+      fg.position.set(px(hx), 0, pz(hz));
+      fg.rotation.y = frameAngleRad;
+      const j1 = new THREE.Mesh(new THREE.BoxGeometry(fW, height, fD), frameMat);
+      j1.position.set(fW * 0.5, height * 0.5, 0);
+      const j2 = new THREE.Mesh(new THREE.BoxGeometry(fW, height, fD), frameMat);
+      j2.position.set(width - fW * 0.5, height * 0.5, 0);
+      const head = new THREE.Mesh(new THREE.BoxGeometry(width, fW, fD), frameMat);
+      head.position.set(width * 0.5, height - fW * 0.5, 0);
+      fg.add(j1, j2, head);
+      parent.add(fg);
+    }
 
     const pivot = new THREE.Group();
     pivot.position.set(px(hx), 0, pz(hz));
@@ -900,7 +901,9 @@ export function createA201FlatModel(THREE) {
   // Baño 1 (z = 2.00..4.46, interior 1.20m -> x=5.88..7.08), Ducto (z=4.61..5.11), Baño 2 (z=5.26..7.70, interior 1.07m -> x=5.88..6.95)
   addWall(wallsGroup, 5.56, 7.23, 1.85, 2.00);                        // Muro Norte B-1
   addWall(wallsGroup, 7.08, 7.23, 2.00, 4.61);                        // Muro Este B-1
-  addWall(wallsGroup, 5.73, 5.88, 2.84, 4.61);                        // Muro Oeste B-1 (vano puerta z=2.00..2.84)
+  addWall(wallsGroup, 5.73, 5.88, 2.00, 2.04);                        // Retorno NW B-1
+  addWall(wallsGroup, 5.73, 5.88, 2.74, 4.61);                        // Muro Oeste B-1 (vano puerta z=2.04..2.74)
+  addWall(wallsGroup, 5.73, 5.88, 2.04, 2.74, WALL_H - 2.08, 2.08);   // Dintel puerta B-1
   addWall(wallsGroup, 5.73, 5.88, 4.46, 4.61);                        // Muro Sur B-1 tramo Oeste
   addWindowSegment(wallsGroup, 5.88, 6.55, 4.46, 4.61, 1.65, WALL_H, 1); // Ventana alta B-1 hacia ducto
   addWall(wallsGroup, 6.45, 7.23, 4.46, 4.61);                        // Muro Sur B-1 tramo Este
@@ -933,14 +936,16 @@ export function createA201FlatModel(THREE) {
   // =========================================================================
   // 3. TODAS LAS PUERTAS ABIERTAS 90° AL RAS DE SU MURO (1:1 ACOTADO)
   // =========================================================================
-  addDoor(wallsGroup, 5.73, 11.24, 0.88, Math.PI, 2.08, true);        // Ingreso principal Cedro: bisagra Sur (z=11.24), abre 90° Oeste sobre muro Norte B-V
-  addDoor(wallsGroup, 4.20, 11.42, 0.82, -Math.PI / 2);               // Cocina: bisagra Este, abre 90° Sur al ras muro Cocina/B-V
-  addDoor(wallsGroup, 5.66, 12.30, 0.68, -Math.PI / 2);               // Baño Visita: bisagra Este, abre 90° Sur al ras muro Este B-V
-  addDoor(wallsGroup, 5.71, 2.04, 0.68, 0);                           // Baño 1: bisagra Norte, abre 90° Este al ras muro Norte B-1
-  // Paso libre corredor Dorm 1 sin puerta (segun acotado A-201)
-  addDoor(wallsGroup, 4.71, 5.54, 0.76, Math.PI);                     // Dorm 2: bisagra Sur-Este (en divisor D2/D3), abre 90° Oeste al ras muro D2/D3
-  addDoor(wallsGroup, 4.71, 5.72, 0.76, Math.PI);                     // Dorm 3: bisagra Norte-Este (en divisor D2/D3), abre 90° Oeste al ras muro D2/D3
-  addDoor(wallsGroup, 5.73, 5.30, 0.68, 0);                           // Baño 2: bisagra Norte, abre 90° Este al ras muro Norte B-2
+  addDoor(wallsGroup, 5.73, 11.24, 0.88, Math.PI, 2.08, true, Math.PI / 2);       // Ingreso principal Cedro: vano -Z, abre 90° Oeste
+  addDoor(wallsGroup, 4.20, 11.42, 0.82, -Math.PI / 2, 2.08, false, Math.PI);   // Cocina: vano -X, abre 90° Sur
+  addDoor(wallsGroup, 5.66, 12.30, 0.68, -Math.PI / 2, 2.08, false, Math.PI);   // Baño Visita: vano -X, abre 90° Sur
+  addDoor(wallsGroup, 5.805, 2.04, 0.70, 0, 2.08, false, -Math.PI / 2); // Baño 1: marco centrado en muro Oeste (x=5.805, z=2.04..2.74), hoja 90° Este al ras muro Norte
+  addWall(wallsGroup, 4.83, 4.95, 4.66, 4.78);                          // Mocheta Oeste puerta Suite Dorm 1
+  addWall(wallsGroup, 4.95, 5.73, 4.66, 4.78, WALL_H - 2.08, 2.08);     // Dintel puerta Suite Dorm 1
+  addDoor(wallsGroup, 5.71, 4.72, 0.76, Math.PI / 2, 2.08, false, Math.PI); // Puerta Suite Dorm 1: vano -X (x=4.95..5.71), abre 90° Norte al ras muro Oeste B-1
+  addDoor(wallsGroup, 4.71, 5.54, 0.76, Math.PI, 2.08, false, Math.PI / 2);     // Dorm 2: vano -Z, abre 90° Oeste
+  addDoor(wallsGroup, 4.71, 5.72, 0.76, Math.PI, 2.08, false, -Math.PI / 2);    // Dorm 3: vano +Z, abre 90° Oeste
+  addDoor(wallsGroup, 5.73, 5.30, 0.68, 0, 2.08, false, -Math.PI / 2);          // Baño 2: vano +Z, abre 90° Este
 
   // =========================================================================
   // 4. CLÓSETS MELAMINA BLANCA + TIRADORES ALUMINIO 3D (DORM 1, 2, 3)
@@ -954,7 +959,8 @@ export function createA201FlatModel(THREE) {
   // 5. BAÑOS COMPLETOS (B-1, B-2 CON DOBLE MAMPARA + REGADERA EN MURO SÓLIDO, B-V)
   // =========================================================================
   // Baño 1 (x = 5.88..7.08, z = 2.00..4.46): Vanity Norte-Este, Inodoro medio, Ducha Sur con regadera en MURO ESTE sólido
-  addWallTilePanel(wallsGroup, 5.88, 5.896, 0.02, WALL_H - 0.04, 2.84, 4.46, mats.bathWallTile, 1.20, 1.20);
+  addWallTilePanel(wallsGroup, 5.88, 5.896, 0.02, WALL_H - 0.04, 2.74, 4.46, mats.bathWallTile, 1.20, 1.20);
+  addWallTilePanel(wallsGroup, 5.88, 5.896, 2.08, WALL_H - 0.04, 2.00, 2.74, mats.bathWallTile, 1.20, 1.20);
   addWallTilePanel(wallsGroup, 7.064, 7.08, 0.02, WALL_H - 0.04, 2.00, 4.46, mats.bathWallTile, 1.20, 1.20);
   addWallTilePanel(wallsGroup, 5.88, 7.08, 0.02, WALL_H - 0.04, 2.00, 2.016, mats.bathWallTile, 1.20, 1.20);
   addWallTilePanel(wallsGroup, 5.88, 7.08, 0.02, 1.65, 4.444, 4.46, mats.bathWallTile, 1.20, 1.20);
