@@ -895,16 +895,15 @@ export function createB201FlatModel(THREE) {
   addWall(wallsGroup, 10.77, 11.02, 0.00, 1.47); // Placa Este LAV (2.03m)
   addWall(wallsGroup, 10.77, 11.52, 1.22, 1.47); // Quiebre horizontal nicho cocina
   addWall(wallsGroup, 11.37, 11.52, 1.47, 4.03); // Este Cocina / Oeste B-V (2.63m)
-  addWall(wallsGroup, 11.52, 12.02, 3.60, 3.72); // Sur B-V (puerta 12.02..12.74)
-  addWall(wallsGroup, 12.02, 12.74, 3.60, 3.72, WALL_H - 2.08, 2.08);
-  addWall(wallsGroup, 12.74, 12.92, 3.60, 3.72);
+  addWall(wallsGroup, 11.52, 12.24, 3.60, 3.72, WALL_H - 2.08, 2.08); // Puerta B-V Oeste (11.52..12.24)
+  addWall(wallsGroup, 12.24, 12.92, 3.60, 3.72);                      // Muro Sur B-V detrás lavatorio
 
   // Puertas 90 deg
   addDoorPanel(wallsGroup, 11.95, 5.02, 0.92, 0.0, -Math.PI / 2, true); // Ingreso SE
   addDoorPanel(wallsGroup, 4.87, 5.00, 0.88, Math.PI, 0);               // Dorm 1 Suite
   addDoorPanel(wallsGroup, 3.46, 2.85, 0.72, Math.PI / 2, 0);           // Bano 1 abre hacia adentro (-Z)
   addDoorPanel(wallsGroup, 9.55, 3.91, 0.80, 0.0, -Math.PI / 2);        // Cocina
-  addDoorPanel(wallsGroup, 12.02, 3.60, 0.72, 0.0, -Math.PI / 2);       // B-V
+  addDoorPanel(wallsGroup, 11.54, 3.60, 0.72, Math.PI / 2, 0);          // B-V abre hacia adentro (-Z) pegada a muro Oeste
 
   // 3. MOBILIARIO Y SANITARIOS
   addDetailedCloset(furnitureGroup, 0.15, 1.90, 0.12, 0.72, "+Z", 3);
@@ -916,8 +915,8 @@ export function createB201FlatModel(THREE) {
   addDetailedToilet(furnitureGroup, 4.50, 1.50, -Math.PI / 2);
   addDetailedVanity(furnitureGroup, 4.58, 2.35, 0.72, -Math.PI / 2,false);
 
-  addDetailedToilet(furnitureGroup, 12.55, 2.65, -Math.PI / 2);
-  addDetailedVanity(furnitureGroup, 12.60, 3.25, 0.58, -Math.PI / 2,false);
+  addDetailedToilet(furnitureGroup, 12.615, 2.58, -Math.PI / 2);
+  addDetailedVanity(furnitureGroup, 12.69, 3.24, 0.62, -Math.PI / 2, true);
 
   addBox(furnitureGroup, 5.20, 8.15, 0.015, 0.024, 0.45, 2.75, mats.rug);
   addDetailedSofa(furnitureGroup, 5.48, 1.65, 2.10, 0.84, -Math.PI / 2, mats.oakWood, mats.fabricCream);
