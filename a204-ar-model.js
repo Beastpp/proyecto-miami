@@ -151,7 +151,7 @@ export function createA204FlatModel(THREE) {
   const px = (x) => x - CX;
   const pz = (z) => z - CZ;
 
-  const { addDetailedSofa, addDetailedArmchair, addDetailedDiningChair, addDetailedDiningTable, addDetailedCoffeeTable, addDetailedBed, addDetailedToilet, addDetailedPlant } = createProFurniture(THREE, mats, px, pz);
+  const { addDetailedSofa, addDetailedArmchair, addDetailedDiningChair, addDetailedDiningTable, addDetailedCoffeeTable, addDetailedTVConsole, addDetailedBed, addDetailedToilet, addDetailedPlant } = createProFurniture(THREE, mats, px, pz);
 
   function addBox(parent, x0, x1, y0, y1, z0, z1, mat) {
     const mesh = new THREE.Mesh(new THREE.BoxGeometry(Math.max(0.005, x1 - x0), Math.max(0.005, y1 - y0), Math.max(0.005, z1 - z0)), mat);
@@ -233,10 +233,19 @@ export function createA204FlatModel(THREE) {
     const mesh = new THREE.Mesh(geo, mat); mesh.position.set(px((x0 + x1) * 0.5), (y0 + y1) * 0.5, pz((z0 + z1) * 0.5)); parent.add(mesh); return mesh;
   }
   // Estandar DECAL: marco +0.015m y herrajes segun Memoria Acabados MIAMI (trimProtrude = 0.015)
-  function addDoor(parent, hx, hz, width, angleRad, height = 2.08, isMain = false) {
+  function addDoor(parent, hx, hz, width, angleRad, height = 2.08, isMain = false, frameAngleRad = null) {
+    const frameMat = isMain ? mats.cedarWood : mats.closetWhite;
+    const fW = 0.032, fD = 0.175;
+    if (frameAngleRad !== null) {
+      const fg = new THREE.Group(); fg.position.set(px(hx), 0, pz(hz)); fg.rotation.y = frameAngleRad;
+      const j1 = new THREE.Mesh(new THREE.BoxGeometry(fW, height, fD), frameMat); j1.position.set(fW * 0.5, height * 0.5, 0);
+      const j2 = new THREE.Mesh(new THREE.BoxGeometry(fW, height, fD), frameMat); j2.position.set(width - fW * 0.5, height * 0.5, 0);
+      const head = new THREE.Mesh(new THREE.BoxGeometry(width, fW, fD), frameMat); head.position.set(width * 0.5, height - fW * 0.5, 0);
+      fg.add(j1, j2, head); parent.add(fg);
+    }
     const pivot = new THREE.Group(); pivot.position.set(px(hx), 0, pz(hz)); pivot.rotation.y = angleRad;
-    const leaf = new THREE.Mesh(new THREE.BoxGeometry(width, height, 0.042), isMain ? mats.cedarWood : mats.glossWhiteDoor);
-    leaf.position.set(width * 0.5, height * 0.5, 0); pivot.add(leaf);
+    const leaf = new THREE.Mesh(new THREE.BoxGeometry(width - (frameAngleRad !== null ? fW * 2 : 0), height - (frameAngleRad !== null ? fW : 0), 0.042), isMain ? mats.cedarWood : mats.glossWhiteDoor);
+    leaf.position.set(width * 0.5, (height - (frameAngleRad !== null ? fW : 0)) * 0.5, 0); pivot.add(leaf);
     if (isMain) { const h = new THREE.Mesh(new THREE.BoxGeometry(0.12, 0.026, 0.085), mats.chrome); h.position.set(width - 0.09, 0.98, 0); pivot.add(h); }
     else for (const sz of [-0.042, 0.042]) { const k = new THREE.Mesh(new THREE.SphereGeometry(0.026, 12, 10), mats.chrome); k.position.set(width - 0.09, 0.96, sz); pivot.add(k); }
     parent.add(pivot);
@@ -358,6 +367,12 @@ export function createA204FlatModel(THREE) {
       }
     }
   }
+  function addHornoNeo20FDV(parent, cx, cz, rotY = 0) {
+    const g = placeGroup(parent, cx, 0.44, cz, rotY);
+    addPart(g, new THREE.BoxGeometry(0.595, 0.595, 0.028), mats.blackGlass, 0, 0, 0);
+    addPart(g, new THREE.BoxGeometry(0.595, 0.10, 0.032), (mats.steel || mats.inoxSatin), 0, 0.245, 0);
+    addPart(g, new THREE.BoxGeometry(0.48, 0.018, 0.036), mats.chrome, 0, 0.14, 0.024);
+  }
   function addCampanaFDVClass60(parent, wallX, wallZ, yBottom, rotY = 0) {
     const g = placeGroup(parent, wallX, yBottom, wallZ, rotY);
     const shape = new THREE.Shape(); shape.moveTo(0, 0); shape.lineTo(0.49, 0); shape.lineTo(0.49, 0.04); shape.lineTo(0.34, 0.14); shape.lineTo(0, 0.14); shape.closePath();
@@ -447,9 +462,10 @@ export function createA204FlatModel(THREE) {
   addWall(wallsGroup, 1.43, 1.56, 2.20, 7.38);                        // Spine Oeste continuo
 
   // Fachada Este (x=6.63..6.75)
-  addWall(wallsGroup, 6.63, 6.75, 0.98, 1.25);
-  addWindowSegment(wallsGroup, 6.63, 6.75, 1.25, 3.65, 0.04, WALL_H, 3); // Mampara Piso-Techo Sistema Nova Sala
-  addWall(wallsGroup, 6.63, 6.75, 3.65, 3.92);
+  addWall(wallsGroup, 6.63, 6.75, 0.98, 1.10);
+  addWindowSegment(wallsGroup, 6.63, 6.75, 1.10, 2.85, 0.04, WALL_H, 2); // Ventanal Sistema Nova Sala (Norte de placa)
+  addWall(wallsGroup, 6.48, 6.75, 2.85, 3.60);                           // Placa estructural Este Sala (1:1 acotado)
+  addWall(wallsGroup, 6.63, 6.75, 3.60, 3.92);                           // Cierre hasta tabique Lavandería
   addCelosia(wallsGroup, 6.63, 6.75, 3.92, 6.10, 0.04, WALL_H);       // Celosía aluminio negro Lavandería
   addWall(wallsGroup, 6.63, 6.75, 6.10, 6.62);
   addWindowSegment(wallsGroup, 6.63, 6.75, 6.62, 8.65, 0.85, WALL_H, 2); // Ventana Sistema Nova Dorm 1
@@ -479,9 +495,11 @@ export function createA204FlatModel(THREE) {
   // =========================================================================
   // 3. PUERTAS ABIERTAS 90° AL RAS DE SU MURO (1:1 ACOTADO A-204)
   // =========================================================================
-  addDoor(wallsGroup, 0.42, 0.15, 0.86, -Math.PI / 2, 2.08, true);    // Ingreso Cedro: bisagra Oeste, abre 90° Sur muro Foyer
-  addDoor(wallsGroup, 2.40, 6.30, 0.76, 0);                           // Dorm 1: bisagra Norte, abre 90° Este al ras muro Kitchenette
-  addDoor(wallsGroup, 2.36, 7.38, 0.72, -Math.PI / 2);                // B-P: bisagra Derecha, abre 90° Sur dentro B-P
+  addWall(wallsGroup, 2.38, 2.50, 6.30, 7.07, WALL_H - 2.08, 2.08);      // Dintel puerta Dorm 1
+  addWall(wallsGroup, 1.56, 2.38, 7.25, 7.38, WALL_H - 2.08, 2.08);      // Dintel puerta B-P
+  addDoor(wallsGroup, 0.42, 0.15, 0.86, -Math.PI / 2, 2.08, true, 0);              // Ingreso Cedro: bisagra Oeste, abre 90° Sur muro Foyer
+  addDoor(wallsGroup, 2.44, 6.30, 0.76, 0, 2.08, false, -Math.PI / 2);             // Dorm 1: marco en vano vertical, abre 90° Este al ras muro Kitchenette
+  addDoor(wallsGroup, 2.36, 7.38, 0.72, -Math.PI / 2, 2.08, false, Math.PI);       // B-P: marco en vano -X, abre 90° Sur dentro B-P
 
   // =========================================================================
   // 4. SALA - COMEDOR + KITCHENETTE + LAV + DORM 1 + B-P
@@ -493,11 +511,12 @@ export function createA204FlatModel(THREE) {
     const cx = dtX + Math.cos(a) * 0.56, cz = dtZ + Math.sin(a) * 0.56;
     addDetailedDiningChair(furnitureGroup, cx, cz, Math.atan2(-(dtX - cx), -(dtZ - cz)));
   }
-  addBox(furnitureGroup, 3.92, 6.48, 0.015, 0.024, 1.10, 3.35, mats.rug);
-  addDetailedSofa(furnitureGroup, 5.26, 1.40, 1.82, 0.82, Math.PI);  // Espalda Norte, mira Sur
-  addDetailedCoffeeTable(furnitureGroup, 5.26, 2.52, 0.44, 0.26, 0.36);
-  addDetailedArmchair(furnitureGroup, 4.30, 3.05, -Math.PI * 0.65);
-  addDetailedPlant(furnitureGroup, 6.22, 3.38, 0.60, 0.02);
+  addBox(furnitureGroup, 3.92, 6.42, 0.015, 0.024, 1.38, 3.30, mats.rug);
+  addDetailedTVConsole(furnitureGroup, 5.10, 1.22, 1.50, 0);             // Muro Norte Sala (1:1 acotado)
+  addDetailedSofa(furnitureGroup, 5.10, 2.82, 1.82, 0.82, 0);            // Mira Norte (-Z) directo al TV
+  addDetailedCoffeeTable(furnitureGroup, 5.10, 2.02, 0.44, 0.26, 0.36);
+  addDetailedArmchair(furnitureGroup, 4.05, 2.25, -Math.PI * 0.45);
+  addDetailedPlant(furnitureGroup, 6.18, 3.38, 0.60, 0.02);
 
   // Kitchenette + Lavandería (cero mueble alto sobre refri)
   addLowerCabinetRow(furnitureGroup, 2.42, 5.44, 3.74, 4.36, 0.016, 0.86, "+Z", 5, 0, 0.20);
@@ -513,6 +532,7 @@ export function createA204FlatModel(THREE) {
   addBox(furnitureGroup, 3.22, 5.46, 0.86, 0.90, 5.52, 6.18, mats.quartz);
   addWallTilePanel(furnitureGroup, 3.22, 5.46, 0.90, 1.62, 6.158, 6.18, mats.subwayTile, 0.81, 0.856);
   addEncimeraGasFDV60(furnitureGroup, 4.32, 5.84, 0.90, Math.PI);
+  addHornoNeo20FDV(furnitureGroup, 4.32, 5.54, Math.PI);
   addUpperCabinetRow(furnitureGroup, 3.24, 4.02, 5.82, 6.16, 1.56, WALL_H - 0.035, "-Z", 2);
   addUpperCabinetRow(furnitureGroup, 4.02, 4.62, 5.82, 6.16, 1.70, WALL_H - 0.035, "-Z", 2);
   addUpperCabinetRow(furnitureGroup, 4.62, 5.44, 5.82, 6.16, 1.56, WALL_H - 0.035, "-Z", 2);
@@ -543,8 +563,7 @@ export function createA204FlatModel(THREE) {
   // =========================================================================
   addZocalo(wallsGroup, 0.221, 0.235, 0.15, 2.20, 0.07, mats.zocaloSPC);   // Oeste Foyer
   addZocalo(wallsGroup, 1.56, 6.63, 0.981, 0.995, 0.07, mats.zocaloSPC);   // Norte Sala
-  addZocalo(wallsGroup, 6.615, 6.629, 0.98, 1.25, 0.07, mats.zocaloSPC);   // Este Sala (Norte mampara)
-  addZocalo(wallsGroup, 6.615, 6.629, 3.65, 3.68, 0.07, mats.zocaloSPC);   // Este Sala (Sur mampara)
+  addZocalo(wallsGroup, 6.615, 6.629, 0.98, 1.10, 0.07, mats.zocaloSPC);   // Este Sala (Norte mampara)
   addZocalo(wallsGroup, 1.561, 1.575, 2.20, 7.25, 0.07, mats.zocaloSPC);   // Spine Oeste continuo
   addZocalo(wallsGroup, 3.12, 6.63, 6.301, 6.315, 0.07, mats.zocaloSPC);   // Norte Dorm 1
   addZocalo(wallsGroup, 6.615, 6.629, 6.30, 9.05, 0.07, mats.zocaloSPC);   // Este Dorm 1
