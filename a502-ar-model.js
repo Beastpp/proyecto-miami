@@ -641,6 +641,13 @@ export function createA502DuplexModel(THREE) {
     return g;
   }
 
+  function addHornoNeo20FDV(parent, cx, cz, rotY = 0) {
+    const g = placeGroup(parent, cx, 0.44, cz, rotY);
+    addPart(g, new THREE.BoxGeometry(0.595, 0.595, 0.028), mats.blackGlass, 0, 0, 0);
+    addPart(g, new THREE.BoxGeometry(0.595, 0.10, 0.032), (mats.steel || mats.inoxSatin), 0, 0.245, 0);
+    addPart(g, new THREE.BoxGeometry(0.48, 0.018, 0.036), mats.chrome, 0, 0.14, 0.024);
+  }
+
   function addCampanaFDVClass60(parent, wallX, wallZ, yBottom, rotY = 0) {
     const g = placeGroup(parent, wallX, yBottom, wallZ, rotY);
     const shape = new THREE.Shape();
@@ -795,6 +802,14 @@ export function createA502DuplexModel(THREE) {
     return g;
   }
 
+  function addPatioUmbrella3D(parent, cx, cz) {
+    const g = placeGroup(parent, cx, 0.016, cz, 0);
+    addPart(g, new THREE.CylinderGeometry(0.24, 0.26, 0.04, 16), mats.darkFrame, 0, 0.02, 0);
+    addPart(g, new THREE.CylinderGeometry(0.022, 0.024, 2.28, 12), mats.darkFrame, 0, 1.14, 0);
+    addPart(g, new THREE.ConeGeometry(1.12, 0.28, 8), mats.fabricCream, 0, 2.26, 0);
+    return g;
+  }
+
   function addPortableGrill3D(parent, cx, cz, rotY = 0) {
     const g = placeGroup(parent, cx, 0.016, cz, rotY);
     for (const sx of [-0.36, 0.36]) for (const sz of [-0.22, 0.22]) {
@@ -886,6 +901,7 @@ export function createA502DuplexModel(THREE) {
   addBox(level1Group, 3.26, 6.62, 0.86, 0.90, 4.04, 4.68, mats.quartz);
   addWallTilePanel(level1Group, 3.26, 6.62, 0.90, 1.56, 4.04, 4.065, mats.subwayTile, 0.81, 0.856);
   addEncimeraGasFDV60(level1Group, 4.70, 4.36, 0.90, 0);
+  addHornoNeo20FDV(level1Group, 4.70, 4.665, 0);
   addNichoMicroondas3D(level1Group, 3.28, 4.20, 4.06, 4.34, 1.56, WALL_H - 0.035, "+Z");
   addUpperCabinetRow(level1Group, 4.20, 4.40, 4.06, 4.34, 1.56, WALL_H - 0.035, "+Z", 1);
   addUpperCabinetRow(level1Group, 4.40, 5.00, 4.06, 4.34, 1.70, WALL_H - 0.035, "+Z", 2);
@@ -976,6 +992,7 @@ export function createA502DuplexModel(THREE) {
   addWall(level2Group, 3.71, 3.83, 0.20, 1.80);
   addWall(level2Group, 1.58, 2.42, 1.68, 1.80);
   addWall(level2Group, 3.12, 3.83, 1.68, 1.80);
+  addWall(level2Group, 2.42, 3.12, 1.68, 1.80, WALL_H - 2.08, 2.08);
   addDoor(level2Group, 2.44, 1.68, 0.68, Math.PI / 2);
   addWallTilePanel(level2Group, 1.58, 1.596, 0.02, WALL_H - 0.04, 0.20, 1.68, mats.bathWallTile, 1.20, 1.20);
   addWallTilePanel(level2Group, 1.58, 3.71, 0.02, WALL_H - 0.04, 0.20, 0.216, mats.bathWallTile, 1.20, 1.20);
@@ -1001,14 +1018,20 @@ export function createA502DuplexModel(THREE) {
   addWasher3D(level2Group, 5.45, 2.55, Math.PI);
 
   // Mobiliario Sala de Estar N2 + Terraza + Jardines
-  addBox(level2Group, 2.55, 5.65, 0.016, 0.025, 4.45, 6.05, mats.rug);
-  addDetailedSofa(level2Group, 4.10, 5.20, 1.86, 0.82, 0);
-  addDetailedCoffeeTable(level2Group, 4.10, 4.40, 0.44, 0.26, 0.36);
-  addDetailedArmchair(level2Group, 2.55, 5.15, -Math.PI / 2, mats.fabricCream);
-  addDetailedArmchair(level2Group, 5.65, 5.15, Math.PI / 2, mats.fabricCream);
+  addBox(level2Group, 2.55, 5.65, 0.016, 0.025, 4.35, 6.05, mats.rug);
+  addDetailedSofa(level2Group, 4.10, 4.52, 1.92, 0.82, Math.PI);
+  addDetailedCoffeeTable(level2Group, 4.10, 5.42, 0.48, 0.28, 0.36);
+  addDetailedArmchair(level2Group, 2.55, 5.30, -Math.PI / 2, mats.fabricCream);
+  addDetailedArmchair(level2Group, 5.65, 5.30, Math.PI / 2, mats.fabricCream);
 
-  addDetailedSofa(level2Group, 4.45, 7.65, 1.65, 0.75, 0, mats.oakWood, mats.fabricWarm);
-  addPortableGrill3D(level2Group, 2.95, 7.25, 0);
+  addPortableGrill3D(level2Group, 2.82, 7.65, Math.PI / 2);
+  addDetailedDiningTable(level2Group, 4.65, 7.68, 0.50, true);
+  for (let c = 0; c < 4; c++) {
+    const a = (Math.PI / 4) + (c * Math.PI) / 2;
+    const cx = 4.65 + Math.cos(a) * 0.58, cz = 7.68 + Math.sin(a) * 0.58;
+    addDetailedDiningChair(level2Group, cx, cz, Math.atan2(-(4.65 - cx), -(7.68 - cz)));
+  }
+  addPatioUmbrella3D(level2Group, 4.65, 7.68);
   addGardenShrub(level2Group, 5.25, 0.82, 0.85, 0.24);
   addGardenShrub(level2Group, 6.32, 7.65, 0.55, 0.24);
 

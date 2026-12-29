@@ -655,6 +655,13 @@ export function createA501DuplexModel(THREE) {
     return g;
   }
 
+  function addHornoNeo20FDV(parent, cx, cz, rotY = 0) {
+    const g = placeGroup(parent, cx, 0.44, cz, rotY);
+    addPart(g, new THREE.BoxGeometry(0.595, 0.595, 0.028), mats.blackGlass, 0, 0, 0);
+    addPart(g, new THREE.BoxGeometry(0.595, 0.10, 0.032), (mats.steel || mats.inoxSatin), 0, 0.245, 0);
+    addPart(g, new THREE.BoxGeometry(0.48, 0.018, 0.036), mats.chrome, 0, 0.14, 0.024);
+  }
+
   function addCampanaFDVClass60(parent, wallX, wallZ, yBottom, rotY = 0) {
     const g = placeGroup(parent, wallX, yBottom, wallZ, rotY);
     const shape = new THREE.Shape();
@@ -975,6 +982,7 @@ export function createA501DuplexModel(THREE) {
   addBox(level1Group, 0.15, 3.23, 0.86, 0.90, 13.50, 14.15, mats.quartz);
   addWallTilePanel(level1Group, 0.16, 3.22, 0.90, 1.56, 14.125, 14.15, mats.subwayTile, 0.81, 0.856);
   addEncimeraGasFDV60(level1Group, 1.92, 13.82, 0.90, Math.PI);
+  addHornoNeo20FDV(level1Group, 1.92, 13.515, Math.PI);
   addNichoMicroondas3D(level1Group, 0.20, 1.15, 13.84, 14.12, 1.56, WALL_H - 0.035, "-Z");
   addUpperCabinetRow(level1Group, 1.15, 1.62, 13.84, 14.12, 1.56, WALL_H - 0.035, "-Z", 1);
   addUpperCabinetRow(level1Group, 1.62, 2.22, 13.84, 14.12, 1.70, WALL_H - 0.035, "-Z", 2);
@@ -1140,8 +1148,8 @@ export function createA501DuplexModel(THREE) {
   addDetailedArmchair(level2Group, 5.20, 1.05, Math.PI, mats.fabricCream);
   addDetailedTVConsole(level2Group, 6.62, 2.25, 1.42, Math.PI / 2);
 
-  addDetailedSofa(level2Group, 2.04, 2.65, 1.86, 0.78, Math.PI, mats.oakWood, mats.fabricWarm);
-  addBox(level2Group, 1.60, 2.48, 0.02, 0.34, 3.35, 3.85, mats.oakWood);
+  addDetailedSofa(level2Group, 1.38, 2.45, 1.86, 0.78, -Math.PI / 2, mats.oakWood, mats.fabricWarm);
+  addBox(level2Group, 2.15, 2.65, 0.02, 0.34, 2.00, 2.90, mats.oakWood);
   addDetailedDiningTable(level2Group, 1.84, 7.65, 0.50, true);
   for (let c = 0; c < 4; c++) {
     const a = (Math.PI / 4) + (c * Math.PI) / 2;

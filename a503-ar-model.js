@@ -661,6 +661,13 @@ export function createA503DuplexModel(THREE) {
     return g;
   }
 
+  function addHornoNeo20FDV(parent, cx, cz, rotY = 0) {
+    const g = placeGroup(parent, cx, 0.44, cz, rotY);
+    addPart(g, new THREE.BoxGeometry(0.595, 0.595, 0.028), mats.blackGlass, 0, 0, 0);
+    addPart(g, new THREE.BoxGeometry(0.595, 0.10, 0.032), (mats.steel || mats.inoxSatin), 0, 0.245, 0);
+    addPart(g, new THREE.BoxGeometry(0.48, 0.018, 0.036), mats.chrome, 0, 0.14, 0.024);
+  }
+
   function addCampanaFDVClass60(parent, wallX, wallZ, yBottom, rotY = 0) {
     const g = placeGroup(parent, wallX, yBottom, wallZ, rotY);
     const shape = new THREE.Shape();
@@ -898,6 +905,7 @@ export function createA503DuplexModel(THREE) {
   addWall(level1Group, 1.86, 2.71, 0.15, 1.63, WALL_H);          // Ducto sanitario NW Baño 1
   addWall(level1Group, 0.00, 1.98, 1.63, 1.78);                  // Norte Dorm 1 tramo Oeste
   addWall(level1Group, 1.98, 4.30, 1.63, 1.78);                  // Sur Baño 1 (vano puerta 4.30..5.08)
+  addWall(level1Group, 4.30, 5.08, 1.63, 1.78, WALL_H - 2.08, 2.08);
   addWall(level1Group, 4.18, 4.30, 1.78, 2.48);                  // Tabique 0.12 m costado Este clóset Dorm 1
   addDoor(level1Group, 5.05, 1.74, 0.72, Math.PI / 2);           // Puerta B-P abre 90° Norte pegada muro Este
 
@@ -931,6 +939,7 @@ export function createA503DuplexModel(THREE) {
   addWall(level1Group, 1.76, 5.08, 7.89, 8.01);                  // Muro Norte B-2 / Sur Dorm 2 (alinea a muro Oeste B-2 1.76..1.88)
   addDoor(level1Group, 2.01, 7.84, 0.76, 0);                     // Puerta Dorm 2 alineada a tip Este tabique T, abre 90° Este
   addWall(level1Group, 1.76, 1.88, 8.75, 9.43);                  // Muro Oeste B-2 tramo sólido (vano puerta 8.01..8.75)
+  addWall(level1Group, 1.76, 1.88, 8.01, 8.75, WALL_H - 2.08, 2.08);
   addDoor(level1Group, 1.90, 8.04, 0.70, 0);                     // Puerta B-2 abre 90° Este pegada muro Norte B-2
   addWall(level1Group, 1.76, 5.08, 9.31, 9.43);                  // Muro Sur B-2 / Norte Sala-Comedor
 
@@ -974,7 +983,8 @@ export function createA503DuplexModel(THREE) {
   addBox(level1Group, 2.55, 4.92, 0.015, 0.024, 9.72, 11.75, mats.rug);
   addDetailedSofa(level1Group, 4.52, 10.72, 1.86, 0.82, Math.PI / 2);  // Respaldo Este frente a mampara, mira Oeste (-X) hacia mesa y poltrona
   addDetailedCoffeeTable(level1Group, 3.48, 10.72, 0.44, 0.26, 0.36);
-  addDetailedArmchair(level1Group, 2.75, 10.35, -Math.PI * 0.62);
+  addDetailedArmchair(level1Group, 2.70, 10.72, -Math.PI / 2);
+  addDetailedTVConsole(level1Group, 3.48, 9.66, 1.36, 0);
   addDetailedPlant(level1Group, 4.78, 9.75, 0.62, 0.02);
 
   // Comedor redondo 4 sillas (Oeste Sala, z = 11.20)
@@ -995,6 +1005,7 @@ export function createA503DuplexModel(THREE) {
   addBox(level1Group, 2.14, 5.08, 0.86, 0.90, 13.68, 14.30, mats.quartz);
   addWallTilePanel(level1Group, 2.14, 5.08, 0.90, 1.62, 14.278, 14.30, mats.subwayTile, 0.81, 0.856);
   addEncimeraGasFDV60(level1Group, 3.45, 13.99, 0.90, Math.PI);
+  addHornoNeo20FDV(level1Group, 3.45, 13.695, Math.PI);
   addNichoMicroondas3D(level1Group, 2.16, 3.08, 13.94, 14.28, 1.56, WALL_H - 0.035, "-Z");
   addUpperCabinetRow(level1Group, 3.08, 3.82, 13.94, 14.28, 1.70, WALL_H - 0.035, "-Z", 2);
   addCampanaFDVClass60(level1Group, 3.45, 14.28, 1.56, Math.PI);
@@ -1096,6 +1107,7 @@ export function createA503DuplexModel(THREE) {
   addWall(level2Group, -1.53, -1.38, 8.87, 11.41);               // Oeste B-V
   addWall(level2Group, -1.53, 1.05, 11.29, 11.41);               // Sur B-V + enlace limpio hacia muro Oeste Estar 0.90..1.05
   addWall(level2Group, -0.05, 0.07, 8.87, 10.50);                // Este B-V (vano puerta z = 10.50..11.29 desde Terraza)
+  addWall(level2Group, -0.05, 0.07, 10.50, 11.29, WALL_H - 2.08, 2.08);
   addDoor(level2Group, -0.07, 11.26, 0.72, Math.PI);             // Puerta B-V abre 90° Oeste pegada muro Sur interior
   addWallTilePanel(level2Group, -1.38, -1.364, 0.02, WALL_H - 0.04, 8.87, 11.29, mats.bathWallTile, 1.20, 1.20);
   addWallTilePanel(level2Group, -1.38, -0.05, 0.02, WALL_H - 0.04, 8.87, 8.886, mats.bathWallTile, 1.20, 1.20);

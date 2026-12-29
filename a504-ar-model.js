@@ -641,6 +641,13 @@ export function createA504DuplexModel(THREE) {
     return g;
   }
 
+  function addHornoNeo20FDV(parent, cx, cz, rotY = 0) {
+    const g = placeGroup(parent, cx, 0.44, cz, rotY);
+    addPart(g, new THREE.BoxGeometry(0.595, 0.595, 0.028), mats.blackGlass, 0, 0, 0);
+    addPart(g, new THREE.BoxGeometry(0.595, 0.10, 0.032), (mats.steel || mats.inoxSatin), 0, 0.245, 0);
+    addPart(g, new THREE.BoxGeometry(0.48, 0.018, 0.036), mats.chrome, 0, 0.14, 0.024);
+  }
+
   function addCampanaFDVClass60(parent, wallX, wallZ, yBottom, rotY = 0) {
     const g = placeGroup(parent, wallX, yBottom, wallZ, rotY);
     const shape = new THREE.Shape();
@@ -883,6 +890,7 @@ export function createA504DuplexModel(THREE) {
   addBox(level1Group, 3.26, 6.62, 0.86, 0.90, 4.82, 5.45, mats.quartz);
   addWallTilePanel(level1Group, 3.26, 6.62, 0.90, 1.56, 5.42, 5.445, mats.subwayTile, 0.81, 0.856);
   addEncimeraGasFDV60(level1Group, 4.70, 5.12, 0.90, Math.PI);
+  addHornoNeo20FDV(level1Group, 4.70, 4.835, Math.PI);
   addNichoMicroondas3D(level1Group, 3.28, 4.20, 5.14, 5.42, 1.56, WALL_H - 0.035, "-Z");
   addUpperCabinetRow(level1Group, 4.20, 4.40, 5.14, 5.42, 1.56, WALL_H - 0.035, "-Z", 1);
   addUpperCabinetRow(level1Group, 4.40, 5.00, 5.14, 5.42, 1.70, WALL_H - 0.035, "-Z", 2);
@@ -955,6 +963,7 @@ export function createA504DuplexModel(THREE) {
   addWall(level2Group, 1.43, 2.38, 7.65, 7.78);                 // Muro Norte ducha B-V
   addWall(level2Group, 3.70, 3.82, 7.65, 9.40);                 // Muro Este B-V
   addWall(level2Group, 3.12, 3.82, 7.65, 7.78);                 // Muro Norte Este B-V (vano puerta 2.38..3.12)
+  addWall(level2Group, 2.38, 3.12, 7.65, 7.78, WALL_H - 2.08, 2.08);
   addDoor(level2Group, 2.40, 7.74, 0.68, -Math.PI / 2);         // Puerta B-V abre 90° Sur junto al paño fijo de ducha
   addWallTilePanel(level2Group, 1.56, 1.576, 0.02, WALL_H - 0.04, 7.78, 9.40, mats.bathWallTile, 1.20, 1.20);
   addWallTilePanel(level2Group, 1.56, 2.38, 0.02, WALL_H - 0.04, 7.78, 7.796, mats.bathWallTile, 1.20, 1.20);
