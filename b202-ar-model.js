@@ -850,12 +850,11 @@ export function createB202FlatModel(THREE) {
   // =========================================================================
   // 2. MUROS PERIMETRALES, VENTANAS SISTEMA NOVA Y CELOSÍA
   // =========================================================================
-  // Saliente Lavandería NW
-  addWall(wallsGroup, 0.70, 1.00, 0.00, 0.15);
-  addCelosia(wallsGroup, 1.00, 2.10, 0.00, 0.15, 0.04, WALL_H); // Celosía ventilación Lavandería
-  addWall(wallsGroup, 2.10, 2.35, 0.00, 0.15);
+  // Saliente Lavandería NW (Muro Norte ciego + Ventana ventilación Este 1:1 acotado)
+  addWall(wallsGroup, 0.70, 2.35, 0.00, 0.15);
   addWall(wallsGroup, 0.70, 0.85, 0.15, 2.49);                  // Muro Oeste Lavandería
-  addWall(wallsGroup, 2.23, 2.35, 0.15, 2.64);                  // Muro Este Lavandería / TV Sala
+  addWindowSegment(wallsGroup, 2.23, 2.35, 0.15, 0.84, 0.90, WALL_H, 1); // Ventana Lavandería Este (1:1 acotado)
+  addWall(wallsGroup, 2.23, 2.35, 0.84, 2.64);                  // Muro Este Lavandería / TV Sala
 
   // Divisor Lavandería | Cocina (z = 2.49..2.64) + puerta Lavandería abre 90° Norte
   addWall(wallsGroup, 0.00, 1.48, 2.49, 2.64);

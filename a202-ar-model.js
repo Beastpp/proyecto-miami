@@ -494,8 +494,8 @@ export function createA202FlatModel(THREE) {
   addWindowSegment(wallsGroup, 0.25, 0.85, 0.55, 0.68, 1.65, WALL_H, 1); // Ventana alta B-P a ducto NW
   addWall(wallsGroup, 0.85, 1.07, 0.55, 0.68);
   addWall(wallsGroup, 0.00, 0.15, 0.55, 2.02);                        // Muro sólido Oeste B-P (soporta regadera!)
-  addWall(wallsGroup, 0.00, 1.56, 1.90, 2.02);                        // Sur B-P (vano puerta x=1.56..2.38)
-  addWall(wallsGroup, 1.56, 2.38, 1.90, 2.02, WALL_H - 2.08, 2.08);   // Dintel puerta B-P
+  addWall(wallsGroup, 0.00, 1.64, 1.90, 2.02);                        // Sur B-P (vano puerta x=1.64..2.36)
+  addWall(wallsGroup, 1.64, 2.38, 1.90, 2.02, WALL_H - 2.08, 2.08);   // Dintel puerta B-P
   addWall(wallsGroup, 2.38, 2.50, 0.20, 2.25);                        // Divisor B-P / Clóset Dorm 1
   addWall(wallsGroup, 2.38, 3.12, 2.13, 2.25);                        // Tapa Sur clóset Dorm 1
 
@@ -533,7 +533,7 @@ export function createA202FlatModel(THREE) {
   // =========================================================================
   // 3. PUERTAS ABIERTAS 90° AL RAS DE SU MURO (1:1 ACOTADO A-202)
   // =========================================================================
-  addDoor(wallsGroup, 2.36, 1.90, 0.72, Math.PI / 2, 2.08, false, Math.PI);    // B-P: vano -X, abre 90° Norte dentro B-P
+  addDoor(wallsGroup, 2.36, 1.96, 0.72, Math.PI / 2, 2.08, false, Math.PI);    // B-P: marco centrado en muro Sur (z=1.96), vano -X, abre 90° Norte dentro B-P
   addDoor(wallsGroup, 1.595, 2.88, 0.78, Math.PI / 2, 2.08, false, 0);         // Dorm 1: vano +X, abre 90° Norte al ras muro Oeste
   addDoor(wallsGroup, 0.42, 9.80, 0.86, Math.PI / 2, 2.08, true, 0);           // Ingreso Cedro: vano +X, abre 90° Norte muro Foyer
   addDoor(wallsGroup, 1.56, 9.10, 0.64, 0, 2.08, false, -Math.PI / 2);         // B-V: vano +Z, abre 90° Este muro Norte B-V
@@ -550,8 +550,8 @@ export function createA202FlatModel(THREE) {
   addWallTilePanel(wallsGroup, 0.15, 0.98, 0.02, 1.65, 0.68, 0.696, mats.bathWallTile, 1.20, 1.20);
   addWallTilePanel(wallsGroup, 1.07, 2.38, 0.02, WALL_H - 0.04, 0.20, 0.216, mats.bathWallTile, 1.20, 1.20);
   addWallTilePanel(wallsGroup, 2.364, 2.38, 0.02, WALL_H - 0.04, 0.20, 1.90, mats.bathWallTile, 1.20, 1.20);
-  addWallTilePanel(wallsGroup, 0.15, 1.56, 0.02, WALL_H - 0.04, 1.884, 1.90, mats.bathWallTile, 1.20, 1.20); // Muro Sur B-P
-  addWallTilePanel(wallsGroup, 1.56, 2.38, 2.08, WALL_H - 0.04, 1.884, 1.90, mats.bathWallTile, 1.20, 1.20); // Dintel puerta B-P
+  addWallTilePanel(wallsGroup, 0.15, 1.64, 0.02, WALL_H - 0.04, 1.884, 1.90, mats.bathWallTile, 1.20, 1.20); // Muro Sur B-P
+  addWallTilePanel(wallsGroup, 1.64, 2.38, 2.08, WALL_H - 0.04, 1.884, 1.90, mats.bathWallTile, 1.20, 1.20); // Dintel puerta B-P
   addWallTilePanel(wallsGroup, 1.07, 1.086, 0.02, WALL_H - 0.04, 0.20, 0.68, mats.bathWallTile, 1.20, 1.20); // Cara Este ducto NW B-P
   addBox(furnitureGroup, 0.94, 1.02, 0.016, 0.095, 0.68, 1.90, mats.greyTile);
   addDetailedShowerX(furnitureGroup, 0.98, 0.68, 1.90, 0.17, 1.28, "W");
