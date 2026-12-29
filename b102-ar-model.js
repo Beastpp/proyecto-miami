@@ -838,7 +838,11 @@ export function createB102FlatModel(THREE) {
   addWall(wallsGroup, 2.35, 13.42, -1.61, -1.46, 2.50);
   addWall(wallsGroup, 2.35, 2.50, -1.61, 0.84, 2.50);
   addWall(wallsGroup, 13.27, 13.42, -1.61, 0.84, 2.50);
-  addDetailedSofa(furnitureGroup, 5.20, -0.60, 1.90, 0.80, 0, mats.oakWood, mats.fabricCream);
+  addDetailedSofa(furnitureGroup, 4.15, -0.95, 1.90, 0.80, Math.PI, mats.oakWood, mats.fabricCream);
+  addDetailedCoffeeTable(furnitureGroup, 4.15, -0.05, 0.50, 0.30, 0.36);
+  addDetailedArmchair(furnitureGroup, 5.65, -0.35, Math.PI / 2, mats.fabricCream);
+  addDetailedPlant(furnitureGroup, 2.85, -1.10, 0.55, 0.02);
+  addDetailedPlant(furnitureGroup, 6.60, -1.10, 0.55, 0.02);
   addBox(level1Group, 0.70, 2.35, -0.14, 0.00, 0.00, 2.49, mats.slabEdge);  // Saliente Lavandería NW
   addBox(level1Group, 2.35, 13.42, -0.14, 0.00, 0.84, 2.49, mats.slabEdge); // Cuerpo Principal Norte
   addBox(level1Group, 0.00, 13.42, -0.14, 0.00, 2.49, 6.01, mats.slabEdge); // Cocina + Cuerpo Principal Sur

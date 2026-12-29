@@ -882,22 +882,24 @@ export function createB201FlatModel(THREE) {
   addWindow(wallsGroup, 8.85, 10.65, 0.02, 0.10, 0.90, 1.45);
 
   // Tabiques internos
-  addWall(wallsGroup, 3.32, 3.44, 0.12, 2.00);   // Div Dorm / Bano (puerta bano 2.00..2.75, puerta dorm 3.90..4.80)
-  addWall(wallsGroup, 3.32, 3.44, 2.75, 3.90);
-  addWall(wallsGroup, 3.32, 3.44, 4.80, 5.02);
-  addWall(wallsGroup, 4.87, 4.99, 0.12, 5.02);   // Div Bano / Sala
+  addWall(wallsGroup, 3.32, 3.44, 0.12, 2.00);   // Div Dorm / Bano (puerta bano 2.00..2.75, paso dorm 3.70..5.02)
+  addWall(wallsGroup, 3.32, 3.44, 2.00, 2.75, WALL_H - 2.08, 2.08);
+  addWall(wallsGroup, 3.32, 3.44, 2.75, 3.70);
+  addWall(wallsGroup, 4.87, 4.99, 0.12, 4.10);   // Div Bano / Sala (puerta suite 4.10..5.02)
+  addWall(wallsGroup, 4.87, 4.99, 4.10, 5.02, WALL_H - 2.08, 2.08);
   addWall(wallsGroup, 3.44, 4.87, 2.85, 2.97);   // Sur Bano 1
   addWall(wallsGroup, 8.62, 8.74, 0.12, 3.91);   // Div Sala / Cocina
   addWall(wallsGroup, 8.62, 9.45, 3.91, 4.03);   // Sur Cocina (puerta 9.45..10.25)
+  addWall(wallsGroup, 9.45, 10.25, 3.91, 4.03, WALL_H - 2.08, 2.08);
   addWall(wallsGroup, 10.25, 10.95, 3.91, 4.03);
-  addWall(wallsGroup, 10.77, 10.95, 0.12, 3.60); // Este Cocina / Oeste B-V
+  addWall(wallsGroup, 10.77, 10.95, 0.12, 4.03); // Este Cocina / Oeste B-V
   addWall(wallsGroup, 10.95, 11.45, 3.60, 3.72); // Sur B-V (puerta 11.45..12.20)
   addWall(wallsGroup, 12.20, 12.45, 3.60, 3.72);
 
   // Puertas 90 deg
   addDoorPanel(wallsGroup, 11.40, 5.02, 0.92, 0.0, -Math.PI / 2, true);        // Ingreso SE
-  addDoorPanel(wallsGroup, 3.32, 3.90, 0.90, Math.PI / 2, -Math.PI / 2); // Dorm 1
-  addDoorPanel(wallsGroup, 3.44, 2.00, 0.75, Math.PI / 2, Math.PI / 2);  // Bano 1
+  addDoorPanel(wallsGroup, 4.87, 5.00, 0.88, Math.PI, 0); // Dorm 1 Suite
+  addDoorPanel(wallsGroup, 3.44, 2.75, 0.72, 0, 0);  // Bano 1 abre hacia adentro (+X)
   addDoorPanel(wallsGroup, 9.45, 3.91, 0.80, 0.0, -Math.PI / 2);         // Cocina
   addDoorPanel(wallsGroup, 11.45, 3.60, 0.72, 0.0, -Math.PI / 2);        // B-V
 
@@ -913,14 +915,27 @@ export function createB201FlatModel(THREE) {
   addDetailedToilet(furnitureGroup, 12.00, 2.65, -Math.PI / 2);
   addDetailedVanity(furnitureGroup, 12.05, 3.25, 0.58, -Math.PI / 2,false);
 
-  addDetailedSofa(furnitureGroup, 5.55, 1.65, 2.20,0.86, -Math.PI / 2,mats.oakWood,mats.fabricCream);
-  addDetailedDining(furnitureGroup, 6.80, 3.65, 4);
+  addBox(furnitureGroup, 5.20, 8.15, 0.015, 0.024, 0.45, 2.75, mats.rug);
+  addDetailedSofa(furnitureGroup, 5.55, 1.65, 2.20, 0.86, -Math.PI / 2, mats.oakWood, mats.fabricCream);
+  addDetailedCoffeeTable(furnitureGroup, 6.95, 1.65, 0.44, 0.44, 0.36);
+  addDetailedArmchair(furnitureGroup, 6.95, 0.65, Math.PI, mats.fabricCream);
+  addDetailedTVConsole(furnitureGroup, 8.40, 1.65, 1.44, -Math.PI / 2);
+  const dtX = 6.80, dtZ = 3.65;
+  addDetailedDining(furnitureGroup, dtX, dtZ, 4);
+  for (let c = 0; c < 4; c++) {
+    const a = (Math.PI / 4) + (c * Math.PI) / 2;
+    const cx = dtX + Math.cos(a) * 0.62, cz = dtZ + Math.sin(a) * 0.62;
+    addDetailedDiningChair(furnitureGroup, cx, cz, Math.atan2(-(dtX - cx), -(dtZ - cz)));
+  }
 
   addDetailedLaundrySink(furnitureGroup, 9.02, 0.42, 0);
   addDetailedWasher(furnitureGroup, 10.42, 0.42, 0);
   addDetailedKitchenCounter(furnitureGroup, 8.74, 9.34, 1.15, 2.85);
+  addLavaderoInox3D(furnitureGroup, 9.04, 1.95, 0.92, Math.PI / 2, 0.48, 0.40, 0.17);
+  addWallTilePanel(furnitureGroup, 8.74, 8.76, 0.92, 1.62, 1.15, 2.85, mats.subwayTile, 0.81, 0.856);
   addDetailedFridge(furnitureGroup, 9.09, 3.45, -Math.PI / 2);
   addDetailedKitchenCounter(furnitureGroup, 10.17, 10.77, 1.55, 3.60);
+  addWallTilePanel(furnitureGroup, 10.75, 10.77, 0.92, 1.62, 1.55, 3.60, mats.subwayTile, 0.81, 0.856);
   addDetailedStove(furnitureGroup, 10.47, 2.55, -Math.PI / 2);
   addUpperCabinetRow(furnitureGroup, 10.43, 10.77, 1.55, 3.60, 1.48, 2.15, "-X", 3);
 

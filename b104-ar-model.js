@@ -980,7 +980,7 @@ export function createB104FlatModel(THREE) {
   addBox(level1Group, 0.00, 15.38, -0.14, 0.00, 5.84, 7.84, mats.slabEdge);
   addFloorBox(level1Group, 0.15, 15.23, 0.00, 0.016, 5.84, 7.69, mats.greyTile, 2.40, 2.40);
   addCelosia(wallsGroup, 0.15, 15.23, 7.69, 7.81, 0.04, 2.50);
-  addDetailedSofa(furnitureGroup, 12.20, 6.80, 2.00, 0.82, Math.PI, mats.oakWood, mats.fabricCream);
+  addDetailedSofa(furnitureGroup, 12.20, 6.95, 2.00, 0.82, 0, mats.oakWood, mats.fabricCream);
   addDetailedCoffeeTable(furnitureGroup, 12.20, 6.20, 0.28, 0.45, 0.35);
   addBox(level1Group, 0.00, 15.38, -0.14, 0.00, 0.00, 5.84, mats.slabEdge);
 
