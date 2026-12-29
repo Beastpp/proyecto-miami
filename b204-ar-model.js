@@ -1045,14 +1045,16 @@ export function createB204FlatModel(THREE) {
   // Baño de Visita (B-V) + Ducto Cocina + tabique clóset Oeste Dorm 3
   addWall(wallsGroup, 7.55, 7.67, 1.25, 3.18);
   addWall(wallsGroup, 7.55, 8.02, 1.25, 1.37);
+  addWall(wallsGroup, 8.02, 8.74, 1.25, 1.37, WALL_H - 2.08, 2.08);
   addWall(wallsGroup, 8.74, 9.67, 1.25, 1.37);
   addDoor(wallsGroup, 8.72, 1.39, 0.70, -Math.PI / 2);
   addWall(wallsGroup, 7.55, 9.67, 2.50, 2.62);
   addWall(wallsGroup, 9.55, 9.67, 1.25, 5.72);
 
   // Ducto Norte Cocina + cabecera ingreso cocina
-  addWall(wallsGroup, 9.35, 10.35, 1.25, 1.65);
+  addWall(wallsGroup, 9.55, 10.35, 1.25, 1.65);
   addWall(wallsGroup, 10.35, 11.02, 1.53, 1.65);
+  addWall(wallsGroup, 11.02, 11.97, 1.53, 1.65, WALL_H - 2.08, 2.08);
 
   // Muro divisor Cocina-Lav | Sala-Comedor
   addWall(wallsGroup, 11.97, 12.09, 1.55, 5.72);
@@ -1164,8 +1166,8 @@ export function createB204FlatModel(THREE) {
   addDetailedVanity(furnitureGroup, 5.56, 2.61, 0.82, Math.PI);
 
   // Baño de Visita (B-V: paredes pintadas blanco + bowl sobreponer + grifería alta cromada)
-  addDetailedVanity(furnitureGroup, 7.90, 1.94, 0.82, Math.PI / 2, true);
-  addDetailedToilet(furnitureGroup, 9.25, 2.12, -Math.PI / 2);
+  addDetailedVanity(furnitureGroup, 7.90, 1.94, 0.72, Math.PI / 2, true);
+  addDetailedToilet(furnitureGroup, 9.245, 2.12, -Math.PI / 2);
 
   // Refrigeradora Oficial Línea Negra MIAMI (French Door + Freezer inferior negro satinado con dispensador y tiradores)
   // Orientación local: +Z = frente puertas, -Z = espalda contra muro

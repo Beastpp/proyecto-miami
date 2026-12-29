@@ -869,12 +869,18 @@ export function createB205FlatModel(THREE) {
   addWall(wallsGroup, 3.18, 10.17, 5.10, 5.25);
   addWall(wallsGroup, 10.02, 10.17, 6.10, 11.89);
   addWall(wallsGroup, 0.00, 3.75, 11.77, 11.89);
-  addWindow(wallsGroup, 3.75, 7.02, 11.78, 11.87, 0.90, 1.50);
-  addWall(wallsGroup, 7.02, 10.17, 11.77, 11.89);
+  addWindowSegment(wallsGroup, 3.75, 7.07, 11.78, 11.87, 0, WALL_H, 4, true);
+  addBox(wallsGroup, 3.75, 7.07, 0.02, 1.05, 11.88, 11.90, mats.glass);
+  addBox(wallsGroup, 3.75, 7.07, 1.03, 1.07, 11.87, 11.91, mats.novaAlum || mats.novaRail);
+  addWall(wallsGroup, 7.07, 7.45, 11.77, 11.89);
+  addCelosia(wallsGroup, 7.45, 9.95, 11.77, 11.89, 0.04, WALL_H);
+  addWall(wallsGroup, 9.95, 10.17, 11.77, 11.89);
   addWall(wallsGroup, 3.03, 3.18, 0.12, 5.10);
 
   addWall(wallsGroup, 7.32, 10.02, 7.61, 7.73);
-  addWall(wallsGroup, 7.20, 7.32, 7.73, 11.77);
+  addWall(wallsGroup, 7.20, 7.32, 5.24, 6.35);
+  addWall(wallsGroup, 7.20, 7.32, 6.35, 7.25, WALL_H - 2.08, 2.08);
+  addWall(wallsGroup, 7.20, 7.32, 7.25, 11.77);
   addWall(wallsGroup, 3.63, 3.75, 6.20, 11.77);
   addWall(wallsGroup, 2.04, 2.16, 3.32, 7.16);
   addWall(wallsGroup, 0.25, 3.03, 3.20, 3.32);
@@ -885,15 +891,31 @@ export function createB205FlatModel(THREE) {
   addDoorPanel(wallsGroup, 7.32, 6.40, 0.80, Math.PI / 2);
 
   // 3. MOBILIARIO Y COCINA TRIO FDV
-  addDetailedSofa(furnitureGroup, 4.32, 9.60, 2.15, 0.86, Math.PI / 2, mats.oakWood, mats.fabricCream);
-  addDetailedDining(furnitureGroup, 5.50, 6.80);
+  addBox(furnitureGroup, 3.85, 6.15, 0.014, 0.026, 8.70, 10.50, mats.rug);
+  addDetailedSofa(furnitureGroup, 4.32, 9.60, 2.15, 0.86, -Math.PI / 2, mats.oakWood, mats.fabricCream);
+  addDetailedCoffeeTable(furnitureGroup, 5.38, 9.60, 0.42, 0.62, 0.40);
+  addDetailedTVConsole(furnitureGroup, 6.86, 9.60, 1.65, -Math.PI / 2);
+  addDetailedArmchair(furnitureGroup, 5.35, 8.35, 0, mats.fabricLight);
+
+  addDetailedDiningTable(furnitureGroup, 5.50, 6.80, 0.56, true);
+  [
+    [5.50, 6.18],
+    [5.50, 7.42],
+    [4.88, 6.80],
+    [6.12, 6.80]
+  ].forEach(([cx, cz]) => {
+    addDetailedDiningChair(furnitureGroup, cx, cz, Math.atan2(-(5.50 - cx), -(6.80 - cz)));
+  });
 
   addDetailedKitchenCounter(furnitureGroup, 9.42, 10.02, 8.80, 11.65);
   addLavaderoInox3D(furnitureGroup, 9.72, 9.75, 0.92, -Math.PI / 2);
+  addWallTilePanel(furnitureGroup, 9.99, 10.02, 0.92, 1.56, 8.80, 11.00, mats.subwayTile, 0.81, 0.856);
+  addUpperCabinetRow(furnitureGroup, 9.66, 10.02, 8.80, 11.00, 1.56, 2.47, "-X", 3);
   addRefriNegra3D(furnitureGroup, 9.62, 8.15, -Math.PI / 2);
   addDetailedKitchenCounter(furnitureGroup, 7.32, 7.92, 8.40, 11.00);
+  addWallTilePanel(furnitureGroup, 7.32, 7.34, 0.92, 1.56, 8.40, 11.00, mats.subwayTile, 0.81, 0.856);
   addTrioFDV(furnitureGroup, 7.62, 9.40, 7.32, 9.40, Math.PI / 2);
-  addUpperCabinetRow(furnitureGroup, 7.32, 7.66, 8.40, 11.00, 1.62, 2.18, "+X", 3);
+  addUpperCabinetRow(furnitureGroup, 7.32, 7.66, 8.40, 11.00, 1.56, 2.47, "+X", 4);
   addDetailedWasher(furnitureGroup, 9.65, 11.35, Math.PI);
   addLavarropaAmazonas3D(furnitureGroup, 7.68, 11.40, Math.PI);
 

@@ -723,16 +723,20 @@ export function createB203FlatModel(THREE) {
   // ==================== 4. MOBILIARIO Y EQUIPAMIENTO 1:1 ====================
   // SALA - COMEDOR
   pro.addDetailedDiningTable(furnitureGroup, 4.70, 7.40, 0.56, true);
-  pro.addDetailedDiningChair(furnitureGroup, 4.70, 6.62, 0);
-  pro.addDetailedDiningChair(furnitureGroup, 4.70, 8.18, Math.PI);
-  pro.addDetailedDiningChair(furnitureGroup, 3.92, 7.40, Math.PI * 0.5);
-  pro.addDetailedDiningChair(furnitureGroup, 5.48, 7.40, -Math.PI * 0.5);
+  [
+    [4.70, 6.78],
+    [4.70, 8.02],
+    [4.08, 7.40],
+    [5.32, 7.40]
+  ].forEach(([cx, cz]) => {
+    pro.addDetailedDiningChair(furnitureGroup, cx, cz, Math.atan2(-(4.70 - cx), -(7.40 - cz)));
+  });
 
   addBox(furnitureGroup, 2.30, 0.012, 1.80, 4.65, 0.020, 9.95, mats.rug, false, true);
   pro.addDetailedSofa(furnitureGroup, 5.88, 9.95, 2.15, 0.88, Math.PI * 0.5, mats.fabricCream, mats.fabricWarm);
   pro.addDetailedCoffeeTable(furnitureGroup, 4.82, 9.95, 0.42, 0.62, 0.40);
   pro.addDetailedTVConsole(furnitureGroup, 3.24, 9.95, 1.65, Math.PI * 0.5);
-  pro.addDetailedArmchair(furnitureGroup, 4.70, 8.68, 0, mats.fabricLight);
+  pro.addDetailedArmchair(furnitureGroup, 4.70, 8.68, Math.PI, mats.fabricLight);
   pro.addDetailedPlant(furnitureGroup, 6.06, 11.35, 1.0, 0.014);
 
   // COCINA - LAVANDERIA (West: Refri + Lavadero; East: Trio FDV; SW: Lavarropa)
