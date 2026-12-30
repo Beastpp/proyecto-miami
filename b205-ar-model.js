@@ -908,7 +908,7 @@ export function createB205FlatModel(THREE) {
   addDetailedDiningChair(furnitureGroup, 6.12, 6.80, Math.PI * 0.5);
 
   addDetailedKitchenCounter(furnitureGroup, 9.42, 10.02, 8.80, 11.65);
-  addLavaderoInox3D(furnitureGroup, 9.72, 9.75, 0.92, -Math.PI / 2);
+  addLavaderoInox3D(furnitureGroup, 9.72, 9.95, 0.92, -Math.PI / 2);
   addWallTilePanel(furnitureGroup, 9.99, 10.02, 0.92, 1.56, 8.80, 11.00, mats.subwayTile, 0.81, 0.856);
   addUpperCabinetRow(furnitureGroup, 9.66, 10.02, 8.80, 11.00, 1.56, 2.47, "-X", 3);
   addRefriNegra3D(furnitureGroup, 9.62, 8.15, -Math.PI / 2);
@@ -916,8 +916,8 @@ export function createB205FlatModel(THREE) {
   addWallTilePanel(furnitureGroup, 7.32, 7.34, 0.92, 1.56, 8.40, 11.00, mats.subwayTile, 0.81, 0.856);
   addTrioFDV(furnitureGroup, 7.62, 9.40, 7.32, 9.40, Math.PI / 2);
   addUpperCabinetRow(furnitureGroup, 7.32, 7.66, 8.40, 11.00, 1.56, 2.47, "+X", 4);
-  addDetailedWasher(furnitureGroup, 9.65, 11.35, Math.PI);
-  addLavarropaAmazonas3D(furnitureGroup, 7.68, 11.40, Math.PI);
+  addDetailedWasher(furnitureGroup, 7.65, 11.38, Math.PI);
+  addLavarropaAmazonas3D(furnitureGroup, 9.65, 11.38, Math.PI);
 
   root.add(level1Group);
   let mode = "full";
