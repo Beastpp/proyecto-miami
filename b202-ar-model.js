@@ -877,7 +877,7 @@ export function createB202FlatModel(THREE) {
   addWall(wallsGroup, 6.90, 9.45, 0.84, 0.96);
   addWindowSegment(wallsGroup, 9.45, 10.10, 0.84, 0.96, 1.55, WALL_H, 1); // Ventana alta Baño 1 (0.65 m CAD)
   addWall(wallsGroup, 10.10, 10.45, 0.84, 0.96);
-  addWindowSegment(wallsGroup, 10.45, 11.63, 0.84, 0.96, 0.92, WALL_H, 2); // Ventana Dorm 1 (1.18 m, termina en tabique clóset x=11.63)
+  addWindowSegment(wallsGroup, 10.45, 11.63, 0.84, 0.96, 0.04, WALL_H, 2, false); // Mampara piso-techo Dorm 1 hacia patio interno (1.18 m CAD)
   addWall(wallsGroup, 11.63, 13.27, 0.84, 0.96);
 
   // =========================================================================
