@@ -914,9 +914,14 @@ export function createA501DuplexModel(THREE) {
 
   // Pasadizo Este + Puerta Principal + Cocina + B-V N1 (1.25 m CAD) + Ducto B-V hueco
   addWall(level1Group, 5.38, 5.52, 7.72, 10.42);                // Muro Este continuo (x=5.38..5.52) hasta puerta Cedro
+  addWall(level1Group, 5.38, 5.52, 10.42, 11.32, WALL_H - 2.08, 2.08); // Dintel puerta principal Cedro
   addDoor(level1Group, 5.38, 11.30, 0.88, Math.PI, 2.08, true); // Puerta Cedro abre 90° Oeste sobre acceso Foyer
   addWall(level1Group, 5.38, 5.52, 11.32, 14.35);               // Muro Este Foyer + B-V
   addWall(level1Group, 0.88, 3.22, 11.32, 11.46);               // Divisor Sala | Cocina (vano puerta 3.22..4.01)
+  addWall(level1Group, 3.22, 4.01, 11.32, 11.46, WALL_H - 2.08, 2.08); // Dintel puerta Cocina
+  addBox(level1Group, 3.22, 3.255, 0.00, 2.08, 11.305, 11.475, mats.closetWhite); // Jamba Oeste marco Cocina
+  addBox(level1Group, 3.975, 4.01, 0.00, 2.08, 11.305, 11.475, mats.closetWhite); // Jamba Este marco Cocina
+  addBox(level1Group, 3.22, 4.01, 2.045, 2.08, 11.305, 11.475, mats.closetWhite); // Cabezal marco Cocina
   addWall(level1Group, 4.01, 4.13, 11.32, 14.15);               // Muro Este Cocina / Oeste B-V (B-V ancho 1.25 m!)
   addWall(level1Group, 4.01, 4.63, 12.15, 12.27);               // Muro Norte B-V (vano puerta 4.63..5.38)
   addWall(level1Group, 4.13, 4.63, 13.45, 13.57);               // Muro Norte Ducto SW de B-V (hueco interior!)
@@ -953,7 +958,7 @@ export function createA501DuplexModel(THREE) {
   addDoor(level1Group, 4.35, 4.74, 0.76, Math.PI);              // Dorm 2 abre 90° Oeste pegada tapa Sur clóset (sin meterse en clóset!)
   addDoor(level1Group, 3.43, 5.70, 0.76, Math.PI);              // Dorm 3 abre 90° Oeste pegada muro Norte
   addDoor(level1Group, 5.56, 5.32, 0.72, Math.PI / 2);          // B-2 cerrada
-  addDoor(level1Group, 4.00, 11.46, 0.76, -Math.PI / 2);        // Cocina abre 90° Sur pegada muro B-V
+  addDoor(level1Group, 3.975, 11.46, 0.74, -Math.PI / 2);       // Cocina abre 90° Sur pegada a jamba Este/muro B-V
   addDoor(level1Group, 5.34, 12.27, 0.66, Math.PI);             // B-V N1 cerrada
 
   // 1.4 Clósets, Dormitorios, Sala-Comedor y Cocina N1
