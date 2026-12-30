@@ -1274,11 +1274,12 @@ export function createB501DuplexModel(THREE) {
   addFloorBox(level2Group, 0.15, 3.32, 0.00, 0.24, 0.12, 1.50, mats.grass, 2.60, 2.60);
   addFloorBox(level2Group, 7.88, 10.74, 0.00, 0.24, 0.12, 0.60, mats.grass, 2.60, 2.60);
   addFloorBox(level2Group, 10.74, 13.90, 0.00, 0.24, 1.50, 5.14, mats.grass, 2.60, 2.60);
-  addFloorBox(level2Group, 8.00, 10.74, 0.00, 0.24, 3.97, 5.14, mats.grass, 2.60, 2.60);
+  addFloorBox(level2Group, 8.66, 10.74, 0.00, 0.24, 3.97, 5.14, mats.grass, 2.60, 2.60);
   // Sardineles
   addWall(level2Group, 0.15, 3.32, 1.50, 1.62, 0.30);
   addWall(level2Group, 7.88, 10.74, 0.60, 0.72, 0.30);
-  addWall(level2Group, 7.88, 10.74, 3.85, 3.97, 0.30);
+  addWall(level2Group, 8.66, 10.74, 3.85, 3.97, 0.30);
+  addWall(level2Group, 10.62, 10.74, 1.52, 3.85, 0.30); // Sardinel Este Terraza / Area Verde Este
   // Muros perimetrales N2 completos (incl. muro Sur Lavanderia)
   addWall(level2Group, 0.00, 0.15, 0.00, 4.16, WALL_H);
   addWall(level2Group, 0.00, 3.44, 4.01, 4.16, WALL_H); // Sur Lavanderia
@@ -1292,7 +1293,10 @@ export function createB501DuplexModel(THREE) {
   addWall(level2Group, 3.32, 3.44, 0.12, 3.10); // Lavanderia / Bano Vis 100% sólido (1 sola puerta Lavanderia z=3.10..4.01)
   addWall(level2Group, 4.87, 4.99, 0.12, 2.85, WALL_H); // Este Bano Vis
   addWall(level2Group, 4.20, 4.99, 2.85, 2.97, WALL_H); // Sur Bano Vis tramo Este (vano puerta x=3.44..4.20)
-  addWall(level2Group, 4.87, 8.00, 4.00, 4.12, WALL_H); // Norte escalera / Sur Sala Estar
+  addWall(level2Group, 4.87, 8.66, 4.00, 4.12, WALL_H); // Norte escalera / Sur Sala Estar hasta cierre escalera
+  addWall(level2Group, 8.54, 8.66, 4.00, 5.29, WALL_H); // Muro Este caja de escalera
+  addWall(level2Group, 7.88, 8.00, 0.00, 0.72, WALL_H); // Retorno Norte mampara Sala Estar
+  addWall(level2Group, 7.88, 8.00, 3.85, 4.00, WALL_H); // Retorno Sur mampara Sala Estar
   addWall(level2Group, 10.74, 10.89, 0.00, 1.52, WALL_H); // Muro estructural Este Terraza
   addBox(level2Group, 7.88, 10.74, 0.02, 1.08, 0.02, 0.06, mats.glass); // Baranda cristal Norte Terraza
   addBox(level2Group, 7.88, 10.74, 1.07, 1.11, 0.00, 0.08, mats.chrome); // Pasamanos cromado Norte Terraza
