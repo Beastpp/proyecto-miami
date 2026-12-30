@@ -785,13 +785,13 @@
     'B-202': { sala: 0, cocina: 0, dormitorio: 0, bano: 0, dorm2: 0, bano2: 0 },
     'B-302': { sala: 0, cocina: 0, dormitorio: 0, bano: 0, dorm2: 0, bano2: 0 },
     'B-402': { sala: 0, cocina: 0, dormitorio: 0, bano: 0, dorm2: 0, bano2: 0 },
-    'B-203': { sala: 0, cocina: 0, bv: 0, dormitorio: 0, bano: 0, dorm2: 0, bano2: 0 },
-    'B-303': { sala: 0, cocina: 0, bv: 0, dormitorio: 0, bano: 0, dorm2: 0, bano2: 0 },
+    'B-203': { sala: 0, cocina: 180, bv: 180, dormitorio: 90, bano: 270, dorm2: 270, bano2: 270 },
+    'B-303': { sala: 0, cocina: 180, bv: 180, dormitorio: 90, bano: 270, dorm2: 270, bano2: 270 },
     'B-204': { sala: 0, cocina: 0, dormitorio: 0, bano: 0, dorm2: 0, bano2: 0, dorm3: 0, banovis: 0 },
     'B-304': { sala: 0, cocina: 0, dormitorio: 0, bano: 0, dorm2: 0, bano2: 0, dorm3: 0, banovis: 0 },
-    'B-205': { sala: 0, cocina: 0, bv: 0, dormitorio: 0, bano: 0, dorm2: 0, bano2: 0 },
-    'B-305': { sala: 0, cocina: 0, bv: 0, dormitorio: 0, bano: 0, dorm2: 0, bano2: 0 },
-    'B-405': { sala: 0, cocina: 0, bv: 0, dormitorio: 0, bano: 0, dorm2: 0, bano2: 0 },
+    'B-205': { sala: 0, cocina: 0, bv: 180, dormitorio: 90, bano: 270, dorm2: 270, bano2: 270 },
+    'B-305': { sala: 0, cocina: 0, bv: 180, dormitorio: 90, bano: 270, dorm2: 270, bano2: 270 },
+    'B-405': { sala: 0, cocina: 0, bv: 180, dormitorio: 90, bano: 270, dorm2: 270, bano2: 270 },
     'B-501': { sala: 0, cocina: 0, dormitorio: 0, bano: 0, bv: 0, estar: 0, terraza: 0, bano_az: 0, lavanderia: 0 },
     'B-502': { sala: 0, cocina: 0, estudio: 0, bano2: 0, bano: 0, dormitorio: 0, terraza: 0, estar: 0, bano_az: 0, lavanderia: 0 },
     'B-503': { sala: 0, cocina: 0, bv: 0, dormitorio: 0, bano: 0, dorm2: 0, bano2: 0, estar: 0, terraza: 0, bano_az: 0, lavanderia: 0 },
@@ -974,24 +974,14 @@
           var unitEl = document.getElementById('minimapUnit');
           var unitCode = unitEl ? (unitEl.textContent || '').trim() : '';
           var activeDock = document.querySelector('button.dock-btn.is-active');
-          var roomId = activeDock ? (activeDock.getAttribute('data-target') || '') : '';
+          var roomId = (activeDot && activeDot.dataset && activeDot.dataset.roomId) ? activeDot.dataset.roomId : (activeDock ? (activeDock.getAttribute('data-target') || '') : '');
           var headerEl = document.getElementById('roomHeaderName') || document.getElementById('minimapActiveLabel');
           var roomTitle = headerEl ? (headerEl.textContent || '').trim() : '';
           var frameEl = document.getElementById('minimapFrame');
           var isCommercial = !(frameEl && frameEl.classList.contains('mode-technical'));
 
-          var roomKey = unitCode + ':' + (roomId || roomTitle);
-          if (roomKey !== lastRoomKey) {
-            lastRoomKey = roomKey;
-            roomBaseWorldDeg = worldDeg;
-            roomChangedAt = performance.now();
-          } else if (performance.now() - roomChangedAt < 180) {
-            // Re-fijar el ángulo base justo después de que bundle.min.js resetee la cámara del nuevo ambiente
-            roomBaseWorldDeg = worldDeg;
-          }
-
           var basePlanDeg = getPlanBaseDeg(unitCode, roomId, roomTitle, isCommercial);
-          var finalDeg = basePlanDeg + (worldDeg - (roomBaseWorldDeg !== null ? roomBaseWorldDeg : worldDeg));
+          var finalDeg = basePlanDeg + (worldDeg - 180);
           finalDeg = ((finalDeg % 360) + 360) % 360;
           cone.style.transform = 'translate(-50%, -50%) rotate(' + finalDeg.toFixed(1) + 'deg)';
         }

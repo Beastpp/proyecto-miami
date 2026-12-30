@@ -201,6 +201,24 @@ export function createB203FlatModel(THREE) {
     return mesh;
   }
 
+  function addFloorBox(parent, x0, x1, y0, y1, z0, z1, mat, tileW = 2.40, tileD = 2.16) {
+    const w = x1 - x0, h = y1 - y0, d = z1 - z0;
+    const geo = new THREE.BoxGeometry(w, h, d);
+    const uv = geo.attributes.uv;
+    const norm = geo.attributes.normal;
+    for (let i = 0; i < uv.count; i++) {
+      if (Math.abs(norm.getY(i)) > 0.5) {
+        uv.setXY(i, uv.getX(i) * (w / tileW), uv.getY(i) * (d / tileD));
+      }
+    }
+    uv.needsUpdate = true;
+    const mesh = new THREE.Mesh(geo, mat);
+    mesh.position.set((x0 + x1) * 0.5 - CX, (y0 + y1) * 0.5, (z0 + z1) * 0.5 - CZ);
+    mesh.receiveShadow = true;
+    parent.add(mesh);
+    return mesh;
+  }
+
   function addWallSegment(x0, z0, x1, z1, h = WALL_H, yBase = 0) {
     const w = Math.abs(x1 - x0);
     const d = Math.abs(z1 - z0);
@@ -618,12 +636,12 @@ export function createB203FlatModel(THREE) {
   addBox(wallsGroup, 3.18, 0.14, 5.24, 8.58, -0.07, 2.62, mats.slabEdge, false, true);
   addBox(wallsGroup, 3.57, 0.14, 0.96, 4.755, -0.07, 12.37, mats.slabEdge, false, true);
 
-  // Pisos SPC Cedro (solo zonas secas: Sala-Comedor, Pasadizo, Dorm 1, Dorm 2)
-  addBox(wallsGroup, 3.45, 0.014, 6.41, 4.695, 0.007, 8.565, mats.woodFloor, false, true); // Sala-Comedor
-  addBox(wallsGroup, 2.70, 0.014, 0.84, 1.50, 0.007, 5.78, mats.woodFloor, false, true); // Vestibulo entrada + B.Vis
-  addBox(wallsGroup, 3.38, 0.014, 4.61, 8.23, 0.007, 9.465, mats.woodFloor, false, true); // Dorm 1
-  addBox(wallsGroup, 0.87, 0.014, 3.84, 7.575, 0.007, 5.24, mats.woodFloor, false, true); // Pasadizo E
-  addBox(wallsGroup, 2.78, 0.014, 3.08, 8.53, 0.007, 1.66, mats.woodFloor, false, true); // Dorm 2
+  // Pisos SPC Cedro (solo zonas secas: Sala-Comedor, Pasadizo, Dorm 1, Dorm 2; listones reales 18x120cm)
+  addFloorBox(wallsGroup, 2.97, 6.42, 0.00, 0.014, 5.36, 11.77, mats.woodFloor, 2.40, 2.16); // Sala-Comedor
+  addFloorBox(wallsGroup, 0.15, 2.85, 0.00, 0.014, 5.36, 6.20, mats.woodFloor, 2.40, 2.16);  // Vestibulo entrada + B.Vis
+  addFloorBox(wallsGroup, 6.54, 9.92, 0.00, 0.014, 7.16, 11.77, mats.woodFloor, 2.40, 2.16); // Dorm 1
+  addFloorBox(wallsGroup, 7.14, 8.01, 0.00, 0.014, 3.32, 7.16, mats.woodFloor, 2.40, 2.16);  // Pasadizo E
+  addFloorBox(wallsGroup, 7.14, 9.92, 0.00, 0.014, 0.12, 3.20, mats.woodFloor, 2.40, 2.16);  // Dorm 2
 
   // Pisos Ceramico Marfil 60x60 (Cocina-Lav)
   addBox(wallsGroup, 2.70, 0.015, 4.04, 1.50, 0.0075, 9.75, mats.ivoryTile, false, true);

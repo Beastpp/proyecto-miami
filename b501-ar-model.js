@@ -1193,12 +1193,12 @@ export function createB501DuplexModel(THREE) {
 
   // Escalera lineal N1 -> N2 con zanca solida + closet bajo escalera + cerramiento
   addStairLinearSolid(level1Group, 4.84, 8.54, 4.27, 5.14, -1, 15, 15, FLOOR_H);
-  addClosetLiso(level1Group, 3.44, 4.84, 4.27, 5.14, "-Z", 2, 1.85);
+  addClosetLiso(level1Group, 3.44, 4.84, 4.27, 5.14, "-Z", 2, WALL_H);
 
   // Mobiliario N1 (fuera de cocina)
   addZocalo(level1Group, 0.15, 8.54, 0.12, 0.132, 0.07, mats.zocaloSPC);
   addDetailedBed(level1Group, 1.20, 2.25, 1.50, 1.95, -Math.PI / 2, "both"); // Cabecera al Oeste (pegada x=0.15)
-  addClosetLiso(level1Group, 0.15, 1.95, 0.12, 0.72, "+Z", 3, 2.40);
+  addClosetLiso(level1Group, 0.15, 1.95, 0.12, 0.72, "+Z", 3, WALL_H);
   addWallTilePanel(level1Group, 3.44, 4.87, 0.02, WALL_H - 0.04, 0.12, 0.135, mats.bathWallTile, 1.20, 1.20);
   addDetailedShower(level1Group, 4.16, 0.12, 1.05, 3.44, 0.58, "west");
   addDetailedToilet(level1Group, 4.48, 1.45, -Math.PI / 2);
@@ -1319,7 +1319,7 @@ export function createB501DuplexModel(THREE) {
   addDetailedSofa(level2Group, 6.45, 2.95, 1.85, 0.82, 0, mats.oakWood, mats.fabricCream);
   addDetailedCoffeeTable(level2Group, 6.45, 2.05, 0.44, 0.28, 0.35);
   addDetailedArmchair(level2Group, 6.45, 1.05, Math.PI, mats.fabricCream);
-  addDetailedSofa(level2Group, 9.35, 2.40, 1.85, 0.82, 0, mats.fabricCream, mats.fabricWarm);
+  addDetailedSofa(level2Group, 9.90, 2.40, 1.85, 0.82, Math.PI / 2, mats.fabricCream, mats.fabricWarm);
   addDetailedKamadoBBQ(level2Group, 8.45, 1.25);
   addGardenShrub(level2Group, 1.60, 0.80, 1.05, 0.24);
   addGardenShrub(level2Group, 12.20, 3.30, 1.20, 0.24);

@@ -917,7 +917,7 @@ export function createB205FlatModel(THREE) {
   addTrioFDV(furnitureGroup, 7.62, 9.40, 7.32, 9.40, Math.PI / 2);
   addUpperCabinetRow(furnitureGroup, 7.32, 7.66, 8.40, 11.00, 1.56, 2.47, "+X", 4);
   addDetailedWasher(furnitureGroup, 7.65, 11.38, Math.PI);
-  addLavarropaAmazonas3D(furnitureGroup, 9.65, 11.38, Math.PI);
+  addLavarropaAmazonas3D(furnitureGroup, 9.72, 11.38, -Math.PI / 2);
 
   root.add(level1Group);
   let mode = "full";
