@@ -1073,6 +1073,21 @@ export function createC501DuplexModel(THREE) {
     }
   }
 
+  function addHornoNeo20FDV(parent, cx, cz, rotY = 0) {
+    const g = placeGroup(parent, cx, 0.02, cz, rotY);
+    addPart(g, new THREE.BoxGeometry(0.60, 0.86, 0.58), mats.blackFridge, 0, 0.43, 0);
+    addPart(g, new THREE.BoxGeometry(0.56, 0.10, 0.014), mats.darkFrame, 0, 0.08, 0.292);
+    addPart(g, new THREE.BoxGeometry(0.595, 0.045, 0.018), mats.inoxSatin, 0, 0.82, 0.294);
+    addPart(g, new THREE.BoxGeometry(0.595, 0.040, 0.018), mats.inoxSatin, 0, 0.18, 0.294);
+    addPart(g, new THREE.BoxGeometry(0.595, 0.095, 0.018), mats.blackGlass, 0, 0.74, 0.294);
+    for (const kx of [-0.14, 0.0, 0.14]) {
+      addPart(g, new THREE.CylinderGeometry(0.018, 0.018, 0.022, 14), mats.chrome, kx, 0.74, 0.305, Math.PI / 2, 0, 0);
+    }
+    addPart(g, new THREE.BoxGeometry(0.595, 0.46, 0.018), mats.blackGlass, 0, 0.44, 0.294);
+    addPart(g, new THREE.CylinderGeometry(0.010, 0.010, 0.48, 12), mats.inoxSatin, 0, 0.62, 0.322, 0, 0, Math.PI / 2);
+    return g;
+  }
+
   // Campana Extractora Oficial MIAMI: FDV Class 60 (SAP 13446) — Acero inoxidable, instalación BAJO MUEBLE
   function addCampanaFDVClass60(parent, wallX, wallZ, yBottom, rotY = 0) {
     const g = placeGroup(parent, wallX, yBottom, wallZ, rotY);
@@ -1147,6 +1162,7 @@ export function createC501DuplexModel(THREE) {
   // Campana extractora oficial FDV Class 60 (bajo mueble, inox) + Encimera a Gas FDV Black 60 (4 hornillas + parrillas hierro fundido + perillas)
   addCampanaFDVClass60(level1Group, 1.60, 0.18, 1.56, 0);
   addEncimeraGasFDV60(level1Group, 1.60, 0.48, 0.92, 0);
+  addHornoNeo20FDV(level1Group, 1.60, 0.48, 0);
   // Lavadero inox 3D (FDV Small Square / Tramontina Lavinia) + grifería monocomando cuello de cisne cromada
   addLavaderoInox3D(level1Group, 0.50, 1.19, 0.92, Math.PI / 2, 0.48, 0.40, 0.17);
   // Refrigeradora Oficial Línea Negra MIAMI (French Door + Freezer inferior negro satinado con dispensador y tiradores)

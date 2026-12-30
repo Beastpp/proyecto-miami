@@ -387,16 +387,29 @@ export function createA205FlatModel(THREE) {
     }
   }
   function addHornoNeo20FDV(parent, cx, cz, rotY = 0) {
-    const g = placeGroup(parent, cx, 0.44, cz, rotY);
-    addPart(g, new THREE.BoxGeometry(0.595, 0.595, 0.028), mats.blackGlass, 0, 0, 0);
-    addPart(g, new THREE.BoxGeometry(0.595, 0.10, 0.032), (mats.steel || mats.inoxSatin), 0, 0.245, 0);
-    addPart(g, new THREE.BoxGeometry(0.48, 0.018, 0.036), mats.chrome, 0, 0.14, 0.024);
+    const g = placeGroup(parent, cx, 0.02, cz, rotY);
+    addPart(g, new THREE.BoxGeometry(0.60, 0.86, 0.58), mats.blackFridge, 0, 0.43, 0);
+    addPart(g, new THREE.BoxGeometry(0.56, 0.10, 0.014), mats.darkFrame, 0, 0.08, 0.292);
+    addPart(g, new THREE.BoxGeometry(0.595, 0.045, 0.018), mats.inoxSatin, 0, 0.82, 0.294);
+    addPart(g, new THREE.BoxGeometry(0.595, 0.040, 0.018), mats.inoxSatin, 0, 0.18, 0.294);
+    addPart(g, new THREE.BoxGeometry(0.595, 0.095, 0.018), mats.blackGlass, 0, 0.74, 0.294);
+    for (const kx of [-0.14, 0.0, 0.14]) {
+      addPart(g, new THREE.CylinderGeometry(0.018, 0.018, 0.022, 14), mats.chrome, kx, 0.74, 0.305, Math.PI / 2, 0, 0);
+    }
+    addPart(g, new THREE.BoxGeometry(0.595, 0.46, 0.018), mats.blackGlass, 0, 0.44, 0.294);
+    addPart(g, new THREE.CylinderGeometry(0.010, 0.010, 0.48, 12), mats.inoxSatin, 0, 0.62, 0.322, 0, 0, Math.PI / 2);
+    return g;
   }
   function addCampanaFDVClass60(parent, wallX, wallZ, yBottom, rotY = 0) {
     const g = placeGroup(parent, wallX, yBottom, wallZ, rotY);
     const shape = new THREE.Shape(); shape.moveTo(0, 0); shape.lineTo(0.49, 0); shape.lineTo(0.49, 0.04); shape.lineTo(0.34, 0.14); shape.lineTo(0, 0.14); shape.closePath();
     const eg = new THREE.ExtrudeGeometry(shape, { depth: 0.60, bevelEnabled: false }); eg.rotateY(-Math.PI / 2); eg.translate(0.30, 0, 0);
     g.add(new THREE.Mesh(eg, mats.inoxSatin));
+    addPart(g, new THREE.BoxGeometry(0.18, 0.008, 0.035), mats.darkFrame, 0, 0.108, 0.39, 0.59, 0, 0);
+    for (let i = 0; i < 5; i++) {
+      addPart(g, new THREE.BoxGeometry(0.014, 0.012, 0.008), mats.darkFrame, -0.06 + i * 0.024, 0.022, 0.494);
+    }
+    addPart(g, new THREE.BoxGeometry(0.05, 0.010, 0.006), mats.darkFrame, 0.18, 0.022, 0.493);
     addPart(g, new THREE.BoxGeometry(0.52, 0.006, 0.32), mats.darkFrame, 0, -0.002, 0.27);
     addPart(g, new THREE.CylinderGeometry(0.022, 0.022, 0.006, 12), mats.warmLed, -0.17, -0.002, 0.07);
     addPart(g, new THREE.CylinderGeometry(0.022, 0.022, 0.006, 12), mats.warmLed,  0.17, -0.002, 0.07);
@@ -513,13 +526,16 @@ export function createA205FlatModel(THREE) {
   addCelosia(wallsGroup, 0.00, 0.14, 0.18, 2.37, 0.04, WALL_H);     // Celosía aluminio negro piso-a-techo Lavandería (2.19 m CAD, sin vidrio)
   addWall(wallsGroup, 0.00, 0.14, 2.37, 2.62);                        // Pilastra estructural Sur Lavandería (0.25 m CAD)
   addWall(wallsGroup, 0.00, 3.48, 2.48, 2.62);                        // Sur Cocina (vano puerta 3.48..4.24)
+  addWall(wallsGroup, 3.48, 4.24, 2.48, 2.62, WALL_H - 2.08, 2.08);   // Dintel puerta Cocina
   addWall(wallsGroup, 4.24, 4.36, 0.18, 2.55);                        // Cocina / B-V
   addWall(wallsGroup, 4.36, 5.65, 0.18, 0.42);                        // Muro cierre Norte Ducto B-V (sólido en esquina exterior)
   addWall(wallsGroup, 4.36, 4.55, 0.42, 0.54);
   addWindowSegment(wallsGroup, 4.55, 5.45, 0.42, 0.54, 1.65, WALL_H, 1); // Ventana alta B-V a ducto
   addWall(wallsGroup, 5.45, 5.65, 0.42, 0.54);
   addWall(wallsGroup, 4.24, 4.92, 1.98, 2.10);                        // Sur B-V (vano puerta x=4.92..5.65)
+  addWall(wallsGroup, 4.92, 5.65, 1.98, 2.10, WALL_H - 2.08, 2.08);   // Dintel puerta B-V
   addWall(wallsGroup, 5.65, 5.82, 0.18, 2.15);                        // Este B-V
+  addWall(wallsGroup, 5.65, 5.82, 2.15, 3.12, WALL_H - 2.08, 2.08);   // Dintel puerta principal
   addWall(wallsGroup, 5.65, 5.82, 3.12, 6.85);                        // Este Sala/Hall (vano puerta ingreso z=2.15..3.12)
 
   // Balcón 1 (Sala)
@@ -576,9 +592,9 @@ export function createA205FlatModel(THREE) {
   // =========================================================================
   // 3. PUERTAS ABIERTAS 90° AL RAS DE SU MURO (1:1 ACOTADO A-205)
   // =========================================================================
-  addDoor(wallsGroup, 5.65, 2.15, 0.88, Math.PI, 2.08, true);         // Ingreso Cedro: bisagra Norte, abre Oeste sobre muro B-V
-  addDoor(wallsGroup, 5.60, 1.98, 0.64, Math.PI / 2);                 // B-V: bisagra Este, abre Norte dentro B-V
-  addDoor(wallsGroup, 4.22, 2.48, 0.78, Math.PI / 2);                 // Cocina: bisagra Este, abre Norte al ras muro Cocina/B-V
+  addDoor(wallsGroup, 5.65, 2.15, 0.88, Math.PI, 2.08, true, -Math.PI / 2); // Ingreso Cedro: marco Este, abre Oeste sobre muro B-V
+  addDoor(wallsGroup, 5.60, 1.98, 0.64, Math.PI / 2, 2.08, false, Math.PI); // B-V: marco Sur, abre Norte dentro B-V
+  addDoor(wallsGroup, 4.22, 2.48, 0.78, Math.PI / 2, 2.08, false, Math.PI); // Cocina: marco Sur, abre Norte al ras muro Cocina/B-V
   addDoor(wallsGroup, 4.60, 8.66, 0.78, Math.PI);                     // Dorm 3: bisagra Sur-Este, abre Oeste al ras divisor D3/D2
   addDoor(wallsGroup, 4.60, 8.86, 0.78, Math.PI);                     // Dorm 2: bisagra Norte-Este, abre Oeste al ras divisor D3/D2
   addDoor(wallsGroup, 5.495, 9.52, 0.70, -Math.PI / 2);                // Suite Dorm 1 corredor: bisagra Norte ducto, abre Sur sobre muro ducto
@@ -594,7 +610,7 @@ export function createA205FlatModel(THREE) {
   addBox(furnitureGroup, 1.02, 3.44, 0.86, 0.90, 0.18, 0.82, mats.quartz);
   addWallTilePanel(furnitureGroup, 1.02, 3.44, 0.90, 1.62, 0.18, 0.202, mats.subwayTile, 0.81, 0.856);
   addEncimeraGasFDV60(furnitureGroup, 2.28, 0.50, 0.90, 0);
-  addHornoNeo20FDV(furnitureGroup, 2.28, 0.80, 0);
+  addHornoNeo20FDV(furnitureGroup, 2.28, 0.515, 0);
   addUpperCabinetRow(furnitureGroup, 1.04, 1.98, 0.18, 0.52, 1.56, WALL_H - 0.035, "+Z", 2);
   addUpperCabinetRow(furnitureGroup, 1.98, 2.58, 0.18, 0.52, 1.70, WALL_H - 0.035, "+Z", 2);
   addCampanaFDVClass60(furnitureGroup, 2.28, 0.18, 1.56, 0);
@@ -613,9 +629,7 @@ export function createA205FlatModel(THREE) {
   addUpperCabinetRow(furnitureGroup, 1.04, 3.38, 2.14, 2.46, 1.56, WALL_H - 0.035, "-Z", 4);
   addBox(furnitureGroup, 1.06, 3.36, 1.545, 1.56, 2.16, 2.44, mats.warmLed);
 
-  // Baño de Visita (B-V)
-  addWallTilePanel(wallsGroup, 4.36, 4.376, 0.02, WALL_H - 0.04, 0.54, 1.98, mats.bathWallTile, 1.20, 1.20);
-  addWallTilePanel(wallsGroup, 4.36, 5.65, 0.02, 1.65, 0.54, 0.556, mats.bathWallTile, 1.20, 1.20);
+  // Baño de Visita (B-V: paredes pintadas blanco mate sin enchape cerámico)
   addDetailedToilet(furnitureGroup, 4.68, 0.84, Math.PI / 2);
   addDetailedVanity(furnitureGroup, 4.58, 1.48, 0.66, Math.PI / 2);
 

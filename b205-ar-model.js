@@ -902,14 +902,10 @@ export function createB205FlatModel(THREE) {
   addDetailedArmchair(furnitureGroup, 5.35, 8.35, 0, mats.fabricLight);
 
   addDetailedDiningTable(furnitureGroup, 5.50, 6.80, 0.56, true);
-  [
-    [5.50, 6.18],
-    [5.50, 7.42],
-    [4.88, 6.80],
-    [6.12, 6.80]
-  ].forEach(([cx, cz]) => {
-    addDetailedDiningChair(furnitureGroup, cx, cz, Math.atan2(-(5.50 - cx), -(6.80 - cz)));
-  });
+  addDetailedDiningChair(furnitureGroup, 5.50, 6.18, Math.PI);
+  addDetailedDiningChair(furnitureGroup, 5.50, 7.42, 0);
+  addDetailedDiningChair(furnitureGroup, 4.88, 6.80, -Math.PI * 0.5);
+  addDetailedDiningChair(furnitureGroup, 6.12, 6.80, Math.PI * 0.5);
 
   addDetailedKitchenCounter(furnitureGroup, 9.42, 10.02, 8.80, 11.65);
   addLavaderoInox3D(furnitureGroup, 9.72, 9.75, 0.92, -Math.PI / 2);

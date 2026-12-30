@@ -723,14 +723,10 @@ export function createB203FlatModel(THREE) {
   // ==================== 4. MOBILIARIO Y EQUIPAMIENTO 1:1 ====================
   // SALA - COMEDOR
   pro.addDetailedDiningTable(furnitureGroup, 4.70, 7.40, 0.56, true);
-  [
-    [4.70, 6.78],
-    [4.70, 8.02],
-    [4.08, 7.40],
-    [5.32, 7.40]
-  ].forEach(([cx, cz]) => {
-    pro.addDetailedDiningChair(furnitureGroup, cx, cz, Math.atan2(-(4.70 - cx), -(7.40 - cz)));
-  });
+  pro.addDetailedDiningChair(furnitureGroup, 4.70, 6.78, Math.PI);
+  pro.addDetailedDiningChair(furnitureGroup, 4.70, 8.02, 0);
+  pro.addDetailedDiningChair(furnitureGroup, 4.08, 7.40, -Math.PI * 0.5);
+  pro.addDetailedDiningChair(furnitureGroup, 5.32, 7.40, Math.PI * 0.5);
 
   addBox(furnitureGroup, 2.30, 0.012, 1.80, 4.65, 0.020, 9.95, mats.rug, false, true);
   pro.addDetailedSofa(furnitureGroup, 5.88, 9.95, 2.15, 0.88, Math.PI * 0.5, mats.fabricCream, mats.fabricWarm);
