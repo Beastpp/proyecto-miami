@@ -860,6 +860,7 @@ export function createB205FlatModel(THREE) {
   addFloorBox(level1Group, 0.25, 10.02, 0.00, 0.014, 5.25, 11.77, mats.woodFloor, 2.40, 2.16);
   addFloorBox(level1Group, 0.25, 3.03, 0.00, 0.014, 0.12, 5.25, mats.woodFloor, 2.40, 2.16);
   addFloorBox(level1Group, 7.32, 10.02, 0.002, 0.016, 7.73, 11.77, mats.ivoryTile, 2.40, 2.40);
+  addFloorBox(level1Group, 7.32, 8.25, 0.002, 0.016, 6.80, 7.73, mats.ivoryTile, 2.40, 2.40);
   addFloorBox(level1Group, 8.37, 10.02, 0.002, 0.016, 6.20, 7.61, mats.greyTile, 2.40, 2.40);
   addFloorBox(level1Group, 0.25, 2.04, 0.002, 0.016, 3.32, 7.16, mats.greyTile, 2.40, 2.40);
 
@@ -877,10 +878,11 @@ export function createB205FlatModel(THREE) {
   addWall(wallsGroup, 9.95, 10.17, 11.77, 11.89);
   addWall(wallsGroup, 3.03, 3.18, 0.12, 5.10);
 
-  addWall(wallsGroup, 7.32, 10.02, 7.61, 7.73);
-  addWall(wallsGroup, 7.20, 7.32, 5.24, 6.35);
-  addWall(wallsGroup, 7.20, 7.32, 6.35, 7.25, WALL_H - 2.08, 2.08);
-  addWall(wallsGroup, 7.20, 7.32, 7.25, 11.77);
+  addWall(wallsGroup, 8.25, 10.02, 7.61, 7.73);
+  addWall(wallsGroup, 8.25, 8.37, 6.08, 7.61);
+  addWall(wallsGroup, 8.25, 10.02, 6.08, 6.20);
+  addWall(wallsGroup, 7.20, 7.32, 6.80, 11.77);
+  addWall(wallsGroup, 7.32, 8.25, 6.72, 6.84, WALL_H - 2.08, 2.08);
   addWall(wallsGroup, 3.63, 3.75, 6.20, 11.77);
   addWall(wallsGroup, 2.04, 2.16, 3.32, 7.16);
   addWall(wallsGroup, 0.25, 3.03, 3.20, 3.32);
@@ -888,9 +890,11 @@ export function createB205FlatModel(THREE) {
   addWall(wallsGroup, 0.25, 3.03, 7.04, 7.16);
 
   addDoorPanel(wallsGroup, 10.02, 5.25, 0.90, -Math.PI / 2, 0, true);
-  addDoorPanel(wallsGroup, 7.32, 6.40, 0.80, Math.PI / 2);
+  addDoorPanel(wallsGroup, 7.34, 6.82, 0.85, -Math.PI / 2);
 
   // 3. MOBILIARIO Y COCINA TRIO FDV
+  addDetailedBed(furnitureGroup, 1.25, 9.55, 1.60, 2.00, -Math.PI * 0.5, "both");
+  addDetailedBed(furnitureGroup, 1.20, 0.88, 1.10, 1.90, -Math.PI * 0.5, "right");
   addBox(furnitureGroup, 3.85, 6.15, 0.014, 0.026, 8.70, 10.50, mats.rug);
   addDetailedSofa(furnitureGroup, 4.32, 9.60, 2.15, 0.86, -Math.PI / 2, mats.oakWood, mats.fabricCream);
   addDetailedCoffeeTable(furnitureGroup, 5.38, 9.60, 0.42, 0.62, 0.40);

@@ -1044,10 +1044,10 @@ export function createB204FlatModel(THREE) {
 
   // Baño de Visita (B-V) + Ducto Cocina + tabique clóset Oeste Dorm 3
   addWall(wallsGroup, 7.55, 7.67, 1.25, 3.18);
-  addWall(wallsGroup, 7.55, 8.02, 1.25, 1.37);
-  addWall(wallsGroup, 8.02, 8.74, 1.25, 1.37, WALL_H - 2.08, 2.08);
-  addWall(wallsGroup, 8.74, 9.67, 1.25, 1.37);
-  addDoor(wallsGroup, 8.72, 1.39, 0.70, -Math.PI / 2);
+  addWall(wallsGroup, 7.55, 8.18, 1.25, 1.37);
+  addWall(wallsGroup, 8.18, 8.88, 1.25, 1.37, WALL_H - 2.08, 2.08);
+  addWall(wallsGroup, 8.88, 9.67, 1.25, 1.37);
+  addDoor(wallsGroup, 8.88, 1.25, 0.70, Math.PI / 2);
   addWall(wallsGroup, 7.55, 9.67, 2.50, 2.62);
   addWall(wallsGroup, 9.55, 9.67, 1.25, 5.72);
 
