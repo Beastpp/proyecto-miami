@@ -922,15 +922,30 @@ export function createA501DuplexModel(THREE) {
   addWall(level1Group, 4.13, 4.63, 13.45, 13.57);               // Muro Norte Ducto SW de B-V (hueco interior!)
   addWall(level1Group, 4.51, 4.63, 13.57, 14.15);               // Muro Este Ducto SW de B-V
 
-  // Escalera N1 CAD EXACTA: ÚNICAMENTE pasos 1..7 (z=8.45..10.20) pegados al muro Este x=5.38; piso SPC libre bajo 8..15!
-  for (let i = 0; i < 7; i++) {
+  // Escalera N1 CAD EXACTA: 15 pasos (z=10.20 -> 6.45) con zanca sólida blanca + huellas roble + baranda inclinada cristal/inox; piso SPC libre bajo pasos 8..15
+  for (let i = 0; i < 15; i++) {
     const zS = 10.20 - i * 0.25;
-    const hStep = (i + 1) * 0.185;
-    addBox(level1Group, 4.48, 5.38, 0.014, hStep - 0.03, zS - 0.25, zS, mats.wallBody);
+    const hStep = ((i + 1) * FLOOR2_Y) / 15;
+    const yBaseStep = i < 7 ? 0.014 : Math.max(0.014, hStep - 0.24);
+    addBox(level1Group, 4.48, 5.38, yBaseStep, hStep - 0.03, zS - 0.25, zS, mats.wallBody);
     addBox(level1Group, 4.48, 5.38, hStep - 0.03, hStep, zS - 0.25, zS + 0.01, mats.oakWood);
   }
-  addBox(level1Group, 4.45, 4.48, 0.015, 1.32, 8.45, 10.20, mats.glass);
-  addBox(level1Group, 4.445, 4.485, 1.32, 1.36, 8.45, 10.20, mats.chrome);
+  const railShape = new THREE.Shape();
+  railShape.moveTo(0, 0.18);
+  railShape.lineTo(3.75, FLOOR2_Y);
+  railShape.lineTo(3.75, FLOOR2_Y + 0.90);
+  railShape.lineTo(0, 1.18);
+  railShape.closePath();
+  const railGlassGeo = new THREE.ExtrudeGeometry(railShape, { depth: 0.025, bevelEnabled: false });
+  railGlassGeo.rotateY(Math.PI / 2);
+  const railGlassMesh = new THREE.Mesh(railGlassGeo, mats.glass);
+  railGlassMesh.position.set(px(4.455), 0, pz(10.20));
+  level1Group.add(railGlassMesh);
+  const railCurve = new THREE.LineCurve3(
+    new THREE.Vector3(px(4.468), 1.18, pz(10.20)),
+    new THREE.Vector3(px(4.468), FLOOR2_Y + 0.90, pz(6.45))
+  );
+  level1Group.add(new THREE.Mesh(new THREE.TubeGeometry(railCurve, 8, 0.022, 10, false), mats.chrome));
 
   // Puertas N1 abiertas 100% a 90° (según CAD acotado)
   addDoor(level1Group, 5.36, 4.46, 0.84, Math.PI / 2);          // Suite Dorm 1: en corredor frente a esquina Sur B-1, abre 90° Norte pegada muro Este
