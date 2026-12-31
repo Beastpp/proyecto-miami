@@ -336,40 +336,83 @@ export function createC203FlatModel(THREE) {
 
   function addWindowSegment(parent, x0, x1, z0, z1, sillH, topH = WALL_H, panes = 3, isMampara = false) {
     if (sillH > 0.02) addWall(parent, x0, x1, z0, z1, sillH, 0);
+    if (topH - sillH <= 0.05) return;
+    const isNS = (x1 - x0) < (z1 - z0);
+    const cx = (x0 + x1) * 0.5;
     const cz = (z0 + z1) * 0.5;
     const isFullHeight = sillH <= 0.15 && (topH - sillH) > 1.80;
     const railY0 = 0.93, railY1 = 1.02;
 
-    addBox(parent, x0, x1, sillH, sillH + 0.032, cz - 0.026, cz + 0.026, (mats.novaAlum || mats.novaRail));
-    addBox(parent, x0, x1, topH - 0.04, topH, cz - 0.026, cz + 0.026, (mats.novaAlum || mats.novaRail));
-    addBox(parent, x0, x0 + 0.022, sillH, topH, cz - 0.026, cz + 0.026, (mats.novaAlum || mats.novaRail));
-    addBox(parent, x1 - 0.022, x1, sillH, topH, cz - 0.026, cz + 0.026, (mats.novaAlum || mats.novaRail));
+    if (isNS) {
+      addBox(parent, cx - 0.026, cx + 0.026, sillH, sillH + 0.032, z0, z1, (mats.novaAlum || mats.novaRail));
+      addBox(parent, cx - 0.026, cx + 0.026, topH - 0.04, topH, z0, z1, (mats.novaAlum || mats.novaRail));
+      addBox(parent, cx - 0.026, cx + 0.026, sillH, topH, z0, z0 + 0.022, (mats.novaAlum || mats.novaRail));
+      addBox(parent, cx - 0.026, cx + 0.026, sillH, topH, z1 - 0.022, z1, (mats.novaAlum || mats.novaRail));
 
-    if (isFullHeight && !isMampara) {
-      addBox(parent, x0, x1, railY0, railY1, cz - 0.038, cz + 0.038, (mats.novaAlum || mats.novaRail));
-      addBox(parent, x0 + 0.022, x1 - 0.022, sillH + 0.032, railY0, cz - 0.008, cz + 0.008, mats.glass);
-      for (let i = 0; i < panes; i++) {
-        const xa = x0 + 0.022 + ((x1 - x0 - 0.044) * i) / panes;
-        const xb = x0 + 0.022 + ((x1 - x0 - 0.044) * (i + 1)) / panes;
-        const off = (i % 2 === 0) ? -0.009 : 0.009;
-        addBox(parent, xa, xb, railY1, topH - 0.04, cz + off - 0.005, cz + off + 0.005, mats.glass);
-      }
-      for (let i = 1; i < panes; i++) {
-        const mx = x0 + ((x1 - x0) * i) / panes;
-        addBox(parent, mx - 0.004, mx + 0.004, sillH + 0.032, railY0, cz - 0.012, cz + 0.012, mats.novaSeam);
-        addBox(parent, mx - 0.004, mx + 0.004, railY1, topH - 0.04, cz - 0.015, cz + 0.015, mats.novaSeam);
+      if (isFullHeight && !isMampara) {
+        addBox(parent, cx - 0.038, cx + 0.038, railY0, railY1, z0, z1, (mats.novaAlum || mats.novaRail));
+        addBox(parent, cx - 0.008, cx + 0.008, sillH + 0.032, railY0, z0 + 0.022, z1 - 0.022, mats.glass);
+        for (let i = 0; i < panes; i++) {
+          const za = z0 + 0.022 + ((z1 - z0 - 0.044) * i) / panes;
+          const zb = z0 + 0.022 + ((z1 - z0 - 0.044) * (i + 1)) / panes;
+          const off = (i % 2 === 0) ? -0.009 : 0.009;
+          addBox(parent, cx + off - 0.005, cx + off + 0.005, railY1, topH - 0.04, za, zb, mats.glass);
+        }
+        for (let i = 1; i < panes; i++) {
+          const mz = z0 + ((z1 - z0) * i) / panes;
+          addBox(parent, cx - 0.012, cx + 0.012, sillH + 0.032, railY0, mz - 0.004, mz + 0.004, mats.novaSeam);
+          addBox(parent, cx - 0.015, cx + 0.015, railY1, topH - 0.04, mz - 0.004, mz + 0.004, mats.novaSeam);
+        }
+      } else {
+        for (let i = 0; i < panes; i++) {
+          const za = z0 + 0.022 + ((z1 - z0 - 0.044) * i) / panes;
+          const zb = z0 + 0.022 + ((z1 - z0 - 0.044) * (i + 1)) / panes;
+          const off = (i % 2 === 0) ? -0.008 : 0.008;
+          addBox(parent, cx + off - 0.005, cx + off + 0.005, sillH + 0.032, topH - 0.04, za, zb, mats.glass);
+        }
+        for (let i = 1; i < panes; i++) {
+          const mz = z0 + ((z1 - z0) * i) / panes;
+          addBox(parent, cx - 0.014, cx + 0.014, sillH + 0.032, topH - 0.04, mz - 0.004, mz + 0.004, mats.novaSeam);
+        }
+        if (isMampara && panes >= 2) {
+          const hMat = mats.chrome || (mats.novaAlum || mats.novaRail);
+          for (let i = 1; i < panes; i++) {
+            const mz = z0 + ((z1 - z0) * i) / panes;
+            addBox(parent, cx - 0.022, cx + 0.022, 0.96, 1.26, mz + 0.047, mz + 0.063, hMat);
+          }
+        }
       }
     } else {
-      for (let i = 0; i < panes; i++) {
-        const xa = x0 + 0.022 + ((x1 - x0 - 0.044) * i) / panes;
-        const xb = x0 + 0.022 + ((x1 - x0 - 0.044) * (i + 1)) / panes;
-        const off = (i % 2 === 0) ? -0.008 : 0.008;
-        addBox(parent, xa, xb, sillH + 0.032, topH - 0.04, cz + off - 0.005, cz + off + 0.005, mats.glass);
-      }
-      for (let i = 1; i < panes; i++) {
-        const mx = x0 + ((x1 - x0) * i) / panes;
-        addBox(parent, mx - 0.004, mx + 0.004, sillH + 0.032, topH - 0.04, cz - 0.014, cz + 0.014, mats.novaSeam);
-      }
+      addBox(parent, x0, x1, sillH, sillH + 0.032, cz - 0.026, cz + 0.026, (mats.novaAlum || mats.novaRail));
+      addBox(parent, x0, x1, topH - 0.04, topH, cz - 0.026, cz + 0.026, (mats.novaAlum || mats.novaRail));
+      addBox(parent, x0, x0 + 0.022, sillH, topH, cz - 0.026, cz + 0.026, (mats.novaAlum || mats.novaRail));
+      addBox(parent, x1 - 0.022, x1, sillH, topH, cz - 0.026, cz + 0.026, (mats.novaAlum || mats.novaRail));
+
+      if (isFullHeight && !isMampara) {
+        addBox(parent, x0, x1, railY0, railY1, cz - 0.038, cz + 0.038, (mats.novaAlum || mats.novaRail));
+        addBox(parent, x0 + 0.022, x1 - 0.022, sillH + 0.032, railY0, cz - 0.008, cz + 0.008, mats.glass);
+        for (let i = 0; i < panes; i++) {
+          const xa = x0 + 0.022 + ((x1 - x0 - 0.044) * i) / panes;
+          const xb = x0 + 0.022 + ((x1 - x0 - 0.044) * (i + 1)) / panes;
+          const off = (i % 2 === 0) ? -0.009 : 0.009;
+          addBox(parent, xa, xb, railY1, topH - 0.04, cz + off - 0.005, cz + off + 0.005, mats.glass);
+        }
+        for (let i = 1; i < panes; i++) {
+          const mx = x0 + ((x1 - x0) * i) / panes;
+          addBox(parent, mx - 0.004, mx + 0.004, sillH + 0.032, railY0, cz - 0.012, cz + 0.012, mats.novaSeam);
+          addBox(parent, mx - 0.004, mx + 0.004, railY1, topH - 0.04, cz - 0.015, cz + 0.015, mats.novaSeam);
+        }
+      } else {
+        for (let i = 0; i < panes; i++) {
+          const xa = x0 + 0.022 + ((x1 - x0 - 0.044) * i) / panes;
+          const xb = x0 + 0.022 + ((x1 - x0 - 0.044) * (i + 1)) / panes;
+          const off = (i % 2 === 0) ? -0.008 : 0.008;
+          addBox(parent, xa, xb, sillH + 0.032, topH - 0.04, cz + off - 0.005, cz + off + 0.005, mats.glass);
+        }
+        for (let i = 1; i < panes; i++) {
+          const mx = x0 + ((x1 - x0) * i) / panes;
+          addBox(parent, mx - 0.004, mx + 0.004, sillH + 0.032, topH - 0.04, cz - 0.014, cz + 0.014, mats.novaSeam);
+        }
         if (isMampara && panes >= 2) {
           const hMat = mats.chrome || (mats.novaAlum || mats.novaRail);
           for (let i = 1; i < panes; i++) {
@@ -377,6 +420,7 @@ export function createC203FlatModel(THREE) {
             addBox(parent, mx + 0.047, mx + 0.063, 0.96, 1.26, cz - 0.022, cz + 0.022, hMat);
           }
         }
+      }
     }
   }
 
@@ -827,18 +871,15 @@ export function createC203FlatModel(THREE) {
 
   // Oeste (Fachada Parque x=0.00..0.12)
   addWall(wallsGroup, 0.00, 0.12, 0.15, 0.60);
-  addWall(wallsGroup, 0.00, 0.12, 0.60, 2.70, 0.85, 0);
-  addBox(wallsGroup, 0.04, 0.08, 0.85, WALL_H, 0.60, 2.70, mats.glass);
+  addWindowSegment(wallsGroup, 0.00, 0.12, 0.60, 2.70, 0.85, WALL_H, 2);
   addWall(wallsGroup, 0.00, 0.22, 2.70, 3.60); // Placa estructural Dorm 1
   addWall(wallsGroup, 0.00, 0.12, 3.60, 4.50);
-  addWall(wallsGroup, 0.00, 0.12, 4.50, 6.50, 0.85, 0);
-  addBox(wallsGroup, 0.04, 0.08, 0.85, WALL_H, 4.50, 6.50, mats.glass);
+  addWindowSegment(wallsGroup, 0.00, 0.12, 4.50, 6.50, 0.85, WALL_H, 2);
   addWall(wallsGroup, 0.00, 0.22, 6.50, 7.30); // Placa estructural Dorm 2/3
-  addWall(wallsGroup, 0.00, 0.12, 7.30, 9.30, 0.85, 0);
-  addBox(wallsGroup, 0.04, 0.08, 0.85, WALL_H, 7.30, 9.30, mats.glass);
+  addWindowSegment(wallsGroup, 0.00, 0.12, 7.30, 9.30, 0.85, WALL_H, 2);
   addWall(wallsGroup, 0.00, 0.12, 9.30, 12.24);
   addWall(wallsGroup, 0.00, 0.12, 12.24, 12.60);
-  addBox(wallsGroup, 0.02, 0.10, 0.04, WALL_H, 12.60, 15.30, mats.glass); // Ventanal Sala
+  addWindowSegment(wallsGroup, 0.00, 0.12, 12.60, 15.30, 0.04, WALL_H, 3, true); // Ventanal Sala
   addWall(wallsGroup, 0.00, 0.12, 15.30, 15.37);
 
   // 3. TABIQUES INTERIORES Y DUCTOS 1:1 CAD C-203
@@ -882,21 +923,63 @@ export function createC203FlatModel(THREE) {
   addWall(wallsGroup, 0.12, 4.31, 12.12, 12.24);
   addDoor(wallsGroup, 4.19, 12.00, 0.88, Math.PI * 0.75); // Puerta Cocina
 
+  // Salpicaderos Cocina (Enchape tipo ladrillo y=0.90..1.56)
+  addWallTilePanel(furnitureGroup, 1.05, 3.25, 0.90, 1.56, 9.90, 9.922, mats.subwayTile, 0.81, 0.856);
+  addWallTilePanel(furnitureGroup, 1.00, 3.40, 0.90, 1.56, 12.098, 12.12, mats.subwayTile, 0.81, 0.856);
+
+  // Enchape ceramico blanco 30x60 en Bano 1, Bano 2 y Bano Visitas (y=0.02..2.45)
+  addWallTilePanel(wallsGroup, 4.67, 5.57, 0.02, 2.45, 0.15, 0.166, mats.bathWallTile, 1.20, 1.20);
+  addWallTilePanel(wallsGroup, 5.554, 5.57, 0.02, 2.45, 0.15, 2.59, mats.bathWallTile, 1.20, 1.20);
+  addWallTilePanel(wallsGroup, 4.17, 4.186, 0.02, 2.45, 1.17, 2.59, mats.bathWallTile, 1.20, 1.20);
+  addWallTilePanel(wallsGroup, 4.67, 4.686, 0.02, 2.45, 0.15, 1.17, mats.bathWallTile, 1.20, 1.20);
+  addWallTilePanel(wallsGroup, 4.17, 4.67, 0.02, 2.45, 1.17, 1.186, mats.bathWallTile, 1.20, 1.20);
+  addWallTilePanel(wallsGroup, 4.17, 4.82, 0.02, 2.45, 2.574, 2.59, mats.bathWallTile, 1.20, 1.20);
+  addWallTilePanel(wallsGroup, 3.34, 4.45, 0.02, 2.45, 4.30, 4.316, mats.bathWallTile, 1.20, 1.20);
+  addWallTilePanel(wallsGroup, 4.434, 4.45, 0.02, 2.45, 4.30, 6.10, mats.bathWallTile, 1.20, 1.20);
+  addWallTilePanel(wallsGroup, 2.84, 2.856, 0.02, 2.45, 5.22, 6.10, mats.bathWallTile, 1.20, 1.20);
+  addWallTilePanel(wallsGroup, 3.34, 3.356, 0.02, 2.45, 4.30, 5.22, mats.bathWallTile, 1.20, 1.20);
+  addWallTilePanel(wallsGroup, 2.84, 3.34, 0.02, 2.45, 5.22, 5.236, mats.bathWallTile, 1.20, 1.20);
+  addWallTilePanel(wallsGroup, 3.70, 4.45, 0.02, 2.45, 6.084, 6.10, mats.bathWallTile, 1.20, 1.20);
+  addWallTilePanel(wallsGroup, 3.14, 4.45, 0.02, 2.45, 7.87, 7.886, mats.bathWallTile, 1.20, 1.20);
+  addWallTilePanel(wallsGroup, 3.14, 3.156, 0.02, 2.45, 7.87, 9.13, mats.bathWallTile, 1.20, 1.20);
+  addWallTilePanel(wallsGroup, 3.14, 4.45, 0.02, 2.45, 9.114, 9.13, mats.bathWallTile, 1.20, 1.20);
+  addWallTilePanel(wallsGroup, 4.434, 4.45, 0.02, 2.45, 8.57, 9.13, mats.bathWallTile, 1.20, 1.20);
+
+  // Zocalos SPC en Sala, Pasadizo y Dormitorios
+  addZocalo(wallsGroup, 0.12, 3.49, 0.151, 0.165, 0.07, mats.zocaloSPC);
+  addZocalo(wallsGroup, 0.121, 0.135, 0.15, 3.59, 0.07, mats.zocaloSPC);
+  addZocalo(wallsGroup, 4.025, 4.039, 0.15, 2.71, 0.07, mats.zocaloSPC);
+  addZocalo(wallsGroup, 2.72, 4.57, 4.165, 4.179, 0.07, mats.zocaloSPC);
+  addZocalo(wallsGroup, 0.12, 2.17, 4.301, 4.315, 0.07, mats.zocaloSPC);
+  addZocalo(wallsGroup, 0.121, 0.135, 4.30, 6.96, 0.07, mats.zocaloSPC);
+  addZocalo(wallsGroup, 0.12, 2.10, 6.945, 6.959, 0.07, mats.zocaloSPC);
+  addZocalo(wallsGroup, 0.12, 2.21, 7.081, 7.095, 0.07, mats.zocaloSPC);
+  addZocalo(wallsGroup, 0.121, 0.135, 7.08, 9.78, 0.07, mats.zocaloSPC);
+  addZocalo(wallsGroup, 0.12, 2.47, 9.765, 9.779, 0.07, mats.zocaloSPC);
+  addZocalo(wallsGroup, 5.555, 5.569, 2.59, 10.30, 0.07, mats.zocaloSPC);
+  addZocalo(wallsGroup, 4.571, 4.585, 4.18, 6.22, 0.07, mats.zocaloSPC);
+  addZocalo(wallsGroup, 4.571, 4.585, 8.57, 9.25, 0.07, mats.zocaloSPC);
+  addZocalo(wallsGroup, 4.311, 4.325, 9.90, 11.10, 0.07, mats.zocaloSPC);
+  addZocalo(wallsGroup, 0.12, 4.31, 12.241, 12.255, 0.07, mats.zocaloSPC);
+  addZocalo(wallsGroup, 0.121, 0.135, 12.24, 12.60, 0.07, mats.zocaloSPC);
+  addZocalo(wallsGroup, 5.555, 5.569, 11.20, 15.37, 0.07, mats.zocaloSPC);
+  addZocalo(wallsGroup, 0.12, 5.57, 15.355, 15.369, 0.07, mats.zocaloSPC);
+
   // 4. MOBILIARIO Y EQUIPOS
-  addBox(furnitureGroup, 3.49, 4.04, 0.015, 2.30, 0.15, 2.59, mats.closetWhite);
-  addBox(furnitureGroup, 0.12, 2.72, 0.015, 2.30, 3.59, 4.18, mats.closetWhite);
+  addBox(furnitureGroup, 3.49, 4.04, 0.015, 2.47, 0.15, 2.59, mats.closetWhite);
+  addBox(furnitureGroup, 0.12, 2.72, 0.015, 2.47, 3.59, 4.18, mats.closetWhite);
   addDetailedBed(furnitureGroup, 1.80, 1.15, 1.62, 2.02, Math.PI, "both");
   addDetailedVanity(furnitureGroup, 4.45, 2.20, 0.56, Math.PI / 2, false);
   addDetailedToilet(furnitureGroup, 4.45, 1.52, Math.PI / 2);
   addDetailedShowerZ(furnitureGroup, 1.17, 4.67, 5.57, 5.12, 0.18);
 
-  addBox(furnitureGroup, 2.17, 2.72, 0.015, 2.30, 4.30, 6.10, mats.closetWhite);
+  addBox(furnitureGroup, 2.17, 2.72, 0.015, 2.47, 4.30, 6.10, mats.closetWhite);
   addDetailedBed(furnitureGroup, 1.12, 5.45, 1.05, 1.90, Math.PI / 2, "right");
   addDetailedVanity(furnitureGroup, 4.18, 5.85, 0.52, -Math.PI / 2, false);
   addDetailedToilet(furnitureGroup, 4.18, 5.42, -Math.PI / 2);
   addDetailedShowerZ(furnitureGroup, 5.22, 3.34, 4.45, 3.90, 4.32);
 
-  addBox(furnitureGroup, 2.47, 3.02, 0.015, 2.30, 7.75, 9.78, mats.closetWhite);
+  addBox(furnitureGroup, 2.47, 3.02, 0.015, 2.47, 7.75, 9.78, mats.closetWhite);
   addDetailedBed(furnitureGroup, 1.12, 8.55, 1.05, 1.90, Math.PI / 2, "right");
   addDetailedVanity(furnitureGroup, 4.12, 8.85, 0.48, Math.PI, true);
   addDetailedToilet(furnitureGroup, 3.50, 8.85, Math.PI);
