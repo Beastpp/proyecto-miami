@@ -766,6 +766,22 @@
   // Cono radar 360° (triangulito de ángulo de visión) calibrado 1:1 con cada plano acotado/comercial
   // Convención CSS rotate(deg) sobre plano 2D: 0° = Arriba (Norte/-Z), 90° = Derecha (Este/+X Parque), 180° = Abajo (Sur/+Z), 270° = Izquierda (Oeste/-X Calle)
   var ROOM_BASE_YAW_ACOTADO = {
+    'C-101': { sala: 90, cocina: 0, dormitorio: 90, dorm2: 90, bano: 0, bano2: 0, terraza: 90 },
+    'C-201': { sala: 90, cocina: 0, dormitorio: 90, dorm2: 90, bano: 0, bano2: 0 },
+    'C-301': { sala: 90, cocina: 0, dormitorio: 90, dorm2: 90, bano: 0, bano2: 0 },
+    'C-401': { sala: 90, cocina: 0, dormitorio: 90, dorm2: 90, bano: 0, bano2: 0 },
+    'C-202': { sala: 270, cocina: 0, bv: 0, dormitorio: 270, bano: 0, bano2: 0, dorm2: 90 },
+    'C-302': { sala: 270, cocina: 0, bv: 0, dormitorio: 270, bano: 0, bano2: 0, dorm2: 90 },
+    'C-402': { sala: 270, cocina: 0, bv: 0, dormitorio: 270, bano: 0, bano2: 0, dorm2: 90 },
+    'C-103': { sala: 270, cocina: 270, dormitorio: 270, bano: 0, dorm2: 270, bano2: 0, dorm3: 270, bv: 180, terraza: 270 },
+    'C-203': { sala: 270, cocina: 270, dormitorio: 270, bano: 0, dorm2: 270, bano2: 0, dorm3: 270, bv: 180 },
+    'C-303': { sala: 270, cocina: 270, dormitorio: 270, bano: 0, dorm2: 270, bano2: 0, dorm3: 270, bv: 180 },
+    'C-403': { sala: 270, cocina: 270, dormitorio: 270, bano: 0, dorm2: 270, bano2: 0, dorm3: 270, bv: 180 },
+    'C-105': { sala: 90, cocina: 0, dormitorio: 90, bano: 0, bv: 180, terraza: 90 },
+    'C-502': { sala: 270, cocina: 0, bv: 0, dormitorio: 270, bano: 0, estar: 270, terraza: 270, bano_az: 0, lavanderia: 90 },
+    'C-503': { sala: 270, cocina: 270, dormitorio: 270, bano: 0, bv: 0, terraza: 270, lavanderia: 270, bano_az: 0, estar: 270 },
+    'C-504': { sala: 270, cocina: 0, bv: 0, dormitorio: 270, bano: 0, terraza: 270, lavanderia: 90, bano_az: 0, estar: 270 },
+    'C-505': { sala: 90, cocina: 0, dormitorio: 90, bano: 0, bv: 180, terraza: 270, estar: 90, bano_az: 0, lavanderia: 180 },
     'C-501': { sala: 0, cocina: 0, estudio: 0, dormitorio: 0, bano: 0, estar: 0, terraza: 0, bano2: 0, lavanderia: 0 },
     'C-204': { sala: 0, cocina: 0, dormitorio: 0, bano: 0 },
     'C-304': { sala: 0, cocina: 0, dormitorio: 0, bano: 0 },
