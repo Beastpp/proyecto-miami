@@ -1016,7 +1016,7 @@ export function createC502DuplexModel(THREE) {
   addDetailedArmchair(level2Group, 6.10, 1.55, -Math.PI / 2, mats.fabricCream);
   addDetailedTVConsole(level2Group, 4.65, 2.75, 1.40, 0);
 
-  addDetailedSofa(level2Group, 1.35, 4.40, 1.60, 0.76, Math.PI / 2, mats.oakWood, mats.fabricWarm);
+  addDetailedSofa(level2Group, 1.35, 4.40, 1.60, 0.76, -Math.PI / 2, mats.oakWood, mats.fabricWarm);
   addPortableGrill3D(level2Group, 1.45, 6.75, Math.PI / 2);
 
   addLavarropaAmazonas3D(level2Group, 8.95, 8.65, Math.PI);

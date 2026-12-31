@@ -940,10 +940,10 @@ export function createC202FlatModel(THREE) {
 
   // 4. MOBILIARIO Y EQUIPOS
   addBox(furnitureGroup, 0.45, 2.85, 0.015, 0.024, 1.35, 3.60, mats.rug);
-  addDetailedSofa(furnitureGroup, 1.65, 1.65, 2.10, 0.84, 0, mats.oakWood, mats.fabricCream);
+  addDetailedSofa(furnitureGroup, 1.65, 1.65, 2.10, 0.84, Math.PI, mats.oakWood, mats.fabricCream);
   addDetailedCoffeeTable(furnitureGroup, 1.65, 2.75, 0.28, 0.52, 0.36);
   addDetailedArmchair(furnitureGroup, 2.85, 2.75, -Math.PI / 2, mats.fabricCream);
-  addDetailedTVConsole(furnitureGroup, 1.65, 3.76, 1.55, Math.PI);
+  addDetailedTVConsole(furnitureGroup, 1.65, 3.76, 1.55, 0);
   addDetailedDiningTable(furnitureGroup, 5.10, 2.55, 0.56, true);
   addDetailedDiningChair(furnitureGroup, 4.60, 2.05, -Math.PI * 0.75);
   addDetailedDiningChair(furnitureGroup, 5.60, 2.05,  Math.PI * 0.75);

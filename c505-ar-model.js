@@ -934,7 +934,7 @@ export function createC505DuplexModel(THREE) {
   addDetailedCoffeeTable(level2Group, 2.55, 7.65, 0.44, 0.26, 0.36);
   addDetailedTVConsole(level2Group, 2.55, 8.35, 1.38, 0);
 
-  addDetailedSofa(level2Group, 1.35, 4.55, 1.70, 0.76, Math.PI / 2, mats.oakWood, mats.fabricWarm);
+  addDetailedSofa(level2Group, 1.35, 4.55, 1.70, 0.76, Math.PI, mats.oakWood, mats.fabricWarm);
   addDetailedDiningTable(level2Group, 3.15, 4.65, 0.48, true);
 
   addLavarropaAmazonas3D(level2Group, 1.35, 12.35, Math.PI);

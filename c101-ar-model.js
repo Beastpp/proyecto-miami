@@ -923,8 +923,9 @@ export function createC101FlatModel(THREE) {
   addDetailedDiningChair(furnitureGroup, 1.35, 3.90, -Math.PI * 0.25);
   addDetailedDiningChair(furnitureGroup, 2.35, 3.90,  Math.PI * 0.25);
   addBox(furnitureGroup, 2.75, 4.95, 0.015, 0.024, 3.00, 5.15, mats.rug);
-  addDetailedSofa(furnitureGroup, 3.85, 4.85, 1.95, 0.82, Math.PI, mats.oakWood, mats.fabricCream);
+  addDetailedSofa(furnitureGroup, 3.85, 4.85, 1.95, 0.82, 0, mats.oakWood, mats.fabricCream);
   addDetailedCoffeeTable(furnitureGroup, 3.85, 3.85, 0.26, 0.48, 0.36);
+  addDetailedTVConsole(furnitureGroup, 3.85, 2.58, 1.48, Math.PI);
 
   // Salpicaderos Cocina (Enchape tipo ladrillo y=0.90..1.56)
   addWallTilePanel(furnitureGroup, 0.95, 3.25, 0.90, 1.56, 0.15, 0.172, mats.subwayTile, 0.81, 0.856);
@@ -986,7 +987,7 @@ export function createC101FlatModel(THREE) {
   addWall(wallsGroup, 5.05, 5.20, 12.90, 13.42);
 
   // Mobiliario Lounge Terraza Este
-  addDetailedSofa(furnitureGroup, 6.45, 3.85, 1.85, 0.82, -Math.PI / 2, mats.oakWood, mats.fabricCream);
+  addDetailedSofa(furnitureGroup, 6.45, 3.85, 1.85, 0.82, Math.PI / 2, mats.oakWood, mats.fabricCream);
   addDetailedCoffeeTable(furnitureGroup, 5.80, 3.85, 0.28, 0.45, 0.36);
   addDetailedPlant(furnitureGroup, 7.20, 2.85, 0.85);
   addDetailedPlant(furnitureGroup, 7.20, 12.75, 0.85);

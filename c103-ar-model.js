@@ -835,10 +835,10 @@ export function createC103FlatModel(THREE) {
   // 6. SALA - COMEDOR Y MOBILIARIO LOUNGE / PARRILLA EN GRAN TERRAZA OESTE
   // =========================================================================
   addBox(furnitureGroup, OX + 0.45, OX + 2.75, 0.015, 0.024, 12.60, 14.95, mats.rug);
-  addDetailedSofa(furnitureGroup, OX + 1.55, 12.85, 2.10, 0.84, 0, mats.oakWood, mats.fabricCream);
+  addDetailedSofa(furnitureGroup, OX + 1.55, 12.85, 2.10, 0.84, Math.PI, mats.oakWood, mats.fabricCream);
   addDetailedCoffeeTable(furnitureGroup, OX + 1.55, 13.95, 0.28, 0.52, 0.36);
   addDetailedArmchair(furnitureGroup, OX + 2.75, 13.95, -Math.PI / 2, mats.fabricCream);
-  addDetailedTVConsole(furnitureGroup, OX + 1.55, 15.16, 1.55, Math.PI);
+  addDetailedTVConsole(furnitureGroup, OX + 1.55, 15.16, 1.55, 0);
   addDetailedDiningTable(furnitureGroup, OX + 4.35, 13.85, 0.56, true);
   addDetailedDiningChair(furnitureGroup, OX + 3.85, 13.35, -Math.PI * 0.75);
   addDetailedDiningChair(furnitureGroup, OX + 4.85, 13.35,  Math.PI * 0.75);

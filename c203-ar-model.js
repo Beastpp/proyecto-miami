@@ -999,10 +999,10 @@ export function createC203FlatModel(THREE) {
   addLavaderoInox3D(furnitureGroup, 1.75, 11.80, 0.90, Math.PI, 0.48, 0.40, 0.17);
 
   addBox(furnitureGroup, 0.45, 2.75, 0.015, 0.024, 12.60, 14.95, mats.rug);
-  addDetailedSofa(furnitureGroup, 1.55, 12.85, 2.10, 0.84, 0, mats.oakWood, mats.fabricCream);
+  addDetailedSofa(furnitureGroup, 1.55, 12.85, 2.10, 0.84, Math.PI, mats.oakWood, mats.fabricCream);
   addDetailedCoffeeTable(furnitureGroup, 1.55, 13.95, 0.28, 0.52, 0.36);
   addDetailedArmchair(furnitureGroup, 2.75, 13.95, -Math.PI / 2, mats.fabricCream);
-  addDetailedTVConsole(furnitureGroup, 1.55, 15.16, 1.55, Math.PI);
+  addDetailedTVConsole(furnitureGroup, 1.55, 15.16, 1.55, 0);
   addDetailedDiningTable(furnitureGroup, 4.35, 13.85, 0.56, true);
   addDetailedDiningChair(furnitureGroup, 3.85, 13.35, -Math.PI * 0.75);
   addDetailedDiningChair(furnitureGroup, 4.85, 13.35,  Math.PI * 0.75);
