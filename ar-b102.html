@@ -4,8 +4,8 @@
   <meta charset="UTF-8" />
   <meta name="referrer" content="strict-origin-when-cross-origin" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover" />
-  <title>AR Dpto. B-102 Flat · Torre D | Proyecto MIAMI</title>
-  <meta name="description" content="Visualiza en Realidad Aumentada 3D el Departamento Flat B-102 (118.98 m², 2 Dorm. + Gran Terraza Privada, Vista Parque 100%) del Proyecto MIAMI apuntando la cámara de tu celular a la hoja impresa o pruébalo en 3D interactivo." />
+  <title>AR Dpto. B-102 Flat · Torre B | Proyecto MIAMI</title>
+  <meta name="description" content="Visualiza en Realidad Aumentada 3D el Departamento Flat B-102 (98.15 m² · 2 Dorm. · 2 Baños · Proyecto MIAMI) del Proyecto MIAMI apuntando la cámara de tu celular a la hoja impresa o pruébalo en 3D interactivo." />
   <link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin />
   <script async src="https://cdn.jsdelivr.net/npm/es-module-shims@1.10.0/dist/es-module-shims.min.js"></script>
   <script type="importmap">
@@ -160,15 +160,15 @@
     <div class="brand-pill">
       <img src="logo-decal-white.webp" alt="DECAL" />
       <div class="brand-copy">
-        <strong>Dpto. B-102 Flat + Terraza · AR</strong>
-        <span id="hudSubLabel">118.98 m² · 2 Dorm + Gran Terraza · Vista Parque 100%</span>
+        <strong>Dpto. B-102 Flat · AR</strong>
+        <span id="hudSubLabel">98.15 m² · 2 Dorm. · 2 Baños · Proyecto MIAMI</span>
       </div>
     </div>
     <div class="hud-top-actions">
-      <a href="d101-hoja-ar-a4.pdf?v=1" target="_blank" rel="noopener" class="pill-btn is-gold" title="Descargar o imprimir hoja A4">
+      <a href="b102-hoja-ar-a4.pdf?v=2" target="_blank" rel="noopener" class="pill-btn is-gold" title="Descargar o imprimir hoja A4">
         <span>Hoja A4 PDF</span>
       </a>
-      <a href="index.html?dpto=d-101" class="pill-btn" id="btnBackTour">
+      <a href="index.html?dpto=b-102" class="pill-btn" id="btnBackTour">
         <span>Tour</span>
       </a>
     </div>
@@ -200,7 +200,7 @@
     <div class="launch-card">
       <div class="launch-kicker">PROYECTO MIAMI · REALIDAD AUMENTADA B-102</div>
       <h1>Maqueta 3D sobre Hoja Impresa</h1>
-      <p class="launch-sub">Apunta tu celular a la <strong>Hoja A4 de B-102</strong> (impresa en papel mate, 1 sola página A4) y el departamento con <strong>gran terraza privada de 29.77 m² (118.98 m² totales)</strong> se levantará en 3D exacto sobre el plano.</p>
+      <p class="launch-sub">Apunta tu celular a la <strong>Hoja A4 de B-102</strong> (impresa en papel mate, 1 sola página A4) y el departamento (98.15 m² · 2 Dorm. · 2 Baños · Proyecto MIAMI) se levantará en 3D exacto sobre el plano.</p>
       <div class="launch-status" id="launchStatus" hidden></div>
       <div class="launch-err" id="launchError" hidden></div>
       <div class="launch-cta-stack">
@@ -211,9 +211,9 @@
         <button type="button" class="cta-secondary" id="btnStartPreview3D"><span>Probar Maqueta 3D (Sin Cámara)</span></button>
       </div>
       <div class="launch-foot">
-        <a href="d101-hoja-ar-a4.pdf?v=1" download="d101-hoja-ar-a4.pdf">Descargar Hoja A4 (PDF)</a>
-        <a href="d101-hoja-ar-a4.png?v=1" download="d101-hoja-ar-a4.png">Imagen A4 (PNG)</a>
-        <a href="index.html?dpto=d-101">Volver al Tour 3D</a>
+        <a href="b102-hoja-ar-a4.pdf?v=2" download="b102-hoja-ar-a4.pdf?v=2">Descargar Hoja A4 (PDF)</a>
+        <a href="b102-hoja-ar-a4.png?v=2" download="b102-hoja-ar-a4.png?v=2">Imagen A4 (PNG)</a>
+        <a href="index.html?dpto=b-102">Volver al Tour 3D</a>
       </div>
     </div>
   </div>
@@ -332,8 +332,8 @@
       }
       createB102FlatModel = (await import('./b102-ar-model.js?v=10')).createB102FlatModel;
       if (!AROpt) AROpt = await import('./ar-optimizer.js?v=12');
-      try { const r = await fetch('./d302-ar-config.json?v=1'); if (r.ok) cfg = await r.json(); } catch (_) {}
-      AROpt.preloadARAssets('./d101-target.mind?v=1');
+      try { const r = await fetch('./b102-ar-config.json?v=2'); if (r.ok) cfg = await r.json(); } catch (_) {}
+      AROpt.preloadARAssets('./b102-target.mind?v=2');
     }
 
     function applyModelState(m) {
@@ -355,7 +355,7 @@
       btnToggleFreeze.hidden = (activeBackend !== 'mindar' && activeBackend !== 'webxr');
       hudSubLabel.textContent = activeBackend === 'mindar'
         ? 'Cámara WebAR · Hoja Impresa A4'
-        : '118.98 m² · 2 Dorm + Gran Terraza · Vista Parque 100%';
+        : '98.15 m² · 2 Dorm. · 2 Baños · Proyecto MIAMI';
     }
 
     function stopPreview() {
@@ -416,7 +416,7 @@
             aoMaps: [],
             solarConfig: { month: 11, hour: 16.25, intensity: 0.85 },
           });
-          new THREE.TextureLoader().load('./d101-hoja-ar-a4.png?v=1', (tex) => {
+          new THREE.TextureLoader().load('./b102-hoja-ar-a4.png?v=2', (tex) => {
             if (THREE.SRGBColorSpace) tex.colorSpace = THREE.SRGBColorSpace;
             sheetMesh.material.map = tex; sheetMesh.material.needsUpdate = true;
           });
@@ -553,7 +553,7 @@
         arViewport.hidden = false; activeBackend = 'mindar'; frozen = false; targetFoundOnce = false; refreshButtons();
         const { MindARThree } = await import('mindar-image-three');
         mindarThree = new MindARThree({
-          container: arViewport, imageTargetSrc: './d101-target.mind?v=1',
+          container: arViewport, imageTargetSrc: './b102-target.mind?v=2',
           ...AROpt.MINDAR_OPTIMAL_CONFIG,
         });
         const { renderer, scene, camera } = mindarThree;

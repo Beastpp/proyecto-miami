@@ -3,13 +3,13 @@
   "a4HeightPx": 2339,
   "a4Aspect": 1.4141475211608223,
   "mainRectPx": [
-    237,
+    270,
     439,
-    1180,
+    1115,
     726
   ],
-  "n1CenterX": 0,
+  "n1CenterX": 0.000302,
   "n1CenterY": 0.222189,
-  "metersToArScale": 0.0519987,
+  "metersToArScale": 0.0441469,
   "arUrl": "https://beastpp.github.io/proyecto-miami/ar-d301.html"
 }

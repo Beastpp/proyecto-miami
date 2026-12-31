@@ -4,12 +4,12 @@
   "a4Aspect": 1.4141475211608223,
   "mainRectPx": [
     237,
-    439,
+    562,
     1180,
-    726
+    480
   ],
   "n1CenterX": 0,
   "n1CenterY": 0.222189,
-  "metersToArScale": 0.0519987,
+  "metersToArScale": 0.0493376,
   "arUrl": "https://beastpp.github.io/proyecto-miami/ar-d302.html"
 }
