@@ -1211,6 +1211,7 @@ export function createB503DuplexModel(THREE) {
   addZocalo(level1Group, 6.456, 6.47, 8.08, 10.88, 0.07, mats.zocaloSPC);
   addDetailedSofa(level1Group, 5.90, 9.35, 2.15, 0.86, Math.PI / 2, mats.oakWood, mats.fabricCream);
   addDetailedCoffeeTable(level1Group, 4.65, 9.35, 0.32, 0.48, 0.35);
+  addDetailedTVConsole(level1Group, 3.17, 9.35, 1.40, Math.PI / 2);
   addDetailedDiningTable(level1Group, 4.55, 6.35, 0.56, true);
   for (let c = 0; c < 4; c++) {
     const a = (Math.PI / 4) + (c * Math.PI) / 2;

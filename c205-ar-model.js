@@ -684,7 +684,7 @@ export function createC205FlatModel(THREE) {
 
   // Sala completa (Sofa + Alfombra + Mesa Centro + Mueble TV + Planta)
   addBox(furnitureGroup, 3.70, 5.80, 0.015, 0.022, 4.30, 5.95, mats.rug);
-  addDetailedSofa(furnitureGroup, 4.75, 5.72, 2.10, 0.86, Math.PI, mats.oakWood, mats.fabricCream);
+  addDetailedSofa(furnitureGroup, 4.75, 5.72, 2.10, 0.86, 0, mats.oakWood, mats.fabricCream);
   addDetailedCoffeeTable(furnitureGroup, 4.75, 4.80, 0.46, 0.28, 0.38);
   addDetailedTVConsole(furnitureGroup, 4.95, 3.66, 1.60, 0);
   addDetailedPlant(furnitureGroup, 6.08, 5.92, 0.85, 0.016);

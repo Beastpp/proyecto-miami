@@ -1205,6 +1205,7 @@ export function createB502DuplexModel(THREE) {
   addZocalo(level1Group, 2.35, 13.27, 2.49, 2.502, 0.07, mats.zocaloSPC);
   addDetailedSofa(level1Group, 4.82, 3.70, 1.95, 0.84, Math.PI / 2, mats.oakWood, mats.fabricCream);
   addDetailedCoffeeTable(level1Group, 3.65, 3.70, 0.26, 0.44, 0.35);
+  addDetailedTVConsole(level1Group, 2.55, 3.55, 1.20, Math.PI / 2);
   addDetailedDiningTable(level1Group, 3.95, 5.95, 0.48, false);
   for (let c = 0; c < 4; c++) {
     const a = (Math.PI / 4) + (c * Math.PI) / 2;
@@ -1311,6 +1312,7 @@ export function createB502DuplexModel(THREE) {
   // Mobiliario N2
   addDetailedSofa(level2Group, 7.35, 4.65, 1.85, 0.82, 0, mats.oakWood, mats.fabricCream);
   addDetailedCoffeeTable(level2Group, 7.35, 3.65, 0.44, 0.28, 0.35);
+  addDetailedTVConsole(level2Group, 6.70, 2.69, 1.20, 0);
   addWallTilePanel(level2Group, 8.79, 10.09, 0.02, WALL_H - 0.04, 2.49, 2.505, mats.bathWallTile, 1.20, 1.20);
   addDetailedToilet(level2Group, 9.74, 3.84, -Math.PI / 2);
   addDetailedVanity(level2Group, 9.74, 4.69, 0.68, -Math.PI / 2, false);

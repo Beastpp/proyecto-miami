@@ -909,7 +909,12 @@ export function createC204FlatModel(THREE) {
   addDetailedFridge(furnitureGroup, 3.65, 5.08, Math.PI);
 
   addDetailedSofa(furnitureGroup, 1.90, 8.15, 2.20,0.86, Math.PI,mats.oakWood,mats.fabricCream);
+  addDetailedTVConsole(furnitureGroup, 1.90, 8.56, 1.40, Math.PI);
   addDetailedDining(furnitureGroup, 4.25, 7.15, 4);
+  addDetailedDiningChair(furnitureGroup, 4.25 + 0.56, 7.15 + 0.56, Math.atan2(-0.56, -0.56));
+  addDetailedDiningChair(furnitureGroup, 4.25 - 0.56, 7.15 + 0.56, Math.atan2(0.56, -0.56));
+  addDetailedDiningChair(furnitureGroup, 4.25 - 0.56, 7.15 - 0.56, Math.atan2(0.56, 0.56));
+  addDetailedDiningChair(furnitureGroup, 4.25 + 0.56, 7.15 - 0.56, Math.atan2(-0.56, 0.56));
 
   root.add(level1Group);
   let mode = "full";

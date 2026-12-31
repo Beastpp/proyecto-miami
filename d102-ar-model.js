@@ -549,6 +549,13 @@ export function createD101FlatModel(THREE) {
     return g;
   }
 
+  function addHornoNeo20FDV(parent, cx, cz, rotY = 0) {
+    const g = placeGroup(parent, cx, 0.44, cz, rotY);
+    addPart(g, new THREE.BoxGeometry(0.595, 0.595, 0.028), mats.blackGlass, 0, 0, 0);
+    addPart(g, new THREE.BoxGeometry(0.595, 0.10, 0.032), (mats.steel || mats.inoxSatin), 0, 0.245, 0);
+    addPart(g, new THREE.BoxGeometry(0.48, 0.018, 0.036), mats.chrome, 0, 0.14, 0.024);
+  }
+
   function addLavaderoInox3D(parent, cx, cz, yTop, rotY = 0, wL = 0.48, wD = 0.40, depth = 0.17) {
     const g = placeGroup(parent, cx, yTop, cz, rotY);
     const rimW = 0.022, inW = wL - rimW * 2, inD = wD - rimW * 2, t = 0.008;
@@ -928,6 +935,7 @@ export function createD101FlatModel(THREE) {
   addBox(furnitureGroup, 7.90, 8.52, 0.86, 0.90, 3.13, 5.62, mats.quartz);
   addWallTilePanel(furnitureGroup, 8.508, 8.53, 0.90, 1.62, 3.15, 5.60, mats.subwayTile, 0.81, 0.856);
   addEncimeraGasFDV60(furnitureGroup, 8.20, 4.35, 0.90, -Math.PI / 2);
+  addHornoNeo20FDV(furnitureGroup, 7.915, 4.35, -Math.PI / 2);
   addCampanaFDVClass60(furnitureGroup, 8.52, 4.35, 1.56, -Math.PI / 2);
   addRefriNegra3D(furnitureGroup, 8.20, 6.08, -Math.PI / 2, 0.72, 1.80, 0.64);
 
@@ -944,7 +952,7 @@ export function createD101FlatModel(THREE) {
   addDetailedBed(furnitureGroup, 9.64, 2.95, 1.05, 1.92, -Math.PI / 2, "right");
   addDetailedBed(furnitureGroup, 12.44, 2.95, 1.05, 1.92, Math.PI / 2, "left");
   addDetailedBed(furnitureGroup, 15.65, 4.15, 1.62, 2.02, Math.PI / 2, "both");
-  addDetailedSofa(furnitureGroup, 4.50, 0.72, 2.05, 0.76, 0, mats.oakWood, mats.fabricWarm);
+  addDetailedSofa(furnitureGroup, 4.50, 0.72, 2.05, 0.76, Math.PI, mats.oakWood, mats.fabricWarm);
   addDetailedArmchair(furnitureGroup, 12.90, 1.15, 0, mats.fabricCream);
   addDetailedArmchair(furnitureGroup, 14.40, 1.15, 0, mats.fabricCream);
   addDetailedPlant(furnitureGroup, 2.95, 0.65, 0.75, 0.02);

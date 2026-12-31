@@ -1456,6 +1456,7 @@ export function createB504DuplexModel(THREE) {
   addBox(level1Group, 12.80, 15.05, 0.015, 0.03, 4.75, 6.85, mats.rug);
   addDetailedSofa(level1Group, 14.68, 5.82, 1.88, 0.82, Math.PI / 2);     // Sofá contra muro Este, mirando al Oeste
   addDetailedCoffeeTable(level1Group, 13.70, 5.82, 0.28, 0.46, 0.36);     // Mesa centro ovalada
+  addDetailedTVConsole(level1Group, 13.50, 6.85, 1.25, Math.PI);          // Consola TV contra muro Sur, mirando al Norte
   addDetailedArmchair(level1Group, 13.45, 4.62, -Math.PI * 0.85);         // Poltrona curva mirando SE hacia mesa centro y sofá
 
   // Zócalos Oficiales N1 Memoria MIAMI (1 mm fuera de muro, CERO Z-fighting, CERO cruces de puertas)
@@ -1620,6 +1621,7 @@ export function createB504DuplexModel(THREE) {
   addBox(level2Group, 12.80, 15.05, 0.015, 0.03, 4.10, 6.00, mats.rug);
   addDetailedSofa(level2Group, 14.68, 5.10, 1.76, 0.80, Math.PI / 2);
   addDetailedCoffeeTable(level2Group, 13.68, 5.10, 0.26, 0.44, 0.36);
+  addDetailedTVConsole(level2Group, 13.60, 6.03, 1.20, Math.PI);
   addDetailedArmchair(level2Group, 13.05, 3.92, -Math.PI * 0.72);
 
   // Terraza N2: Zona Lounge Oeste (frente a frente alrededor de mesa de centro) + Parrilla Kamado + Comedor Exterior 4 personas

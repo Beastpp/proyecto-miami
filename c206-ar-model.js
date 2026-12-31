@@ -901,6 +901,12 @@ export function createC206FlatModel(THREE) {
   addDetailedFridge(furnitureGroup, 3.35, 7.65, -Math.PI / 2);
 
   addDetailedSofa(furnitureGroup, 3.90, 5.85, 2.00,0.86, Math.PI / 2,mats.oakWood,mats.fabricCream);
+  addDetailedTVConsole(furnitureGroup, 2.50, 5.85, 1.40, Math.PI / 2);
+  addDetailedDiningTable(furnitureGroup, 4.38, 7.55, 0.42, true);
+  addDetailedDiningChair(furnitureGroup, 4.38 + 0.46, 7.55 + 0.46, Math.atan2(-0.46, -0.46));
+  addDetailedDiningChair(furnitureGroup, 4.38 - 0.46, 7.55 + 0.46, Math.atan2(0.46, -0.46));
+  addDetailedDiningChair(furnitureGroup, 4.38 - 0.46, 7.55 - 0.46, Math.atan2(0.46, 0.46));
+  addDetailedDiningChair(furnitureGroup, 4.38 + 0.46, 7.55 - 0.46, Math.atan2(-0.46, 0.46));
 
   root.add(level1Group);
   let mode = "full";

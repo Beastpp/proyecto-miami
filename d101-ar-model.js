@@ -556,6 +556,13 @@ export function createD101FlatModel(THREE) {
     return g;
   }
 
+  function addHornoNeo20FDV(parent, cx, cz, rotY = 0) {
+    const g = placeGroup(parent, cx, 0.44, cz, rotY);
+    addPart(g, new THREE.BoxGeometry(0.595, 0.595, 0.028), mats.blackGlass, 0, 0, 0);
+    addPart(g, new THREE.BoxGeometry(0.595, 0.10, 0.032), (mats.steel || mats.inoxSatin), 0, 0.245, 0);
+    addPart(g, new THREE.BoxGeometry(0.48, 0.018, 0.036), mats.chrome, 0, 0.14, 0.024);
+  }
+
   function addLavaderoInox3D(parent, cx, cz, yTop, rotY = 0, wL = 0.48, wD = 0.40, depth = 0.17) {
     const g = placeGroup(parent, cx, yTop, cz, rotY);
     const rimW = 0.022, inW = wL - rimW * 2, inD = wD - rimW * 2, t = 0.008;
@@ -1010,6 +1017,7 @@ export function createD101FlatModel(THREE) {
   addBox(furnitureGroup, 7.39, 8.01, 0.86, 0.90, 3.20, 6.06, mats.quartz);
   addWallTilePanel(furnitureGroup, 7.38, 7.402, 0.90, 1.62, 3.22, 6.04, mats.subwayTile, 0.81, 0.856);
   addEncimeraGasFDV60(furnitureGroup, 7.70, 4.65, 0.90, Math.PI / 2);
+  addHornoNeo20FDV(furnitureGroup, 7.995, 4.65, Math.PI / 2);
   addUpperCabinetRow(furnitureGroup, 7.39, 7.73, 3.22, 4.35, 1.56, WALL_H - 0.035, "+X", 3);
   addUpperCabinetRow(furnitureGroup, 7.39, 7.73, 4.35, 4.95, 1.70, WALL_H - 0.035, "+X", 2); // Sobre Campana FDV Class 60
   addUpperCabinetRow(furnitureGroup, 7.39, 7.73, 4.95, 6.04, 1.56, WALL_H - 0.035, "+X", 3);

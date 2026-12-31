@@ -459,6 +459,13 @@ export function createD502DuplexModel(THREE) {
     return g;
   }
 
+  function addHornoNeo20FDV(parent, cx, cz, rotY = 0) {
+    const g = placeGroup(parent, cx, 0.44, cz, rotY);
+    addPart(g, new THREE.BoxGeometry(0.595, 0.595, 0.028), mats.blackGlass, 0, 0, 0);
+    addPart(g, new THREE.BoxGeometry(0.595, 0.10, 0.032), (mats.steel || mats.inoxSatin), 0, 0.245, 0);
+    addPart(g, new THREE.BoxGeometry(0.48, 0.018, 0.036), mats.chrome, 0, 0.14, 0.024);
+  }
+
   function addLavaderoInox3D(parent, cx, cz, yTop, rotY = 0, wL = 0.48, wD = 0.40, depth = 0.17) {
     const g = placeGroup(parent, cx, yTop, cz, rotY);
     const rimW = 0.022, inW = wL - rimW * 2, inD = wD - rimW * 2, t = 0.008;
@@ -953,6 +960,7 @@ export function createD502DuplexModel(THREE) {
   addBox(level1Group, 7.50, 8.12, 0.86, 0.90, 0.76, 2.18, mats.quartz);
   addWallTilePanel(level1Group, 8.108, 8.13, 0.90, 1.62, 0.76, 2.16, mats.subwayTile, 0.81, 0.856);
   addEncimeraGasFDV60(level1Group, 7.81, 1.48, 0.90, -Math.PI / 2);
+  addHornoNeo20FDV(level1Group, 7.515, 1.48, -Math.PI / 2);
   addUpperCabinetRow(level1Group, 7.78, 8.12, 0.76, 1.18, 1.56, WALL_H - 0.035, "-X", 1);
   addUpperCabinetRow(level1Group, 7.78, 8.12, 1.18, 1.78, 1.70, WALL_H - 0.035, "-X", 2); // Sobre Campana FDV Class 60
   addUpperCabinetRow(level1Group, 7.78, 8.12, 1.78, 2.16, 1.56, WALL_H - 0.035, "-X", 1);
@@ -1006,6 +1014,7 @@ export function createD502DuplexModel(THREE) {
   // Sofá 3 cuerpos respaldado al Norte (z=0.58) mirando +Z Sur (rotY = Math.PI -> respaldo en -Z Norte, asiento +Z Sur!)
   addDetailedSofa(level1Group, 4.30, 0.72, 2.12, 0.84, Math.PI);
   addDetailedCoffeeTable(level1Group, 4.30, 1.88, 0.52, 0.28, 0.36);
+  addDetailedTVConsole(level1Group, 4.30, 3.05, 1.48, 0);
   addDetailedArmchair(level1Group, 3.25, 2.48, -Math.PI * 0.33, mats.fabricCream); // Mira NE hacia mesa centro y sofá
   // Comedor redondo 4 sillas Sur (cada silla mirando 100% al centro de la mesa!)
   const dtX = 4.22, dtZ = 4.52;
