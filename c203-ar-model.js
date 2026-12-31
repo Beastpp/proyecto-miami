@@ -877,7 +877,9 @@ export function createC203FlatModel(THREE) {
   addWindowSegment(wallsGroup, 0.00, 0.12, 4.50, 6.50, 0.85, WALL_H, 2);
   addWall(wallsGroup, 0.00, 0.22, 6.50, 7.30); // Placa estructural Dorm 2/3
   addWindowSegment(wallsGroup, 0.00, 0.12, 7.30, 9.30, 0.85, WALL_H, 2);
-  addWall(wallsGroup, 0.00, 0.12, 9.30, 12.24);
+  addWall(wallsGroup, 0.00, 0.12, 9.30, 9.98);
+  addWindowSegment(wallsGroup, 0.00, 0.12, 9.98, 11.62, 1.15, WALL_H, 2); // Ventana Cocina-Lav vista Parque
+  addWall(wallsGroup, 0.00, 0.22, 11.62, 12.24); // Placa estructural Cocina/Sala
   addWall(wallsGroup, 0.00, 0.12, 12.24, 12.60);
   addWindowSegment(wallsGroup, 0.00, 0.12, 12.60, 15.30, 0.04, WALL_H, 3, true); // Ventanal Sala
   addWall(wallsGroup, 0.00, 0.12, 15.30, 15.37);
