@@ -257,6 +257,7 @@ export function createC103FlatModel(THREE) {
 
   const level1Group = new THREE.Group();
   level1Group.name = "Planta_C103";
+  root.add(level1Group);
 
   const wallsGroup = new THREE.Group();
   wallsGroup.name = "Muros_C103";
