@@ -2,8 +2,8 @@ import { createProFurniture } from './ar-furniture-pro.js?v=2';
 
 /** Dpto. C-101 Flat + Terraza Este (2 Dorm, 98.65 m2) — Modelo 3D CAD-Exacto (Torre C) */
 
-const CX = 3.96;  // Centro en X (0.00..16.91 m incluyendo Ala Ascensor Directo Oeste)
-const CZ = 6.715;   // Centro en Z (0.00..8.40 m)
+const CX = 3.9;  // Centro en X (0.00..16.91 m incluyendo Ala Ascensor Directo Oeste)
+const CZ = 6.71;   // Centro en Z (0.00..8.40 m)
 const WALL_H = 2.49;
 
 function makeCanvasTex(width, height, drawFn, repeatX = 1, repeatY = 1) {
@@ -804,129 +804,128 @@ export function createC101FlatModel(THREE) {
 
   // =========================================================================
 
-  // 1. LOSA BASE Y PISOS ACABADOS (1:1 CAD C-101 · 7.92 x 13.43 m)
-  addBox(level1Group, 0.00, 5.29, -0.14, 0.00, 0.00, 13.43, mats.slabEdge);
-  addBox(level1Group, 3.37, 5.85, -0.14, 0.00, 0.80, 2.35, mats.slabEdge);
-  addBox(level1Group, 5.29, 7.92, -0.14, 0.00, 2.20, 13.43, mats.slabEdge);
+  // 1. LOSA BASE Y PISOS ACABADOS (1:1 CAD C-101 · 7.80 x 13.42 m)
+  addBox(level1Group, 0.00, 5.20, -0.14, 0.00, 0.00, 13.42, mats.slabEdge);
+  addBox(level1Group, 3.37, 6.01, -0.14, 0.00, 0.70, 2.35, mats.slabEdge);
+  addBox(level1Group, 5.20, 7.80, -0.14, 0.00, 2.20, 13.42, mats.slabEdge);
 
-  // Terraza Este (Porcelanato Gris 60x60)
-  addFloorBox(level1Group, 5.29, 7.77, 0.002, 0.016, 2.35, 13.28, mats.greyTile, 2.40, 2.40);
-  // Interior SPC Roble Natural (Sala-Comedor, Pasillo Oeste, Dorm 2, Dorm 1)
-  addFloorBox(level1Group, 0.15, 5.17, 0.00, 0.014, 2.35, 13.28, mats.woodFloor, 2.40, 2.16);
+  addFloorBox(level1Group, 5.20, 7.65, 0.002, 0.016, 2.35, 13.27, mats.greyTile, 2.40, 2.40);
+  addFloorBox(level1Group, 0.15, 5.05, 0.00, 0.014, 2.35, 13.27, mats.woodFloor, 2.40, 2.16);
   // Cocina + Lavanderia (Ceramico Marfil 60x60)
   addFloorBox(level1Group, 0.15, 3.37, 0.002, 0.016, 0.15, 2.35, mats.ivoryTile, 2.40, 2.40);
-  addFloorBox(level1Group, 3.52, 5.70, 0.002, 0.016, 0.95, 2.35, mats.ivoryTile, 2.40, 2.40);
+  addFloorBox(level1Group, 3.52, 5.86, 0.002, 0.016, 0.85, 2.20, mats.ivoryTile, 2.40, 2.40);
   // Bano 2 y Bano 1 (Porcelanato Gris 60x60)
-  addFloorBox(level1Group, 1.72, 5.17, 0.002, 0.016, 7.46, 8.79, mats.greyTile, 2.40, 2.40);
-  addFloorBox(level1Group, 1.72, 5.17, 0.002, 0.016, 8.91, 10.21, mats.greyTile, 2.40, 2.40);
+  addFloorBox(level1Group, 1.84, 4.48, 0.002, 0.016, 7.46, 8.79, mats.greyTile, 2.40, 2.40);
+  addFloorBox(level1Group, 1.39, 5.05, 0.002, 0.016, 8.91, 10.21, mats.greyTile, 2.40, 2.40);
 
-  // 2. MUROS PERIMETRALES Y TERRAZA ESTE (H=2.50M)
+  // 2. MUROS PERIMETRALES
   addWall(wallsGroup, 0.00, 3.52, 0.00, 0.15);   // Norte Cocina
-  addWall(wallsGroup, 3.37, 3.52, 0.15, 0.95);   // Este Cocina
-  addWall(wallsGroup, 3.37, 5.85, 0.80, 0.95);   // Norte Lavanderia
-  addWall(wallsGroup, 5.70, 5.85, 0.80, 2.35);   // Este Lavanderia
-  addWall(wallsGroup, 5.85, 7.92, 2.20, 2.35);   // Norte Terraza
-  addWall(wallsGroup, 7.77, 7.92, 2.20, 13.43);  // Este Terraza (Muro H=2.50M)
-  addWall(wallsGroup, 0.00, 7.92, 13.28, 13.43); // Sur total
-  // Oeste total con vano puerta principal (z=2.45..3.35)
-  addWall(wallsGroup, 0.00, 0.15, 0.00, 2.45);
-  addWall(wallsGroup, 0.00, 0.15, 3.35, 13.43);
-  addWall(wallsGroup, 0.00, 0.15, 2.45, 3.35, WALL_H - 2.08, 2.08);
-  addDoor(wallsGroup, 0.15, 2.45, 0.90, 0, Math.PI / 2, 2.08, true);
+  addWall(wallsGroup, 3.37, 3.52, 0.15, 0.85);   // Este Cocina
+  addWall(wallsGroup, 3.37, 6.01, 0.70, 0.85);   // Norte Lavanderia
+  addWall(wallsGroup, 5.86, 6.01, 0.70, 2.35);   // Este Lavanderia
+  addWall(wallsGroup, 3.52, 6.01, 2.20, 2.35);   // Sur Lavanderia
+  addWall(wallsGroup, 0.00, 5.20, 13.27, 13.42); // Sur total
+  // Oeste total con puerta principal en z=2.95..3.85
+  addWall(wallsGroup, 0.00, 0.15, 0.00, 2.95);
+  addWall(wallsGroup, 0.00, 0.15, 3.85, 13.42);
+  addWall(wallsGroup, 0.00, 0.15, 2.95, 3.85, WALL_H - 2.08, 2.08);
+  addDoor(wallsGroup, 0.15, 2.95, 0.90, -Math.PI / 2, 2.08, true);
 
-  // Fachada Interior Este hacia Terraza (x=5.17..5.29)
-  addWall(wallsGroup, 3.52, 5.29, 2.23, 2.35);   // Sur Lavanderia detras TV
-  addBox(wallsGroup, 5.17, 5.29, 0.04, WALL_H, 2.35, 5.35, mats.glass); // Mampara Sala-Terraza
-  addBox(wallsGroup, 5.17, 5.29, 0.00, 0.04, 2.35, 5.35, mats.novaAlum);
-  addBox(wallsGroup, 5.17, 5.29, WALL_H - 0.04, WALL_H, 2.35, 5.35, mats.novaAlum);
-  addWall(wallsGroup, 5.17, 5.29, 5.35, 5.60);
-  addWall(wallsGroup, 5.17, 5.29, 5.60, 7.10, 0.85, 0); // Antepecho Dorm 2
-  addBox(wallsGroup, 5.21, 5.25, 0.85, WALL_H, 5.60, 7.10, mats.glass);
-  addWall(wallsGroup, 5.17, 5.29, 7.10, 10.50);
-  addBox(wallsGroup, 5.17, 5.29, 0.04, WALL_H, 10.50, 13.10, mats.glass); // Mampara Dorm 1-Terraza
-  addBox(wallsGroup, 5.17, 5.29, 0.00, 0.04, 10.50, 13.10, mats.novaAlum);
-  addWall(wallsGroup, 5.17, 5.29, 13.10, 13.28);
+  // 3. TABIQUES INTERIORES 1:1 CAD
+  // Cocina / Lavanderia paso
+  addWall(wallsGroup, 3.37, 3.52, 1.65, 2.35);
+  addDoor(wallsGroup, 3.37, 0.85, 0.80, -Math.PI / 2);
 
-  // 3. TABIQUES INTERIORES Y PUERTAS (1:1 ACOTADO C-101)
-  // Lavanderia puerta (z=1.10..1.90)
-  addWall(wallsGroup, 3.37, 3.52, 1.90, 2.35);
-  addDoor(wallsGroup, 3.52, 1.10, 0.80, 0, Math.PI / 2);
-  // Dorm 2 (z=5.35..7.46)
-  addWall(wallsGroup, 1.15, 5.17, 5.35, 5.47);
+  // Dorm 2 (x=1.27..5.05, z=5.47..7.34) con pasadizo Oeste 1.00 m (x=0.15..1.15)
+  addWall(wallsGroup, 1.15, 5.05, 5.35, 5.47);
   addWall(wallsGroup, 1.15, 1.27, 5.35, 6.50);
-  addWall(wallsGroup, 1.15, 5.17, 7.34, 7.46);
-  addDoor(wallsGroup, 1.27, 7.34, 0.80, 0, -Math.PI / 2);
-  // Bano 2 (z=7.46..8.79)
-  addWall(wallsGroup, 1.60, 1.72, 7.46, 7.80);
-  addWall(wallsGroup, 1.60, 1.72, 8.50, 8.91);
-  addWall(wallsGroup, 1.60, 5.17, 8.79, 8.91);
-  addDoor(wallsGroup, 1.72, 8.50, 0.70, 0, -Math.PI / 2);
-  // Bano 1 (z=8.91..10.21)
-  addWall(wallsGroup, 1.60, 1.72, 8.91, 9.40);
-  addWall(wallsGroup, 1.60, 5.17, 10.21, 10.33);
-  addDoor(wallsGroup, 1.72, 10.21, 0.75, 0, -Math.PI / 2);
-  // Puerta Dorm 1 en pasillo (x=0.15..1.25, z=8.91)
-  addWall(wallsGroup, 1.15, 1.60, 8.91, 9.03);
-  addDoor(wallsGroup, 0.15, 8.91, 0.85, 0, Math.PI / 2);
+  addDoor(wallsGroup, 1.27, 7.34, 0.82, Math.PI / 2);
+  addWall(wallsGroup, 1.15, 5.05, 7.34, 7.46);
 
-  // 4. COCINA, LAVANDERIA, BANOS Y MOBILIARIO
-  addLowerCabinetRow(furnitureGroup, 0.16, 0.76, 0.16, 2.25, 0.015, 0.86, "+X", 3, 1);
-  addBox(furnitureGroup, 0.16, 0.78, 0.86, 0.90, 0.16, 2.25, mats.quartz);
-  addLavaderoInox3D(furnitureGroup, 0.46, 1.15, 0.90, Math.PI / 2, 0.48, 0.40, 0.17);
-  addLowerCabinetRow(furnitureGroup, 0.78, 2.35, 0.16, 0.76, 0.015, 0.86, "+Z", 3, -1);
-  addBox(furnitureGroup, 0.76, 2.37, 0.86, 0.90, 0.16, 0.78, mats.quartz);
-  addEncimeraGasFDV60(furnitureGroup, 1.55, 0.46, 0.90, 0);
-  addHornoNeo20FDV(furnitureGroup, 1.55, 0.745, 0);
-  addCampanaFDVClass60(furnitureGroup, 1.55, 0.16, 1.56, 0);
-  addUpperCabinetRow(furnitureGroup, 0.80, 2.35, 0.16, 0.50, 1.56, 2.28, "+Z", 3);
-  addRefriNegra3D(furnitureGroup, 2.85, 0.52, 0, 0.72, 1.80, 0.64);
-  // Barra peninsula Cocina
-  addBox(furnitureGroup, 0.76, 2.55, 0.015, 0.86, 1.80, 2.35, mats.woodMelamine);
-  addBox(furnitureGroup, 0.74, 2.58, 0.86, 0.90, 1.78, 2.38, mats.quartz);
-  addDetailedBarstool(furnitureGroup, 1.35, 2.55, Math.PI);
-  addDetailedBarstool(furnitureGroup, 2.05, 2.55, Math.PI);
-  // Lavanderia (1 lavadora + lavarropa)
-  addBox(furnitureGroup, 3.85, 4.45, 0.015, 0.86, 0.98, 1.58, mats.porcelain);
-  addBox(furnitureGroup, 3.97, 4.33, 0.25, 0.61, 1.55, 1.60, mats.blackGlass);
-  addLavarropaAmazonas3D(furnitureGroup, 5.10, 1.25, 0);
+  // Bano 2 (x=1.84..4.48, z=7.46..8.79) + Ducto Este (x=4.60..5.05, z=7.46..8.79)
+  addWall(wallsGroup, 1.72, 1.84, 7.46, 8.91);
+  addWall(wallsGroup, 4.48, 4.60, 7.46, 8.79); // Muro Oeste Ducto
+  addWall(wallsGroup, 1.84, 5.05, 8.79, 8.91);
+  addDoor(wallsGroup, 1.84, 7.60, 0.72, 0);
 
-  // Sala-Comedor
-  addBox(furnitureGroup, 2.60, 4.95, 0.015, 0.024, 2.80, 5.15, mats.rug);
-  addDetailedSofa(furnitureGroup, 3.75, 4.75, 2.00, 0.84, Math.PI, mats.oakWood, mats.fabricCream);
-  addDetailedCoffeeTable(furnitureGroup, 3.75, 3.65, 0.28, 0.52, 0.36);
-  addDetailedTVConsole(furnitureGroup, 3.75, 2.58, 1.45, 0);
-  addDetailedDiningTable(furnitureGroup, 1.75, 3.85, 0.52, true);
-  addDetailedDiningChair(furnitureGroup, 1.25, 3.35, -Math.PI * 0.75);
-  addDetailedDiningChair(furnitureGroup, 2.25, 3.35,  Math.PI * 0.75);
-  addDetailedDiningChair(furnitureGroup, 1.25, 4.35, -Math.PI * 0.25);
-  addDetailedDiningChair(furnitureGroup, 2.25, 4.35,  Math.PI * 0.25);
+  // Bano 1 (x=1.39..5.05, z=8.91..10.21) + Puerta Dorm 1 en pasadizo (z=10.21)
+  addWall(wallsGroup, 1.27, 1.39, 8.91, 9.45);
+  addDoor(wallsGroup, 1.39, 10.21, 0.74, Math.PI / 2);
+  addWall(wallsGroup, 1.27, 5.05, 10.21, 10.33);
+  addDoor(wallsGroup, 0.15, 10.21, 0.90, -Math.PI / 2); // Ingreso Dorm 1
 
-  // Dorm 2 + Closets + Banos + Dorm 1
-  addBox(furnitureGroup, 1.27, 1.87, 0.015, 2.30, 5.47, 6.20, mats.closetWhite);
-  addDetailedBed(furnitureGroup, 4.05, 6.40, 1.05, 1.90, -Math.PI / 2, "left");
-  addDetailedVanity(furnitureGroup, 2.35, 8.50, 0.56, Math.PI, false);
-  addDetailedToilet(furnitureGroup, 3.35, 8.45, Math.PI);
-  addDetailedShowerX(furnitureGroup, 4.25, 7.47, 8.78, 5.15, 8.12);
-  addDetailedVanity(furnitureGroup, 2.40, 9.20, 0.56, 0, false);
-  addDetailedToilet(furnitureGroup, 3.45, 9.25, 0);
-  addDetailedShowerX(furnitureGroup, 4.25, 8.92, 10.20, 5.15, 9.56);
-  addBox(furnitureGroup, 0.15, 0.75, 0.015, 2.30, 11.25, 13.28, mats.closetWhite);
-  addBox(furnitureGroup, 4.57, 5.17, 0.015, 2.30, 11.25, 13.28, mats.closetWhite);
-  addDetailedBed(furnitureGroup, 2.66, 12.15, 1.62, 2.02, 0, "both");
+  // 4. MOBILIARIO Y EQUIPOS
+  addLowerCabinetRow(furnitureGroup, 0.95, 3.25, 0.16, 0.76, 0.015, 0.86, "+Z", 3, -1);
+  addBox(furnitureGroup, 0.93, 3.27, 0.86, 0.90, 0.16, 0.78, mats.quartz);
+  addEncimeraGasFDV60(furnitureGroup, 1.60, 0.46, 0.90, 0);
+  addHornoNeo20FDV(furnitureGroup, 1.60, 0.745, 0);
+  addCampanaFDVClass60(furnitureGroup, 1.60, 0.16, 1.56, 0);
+  addUpperCabinetRow(furnitureGroup, 0.95, 3.25, 0.16, 0.50, 1.56, 2.28, "+Z", 3);
+  addRefriNegra3D(furnitureGroup, 2.95, 0.48, 0, 0.72, 1.80, 0.64);
+  addLowerCabinetRow(furnitureGroup, 0.16, 0.76, 0.85, 2.25, 0.015, 0.86, "+X", 2, -1);
+  addBox(furnitureGroup, 0.16, 0.78, 0.86, 0.90, 0.85, 2.25, mats.quartz);
+  addLavaderoInox3D(furnitureGroup, 0.46, 1.45, 0.90, -Math.PI / 2, 0.48, 0.40, 0.17);
+  addLowerCabinetRow(furnitureGroup, 0.95, 2.65, 1.72, 2.32, 0.015, 0.86, "-Z", 2, 1);
+  addBox(furnitureGroup, 0.93, 2.67, 0.86, 0.90, 1.70, 2.33, mats.quartz);
+  addDetailedBarstool(furnitureGroup, 1.35, 2.60, 0);
+  addDetailedBarstool(furnitureGroup, 2.15, 2.60, 0);
+  addLavarropaAmazonas3D(furnitureGroup, 4.35, 1.25, 0);
+  addBox(furnitureGroup, 4.95, 5.55, 0.015, 0.86, 0.90, 1.50, mats.porcelain);
 
-  // Terraza Este equipada
-  addDetailedSofa(furnitureGroup, 6.50, 3.60, 1.90, 0.78, Math.PI, mats.oakWood, mats.fabricWarm);
-  addDetailedCoffeeTable(furnitureGroup, 6.50, 4.70, 0.25, 0.45, 0.34);
-  addDetailedPlant(furnitureGroup, 7.20, 2.80, 0.75, 0.02);
-  addDetailedPlant(furnitureGroup, 7.20, 12.60, 0.75, 0.02);
+  // Sala-Comedor (z=2.35..5.35)
+  addDetailedDiningTable(furnitureGroup, 1.85, 3.40, 0.56, true);
+  addDetailedDiningChair(furnitureGroup, 1.35, 2.90, -Math.PI * 0.75);
+  addDetailedDiningChair(furnitureGroup, 2.35, 2.90,  Math.PI * 0.75);
+  addDetailedDiningChair(furnitureGroup, 1.35, 3.90, -Math.PI * 0.25);
+  addDetailedDiningChair(furnitureGroup, 2.35, 3.90,  Math.PI * 0.25);
+  addBox(furnitureGroup, 2.75, 4.95, 0.015, 0.024, 3.00, 5.15, mats.rug);
+  addDetailedSofa(furnitureGroup, 3.85, 4.85, 1.95, 0.82, Math.PI, mats.oakWood, mats.fabricCream);
+  addDetailedCoffeeTable(furnitureGroup, 3.85, 3.85, 0.26, 0.48, 0.36);
 
-  addBox(roofGroup, 0.00, 5.29, WALL_H + 0.01, WALL_H + 0.09, 0.00, 13.43, mats.roofGlass);
+  // Dorm 2
+  addBox(furnitureGroup, 1.27, 1.87, 0.015, 2.30, 5.47, 6.50, mats.closetWhite);
+  addDetailedBed(furnitureGroup, 3.90, 6.15, 1.05, 1.90, -Math.PI / 2, "left");
+
+  // Bano 2
+  addDetailedVanity(furnitureGroup, 2.45, 8.50, 0.54, Math.PI, false);
+  addDetailedToilet(furnitureGroup, 3.25, 8.50, Math.PI);
+  addDetailedShowerZ(furnitureGroup, 8.12, 3.65, 4.48, 4.05, 7.48);
+
+  // Bano 1
+  addDetailedVanity(furnitureGroup, 2.45, 9.20, 0.56, 0, false);
+  addDetailedToilet(furnitureGroup, 3.25, 9.20, 0);
+  addDetailedShowerZ(furnitureGroup, 9.55, 4.05, 5.05, 4.55, 8.93);
+
+  // Dorm 1
+  addBox(furnitureGroup, 0.15, 0.75, 0.015, 2.30, 11.25, 13.27, mats.closetWhite);
+  addBox(furnitureGroup, 4.45, 5.05, 0.015, 2.30, 11.42, 13.27, mats.closetWhite);
+  addDetailedBed(furnitureGroup, 2.60, 12.20, 1.62, 2.02, Math.PI, "both");
+  // Muros Terraza Este (H=2.50M) + Mampara Sala hacia Terraza
+  addWall(wallsGroup, 6.01, 7.80, 2.20, 2.35);
+  addWall(wallsGroup, 7.65, 7.80, 2.20, 13.42);
+  addWall(wallsGroup, 5.20, 7.80, 13.27, 13.42);
+  addBox(wallsGroup, 5.05, 5.20, 0.04, WALL_H, 2.35, 5.35, mats.glass); // Mampara Sala-Terraza
+  addWall(wallsGroup, 5.05, 5.20, 5.35, 5.60);
+  addWall(wallsGroup, 5.05, 5.20, 5.60, 7.10, 0.85, 0);
+  addBox(wallsGroup, 5.09, 5.15, 0.85, WALL_H, 5.60, 7.10, mats.glass);
+  addWall(wallsGroup, 5.05, 5.20, 7.10, 10.60);
+  addWall(wallsGroup, 5.05, 5.20, 10.60, 12.90, 0.85, 0);
+  addBox(wallsGroup, 5.09, 5.15, 0.85, WALL_H, 10.60, 12.90, mats.glass);
+  addWall(wallsGroup, 5.05, 5.20, 12.90, 13.42);
+
+  // Mobiliario Lounge Terraza Este
+  addDetailedSofa(furnitureGroup, 6.45, 3.85, 1.85, 0.82, -Math.PI / 2, mats.oakWood, mats.fabricCream);
+  addDetailedCoffeeTable(furnitureGroup, 5.80, 3.85, 0.28, 0.45, 0.36);
+  addDetailedPlant(furnitureGroup, 7.20, 2.85, 0.85);
+  addDetailedPlant(furnitureGroup, 7.20, 12.75, 0.85);
+
+  addBox(roofGroup, 0.00, 7.80, WALL_H + 0.01, WALL_H + 0.09, 0.00, 13.42, mats.roofGlass);
   const roomLabels = [
     ["COCINA · LAV", "3.22 x 2.20 m", 1.75, 1.75, 1.25],
-    ["SALA - COMEDOR", "5.02 x 3.00 m", 2.75, 1.85, 3.85],
-    ["DORM. 2", "3.18 x 1.87 m", 3.55, 1.75, 6.40],
-    ["DORM. PRINCIPAL", "3.70 x 2.94 m", 2.66, 1.75, 11.80],
-    ["TERRAZA ESTE", "10.93 x 2.48 m", 6.53, 1.65, 7.50],
+    ["SALA - COMEDOR", "5.02 x 3.00 m", 2.60, 1.85, 3.85],
+    ["DORM. 2", "3.18 x 1.87 m", 3.40, 1.75, 6.40],
+    ["DORM. 1", "3.70 x 2.94 m", 2.60, 1.75, 11.80],
+    ["TERRAZA", "2.48 x 10.93 m", 6.45, 1.85, 7.80],
   ];
   for (const [t, d, lx, ly, lz] of roomLabels) {
     const sp = makeRoomLabelSprite(THREE, t, d);
@@ -981,7 +980,7 @@ export function createC101FlatModel(THREE) {
   return {
     root, level1Group, wallsGroup, furnitureGroup, roofGroup, labelsGroup,
     setMode, getMode: () => mode, playRiseAnimation, updateAnimation, setLabelsVisible, setRoofVisible,
-    dims: { width: 7.92, mainWidth: 5.17, length: 13.43, wallHeight: WALL_H, centerX: CX, centerZ: CZ },
+    dims: { width: 7.80, mainWidth: 5.20, length: 13.42, wallHeight: WALL_H, centerX: CX, centerZ: CZ },
   };
 }
 
