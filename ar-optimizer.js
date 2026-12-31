@@ -788,8 +788,8 @@ export function enableCinematicShowroom({
   sun.shadow.camera.right = 12.5;
   sun.shadow.camera.top = 12.5;
   sun.shadow.camera.bottom = -12.5;
-  sun.shadow.bias = -0.0004;
-  sun.shadow.normalBias = 0.028;
+  sun.shadow.bias = -0.0006;
+  sun.shadow.normalBias = 0.035;
   sun.shadow.radius = 4.5;
   scene.add(sun);
 
@@ -883,15 +883,18 @@ export function enableCinematicShowroom({
         o.castShadow = false;
         o.receiveShadow = false;
       } else {
+        if (o.geometry && !o.geometry.boundingBox) o.geometry.computeBoundingBox();
+        const bb = o.geometry && o.geometry.boundingBox;
+        const isThinFloor = bb && (bb.max.y - bb.min.y) <= 0.065 && Math.max(bb.max.x - bb.min.x, bb.max.z - bb.min.z) >= 0.40;
         o.receiveShadow = true;
-        o.castShadow = (o.material.roughness == null || o.material.roughness < 0.95);
+        o.castShadow = isThinFloor ? false : (o.material.roughness == null || o.material.roughness < 0.95);
       }
     });
   }
   if (sheetMesh) sheetMesh.receiveShadow = !isDuplex;
 
   // 4) Overlays opcionales de luz global / AO horneada en Blender Cycles
-  if (model && Array.isArray(aoMaps)) {
+  if (false && model && Array.isArray(aoMaps)) {
     for (const cfg of aoMaps) {
       const targetGrp = cfg.targetGroup || model.furnitureGroup || model.root;
       if (!targetGrp || targetGrp.getObjectByName(cfg.name)) continue;
