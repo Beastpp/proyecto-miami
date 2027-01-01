@@ -934,8 +934,8 @@ export function createA203FlatModel(THREE) {
     }
   }
 
-  addClosetMIAMI(furnitureGroup, 0.15, 4.18, 1.78, 2.38, "+Z", 7, 2.30); // Clóset Norte Dorm 1 (7 puertas)
-  addClosetMIAMI(furnitureGroup, 1.41, 2.01, 5.30, 7.00, "+X", 3, 2.30); // Clóset Oeste Dorm 2 (3 puertas)
+  addClosetMIAMI(furnitureGroup, 0.15, 4.18, 1.78, 2.38, "+Z", 7, 2.48); // Clóset Norte Dorm 1 (7 puertas piso a techo)
+  addClosetMIAMI(furnitureGroup, 1.41, 2.01, 5.30, 7.00, "+X", 3, 2.48); // Clóset Oeste Dorm 2 (3 puertas piso a techo)
 
   // =========================================================================
   // 5. BAÑOS COMPLETOS (30×60 BLANCO + SARDINEL + DOBLE MAMPARA + LED)

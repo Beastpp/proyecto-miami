@@ -913,7 +913,9 @@ export function createA201FlatModel(THREE) {
   addWindowSegment(wallsGroup, 5.88, 6.45, 5.11, 5.26, 1.65, WALL_H, 1); // Ventana alta B-2 hacia ducto
   addWall(wallsGroup, 6.45, 7.10, 5.11, 5.26);                        // Muro Norte B-2 tramo Este
   addWall(wallsGroup, 6.95, 7.10, 5.26, 7.85);                        // Muro Este B-2
-  addWall(wallsGroup, 5.73, 5.88, 6.08, 7.85);                        // Muro Oeste B-2 (vano puerta z=5.26..6.08)
+  addWall(wallsGroup, 5.73, 5.88, 5.26, 5.30);                        // Retorno NW B-2
+  addWall(wallsGroup, 5.73, 5.88, 6.00, 7.85);                        // Muro Oeste B-2 (vano puerta z=5.30..6.00)
+  addWall(wallsGroup, 5.73, 5.88, 5.30, 6.00, WALL_H - 2.08, 2.08);   // Dintel puerta B-2
   addWall(wallsGroup, 5.73, 7.10, 7.70, 7.85);                        // Muro Sur B-2
 
   // Balcón 3 + Mampara Sala-Comedor + Muro Este Sala + Ingreso Principal
@@ -945,7 +947,7 @@ export function createA201FlatModel(THREE) {
   addDoor(wallsGroup, 5.71, 4.72, 0.76, Math.PI / 2, 2.08, false, Math.PI); // Puerta Suite Dorm 1: vano -X (x=4.95..5.71), abre 90° Norte al ras muro Oeste B-1
   addDoor(wallsGroup, 4.71, 5.54, 0.76, Math.PI, 2.08, false, Math.PI / 2);     // Dorm 2: vano -Z, abre 90° Oeste
   addDoor(wallsGroup, 4.71, 5.72, 0.76, Math.PI, 2.08, false, -Math.PI / 2);    // Dorm 3: vano +Z, abre 90° Oeste
-  addDoor(wallsGroup, 5.73, 5.30, 0.68, 0, 2.08, false, -Math.PI / 2);          // Baño 2: vano +Z, abre 90° Este
+  addDoor(wallsGroup, 5.805, 5.30, 0.70, 0, 2.08, false, -Math.PI / 2);         // Baño 2: marco centrado en muro Oeste (x=5.805, z=5.30..6.00), hoja 90° Este al ras muro Norte
 
   // =========================================================================
   // 4. CLÓSETS MELAMINA BLANCA + TIRADORES ALUMINIO 3D (DORM 1, 2, 3)
@@ -970,9 +972,11 @@ export function createA201FlatModel(THREE) {
   addDetailedShowerZ(furnitureGroup, 3.62, 5.88, 7.08, 7.06, 4.04, "E");          // Regadera en muro Este sólido (NUNCA ventana!)
 
   // Baño 2 (x = 5.88..6.95, z = 5.26..7.70): Vanity Norte-Este, Inodoro medio, Ducha Sur con regadera en MURO ESTE sólido
-  addWallTilePanel(wallsGroup, 5.88, 5.896, 0.02, WALL_H - 0.04, 6.08, 7.70, mats.bathWallTile, 1.20, 1.20);
+  addWallTilePanel(wallsGroup, 5.88, 5.896, 0.02, WALL_H - 0.04, 6.00, 7.70, mats.bathWallTile, 1.20, 1.20);
+  addWallTilePanel(wallsGroup, 5.88, 5.896, 2.08, WALL_H - 0.04, 5.26, 6.00, mats.bathWallTile, 1.20, 1.20);
   addWallTilePanel(wallsGroup, 6.934, 6.95, 0.02, WALL_H - 0.04, 5.26, 7.70, mats.bathWallTile, 1.20, 1.20);
   addWallTilePanel(wallsGroup, 5.88, 6.95, 0.02, 1.65, 5.26, 5.276, mats.bathWallTile, 1.20, 1.20);
+  addWallTilePanel(wallsGroup, 6.45, 6.95, 1.65, WALL_H - 0.04, 5.26, 5.276, mats.bathWallTile, 1.20, 1.20);
   addWallTilePanel(wallsGroup, 5.88, 6.95, 0.02, WALL_H - 0.04, 7.684, 7.70, mats.bathWallTile, 1.20, 1.20);
   addDetailedVanity(furnitureGroup, 6.71, 5.68, 0.66, -Math.PI / 2, true);        // Muro Este
   addDetailedToilet(furnitureGroup, 6.64, 6.42, -Math.PI / 2);                    // Muro Este
@@ -1069,7 +1073,7 @@ export function createA201FlatModel(THREE) {
   addZocalo(wallsGroup, 4.831, 4.845, 3.02, 4.78, 0.07, mats.zocaloSPC);          // Exterior Este clóset Dorm 2
   addZocalo(wallsGroup, 4.831, 4.845, 6.48, 8.14, 0.07, mats.zocaloSPC);          // Exterior Este clóset Dorm 3
   addZocalo(wallsGroup, 5.715, 5.729, 2.84, 5.26, 0.07, mats.zocaloSPC);          // Exterior Oeste B-1 + Ducto (puerta B-1 libre)
-  addZocalo(wallsGroup, 5.715, 5.729, 6.08, 7.85, 0.07, mats.zocaloSPC);          // Exterior Oeste B-2 (puerta B-2 libre)
+  addZocalo(wallsGroup, 5.715, 5.729, 6.00, 7.85, 0.07, mats.zocaloSPC);          // Exterior Oeste B-2 (puerta B-2 libre)
 
   // Sala - Comedor + Foyer (sin cruzar mampara ni puerta principal/cocina)
   addZocalo(wallsGroup, 0.98, 4.83, 8.261, 8.275, 0.07, mats.zocaloSPC);          // Norte Sala (sin cruzar acceso al pasillo x=4.83..5.73!)

@@ -544,7 +544,7 @@ export function createA204FlatModel(THREE) {
   addLavarropaAmazonas3D(furnitureGroup, 6.12, 5.82, Math.PI);
 
   // Dormitorio Principal + Clóset
-  addClosetMIAMI(furnitureGroup, 2.50, 3.10, 7.08, 9.02, "+X", 4, 2.30);
+  addClosetMIAMI(furnitureGroup, 2.50, 3.10, 7.08, 9.02, "+X", 4, 2.48);
   addBox(furnitureGroup, 3.60, 6.08, 0.015, 0.024, 6.65, 8.75, mats.rug);
   addDetailedBed(furnitureGroup, 4.84, 7.98, 1.56, 1.96, 0, "both");
 
