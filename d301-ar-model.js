@@ -896,11 +896,15 @@ export function createD101FlatModel(THREE) {
   addWall(wallsGroup, 2.45, 2.57, 4.96, 5.60);     // Este Bano 1 tramo Norte (deja vano puerta 5.60..6.38)
   addDoor(wallsGroup, 2.45, 6.36, 0.76, Math.PI);  // Puerta Bano 1 abre 90° contra muro Sur
 
-  // Closets piso a techo + Banos + Cocina + Mobiliario Pro
-  addBox(furnitureGroup, 0.16, 1.55, 0.015, 2.30, 0.12, 0.67, mats.closetWhite); // Closet Norte Dorm 1
-  addBox(furnitureGroup, 0.16, 2.45, 0.015, 2.30, 4.41, 4.96, mats.closetWhite); // Closet Sur Dorm 1
-  addBox(furnitureGroup, 3.47, 5.35, 0.015, 2.30, 2.45, 3.00, mats.closetWhite); // Closet Sur Dorm 2
-  addBox(furnitureGroup, 7.17, 9.07, 0.015, 2.30, 3.16, 3.71, mats.closetWhite); // Closet Sur Dorm 3
+  // Tabiques laterales de cierre de closets Dorm 1 segun acotado
+  addWall(wallsGroup, 1.55, 1.67, 0.12, 0.67); // Tabique lateral Este Closet Norte Dorm 1
+  addWall(wallsGroup, 2.45, 2.57, 4.41, 4.96); // Tabique lateral Este Closet Sur Dorm 1 (continuidad muro Bano 1)
+
+  // Closets piso a techo (2.48m) + Banos + Cocina + Mobiliario Pro
+  addBox(furnitureGroup, 0.16, 1.55, 0.015, 2.48, 0.12, 0.67, mats.closetWhite); // Closet Norte Dorm 1
+  addBox(furnitureGroup, 0.16, 2.45, 0.015, 2.48, 4.41, 4.96, mats.closetWhite); // Closet Sur Dorm 1
+  addBox(furnitureGroup, 3.47, 5.35, 0.015, 2.48, 2.45, 3.00, mats.closetWhite); // Closet Sur Dorm 2
+  addBox(furnitureGroup, 7.17, 9.07, 0.015, 2.48, 3.16, 3.71, mats.closetWhite); // Closet Sur Dorm 3
 
   // Bano Visita (inodoro y ovalin contra muro Este x=8.55 mirando -X)
   addDetailedToilet(furnitureGroup, 8.20, 4.20, -Math.PI / 2);

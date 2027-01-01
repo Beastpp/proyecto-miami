@@ -895,10 +895,10 @@ export function createD101FlatModel(THREE) {
   addWall(wallsGroup, 14.79, 14.91, 6.28, 7.40); // Oeste tramo Norte (vano puerta 7.40..8.20)
   addDoor(wallsGroup, 14.91, 8.18, 0.76, 0);
 
-  // Closets piso a techo + Banos + Cocina + Mobiliario Pro (1:1 ACOTADO)
-  addBox(furnitureGroup, 13.56, 14.11, 0.015, 2.30, 2.27, 6.50, mats.closetWhite); // Closet Oeste corrido Dorm 1 hasta remate Sur
-  addBox(furnitureGroup, 11.90, 13.44, 0.015, 2.30, 3.81, 4.36, mats.closetWhite); // Closet Este Dorm 2 (puerta libre al Oeste!)
-  addBox(furnitureGroup, 8.65, 10.35, 0.015, 2.30, 4.48, 5.03, mats.closetWhite);  // Closet Sur Dorm 3
+  // Closets piso a techo (2.47m) + Banos + Cocina + Mobiliario Pro (1:1 ACOTADO)
+  addBox(furnitureGroup, 13.56, 14.11, 0.015, 2.47, 2.27, 6.50, mats.closetWhite); // Closet Oeste corrido Dorm 1 hasta remate Sur
+  addBox(furnitureGroup, 11.90, 13.44, 0.015, 2.47, 3.81, 4.36, mats.closetWhite); // Closet Este Estudio/Dorm 2 (puerta libre al Oeste!)
+  addBox(furnitureGroup, 8.65, 10.35, 0.015, 2.47, 4.48, 5.03, mats.closetWhite);  // Closet Sur Dorm 3
 
   // Bano Visita (ovalin en receso SW contra muro Oeste x=8.65; inodoro contra muro Norte z=5.15)
   addDetailedVanity(furnitureGroup, 8.95, 6.22, 0.50, Math.PI / 2, true);
@@ -915,6 +915,10 @@ export function createD101FlatModel(THREE) {
 
   // Lavanderia + Cocina (6.23..8.53, z = 2.27..6.52)
   addLavarropaAmazonas3D(furnitureGroup, 6.58, 2.55, Math.PI / 2);
+  // Lavadora frontal blanca en esquina NE junto a celosia
+  addBox(furnitureGroup, 7.92, 8.50, 0.015, 0.86, 2.34, 2.94, mats.porcelain);
+  addBox(furnitureGroup, 7.895, 7.925, 0.24, 0.62, 2.45, 2.83, mats.blackGlass);
+  addBox(furnitureGroup, 7.90, 7.93, 0.72, 0.83, 2.38, 2.90, mats.darkFrame);
   addLowerCabinetRow(furnitureGroup, 6.24, 6.84, 3.15, 5.80, 0.015, 0.86, "+X", 4, 3);
   addBox(furnitureGroup, 6.24, 6.86, 0.86, 0.90, 3.13, 5.82, mats.quartz);
   addWallTilePanel(furnitureGroup, 6.23, 6.252, 0.90, 1.62, 3.15, 5.80, mats.subwayTile, 0.81, 0.856);
@@ -938,8 +942,18 @@ export function createD101FlatModel(THREE) {
   addDetailedDiningChair(furnitureGroup, 3.86, 7.31, -Math.PI * 0.25);
   addDetailedDiningChair(furnitureGroup, 4.78, 7.31,  Math.PI * 0.25);
   addDetailedBed(furnitureGroup, 9.60, 2.78, 0.90, 1.88, -Math.PI / 2, "right");
-  addDetailedBed(furnitureGroup, 12.48, 2.78, 0.90, 1.88, Math.PI / 2, "left");
-  addDetailedBed(furnitureGroup, 15.65, 4.15, 1.62, 2.02, Math.PI / 2, "both");
+  // Dorm 2 ambientado como Estudio (escritorio roble, silla, laptop, lampara, repisas y alfombra)
+  addBox(furnitureGroup, 11.40, 12.90, 0.015, 0.024, 2.50, 3.65, mats.rug);
+  addBox(furnitureGroup, 11.14, 11.74, 0.72, 0.76, 2.55, 3.65, mats.oakWood);
+  addBox(furnitureGroup, 11.16, 11.72, 0.015, 0.72, 2.57, 2.61, mats.darkFrame);
+  addBox(furnitureGroup, 11.16, 11.72, 0.015, 0.72, 3.59, 3.63, mats.darkFrame);
+  addBox(furnitureGroup, 11.32, 11.58, 0.76, 0.78, 2.92, 3.28, mats.darkFrame);
+  addBox(furnitureGroup, 11.28, 11.31, 0.78, 1.04, 2.92, 3.28, mats.blackGlass);
+  addBox(furnitureGroup, 11.24, 11.42, 0.76, 1.05, 2.66, 2.82, mats.chrome);
+  addBox(furnitureGroup, 11.12, 11.36, 1.45, 1.48, 2.55, 3.65, mats.oakWood);
+  addBox(furnitureGroup, 11.12, 11.36, 1.80, 1.83, 2.55, 3.65, mats.oakWood);
+  addDetailedDiningChair(furnitureGroup, 12.08, 3.10, -Math.PI / 2);
+  addDetailedBed(furnitureGroup, 15.78, 4.15, 1.52, 1.92, Math.PI / 2, "both");
 
   // Zocalos 100% pegados a muro (SPC 0.07m / Ceramico 0.10m)
   addZocalo(wallsGroup, 2.55, 13.44, 8.188, 8.20, 0.07, mats.zocaloSPC);
@@ -955,7 +969,7 @@ export function createD101FlatModel(THREE) {
     ["SALA - COMEDOR", "6.02 x 3.56 m", 4.35, 1.85, 5.10],
     ["COCINA · LAV", "4.37 x 2.30 m", 7.38, 1.75, 4.40],
     ["DORM. 3", "2.60 x 2.35 m", 9.80, 1.75, 3.50],
-    ["DORM. 2", "2.32 x 2.09 m", 12.25, 1.75, 3.30],
+    ["ESTUDIO / DORM. 2", "2.32 x 2.09 m", 12.25, 1.75, 3.30],
     ["DORM. PRINCIPAL", "3.98 x 3.20 m", 15.20, 1.75, 4.30],
   ];
   for (const [t, d, lx, ly, lz] of roomLabels) {

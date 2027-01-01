@@ -380,8 +380,11 @@ export function createD502DuplexModel(THREE) {
       const handle = new THREE.Mesh(new THREE.BoxGeometry(0.12, 0.026, 0.085), mats.chrome);
       handle.position.set(width - 0.09, 0.98, 0); pivot.add(handle);
     } else {
-      for (const sz of [-0.042, 0.042]) {
-        const knob = new THREE.Mesh(new THREE.SphereGeometry(0.026, 12, 10), mats.chrome);
+      for (const sz of [-0.044, 0.044]) {
+        const rosette = new THREE.Mesh(new THREE.CylinderGeometry(0.032, 0.032, 0.014, 16), mats.chrome);
+        rosette.rotation.x = Math.PI / 2;
+        rosette.position.set(width - 0.09, 0.96, sz * 0.55); pivot.add(rosette);
+        const knob = new THREE.Mesh(new THREE.SphereGeometry(0.029, 14, 12), mats.chrome);
         knob.position.set(width - 0.09, 0.96, sz); pivot.add(knob);
       }
     }
