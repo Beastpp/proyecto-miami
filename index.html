@@ -17,10 +17,10 @@
     #btnOpenArC501[hidden] { display: none !important; }
   </style>
   <script defer src="https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.min.js"></script>
-  <script defer src="bundle.min.js?v=159"></script>
+  <script defer src="bundle.min.js?v=160"></script>
   <script defer src="minimap-float.js?v=2"></script>
   <script defer src="miami-locator.js?v=2"></script>
-  <script defer src="luxury-showroom.js?v=20"></script>
+  <script defer src="luxury-showroom.js?v=21"></script>
 </head>
 <body class="mode-towers sec-locked">
   <div class="sec-access-gate" id="secAccessGate" hidden>
@@ -136,9 +136,9 @@
       <div class="plan-title-sheet" id="planTitleSheet" aria-label="Resumen técnico del Departamento">
         <div class="sheet-heading">
           <div class="sheet-title-top">
-            <span class="panel-drag-handle" title="Arrastrar ficha resumen" aria-hidden="true">â‹®â‹®</span>
+            <span class="panel-drag-handle" title="Arrastrar ficha resumen" aria-hidden="true">⋮⋮</span>
             <h1 class="sheet-unit" id="sheetUnit">TORRE C · DPTO. C-501</h1>
-            <button type="button" class="panel-min-btn" id="btnMinTitleSheet" title="Minimizar / expandir resumen" aria-label="Minimizar resumen">â–¾</button>
+            <button type="button" class="panel-min-btn" id="btnMinTitleSheet" title="Minimizar / expandir resumen" aria-label="Minimizar resumen">▾</button>
           </div>
           <div class="sheet-meta-lines" id="sheetMetaLines">
             <span>TIPO DÚPLEX · 2 NIVELES</span>
@@ -593,13 +593,13 @@
     </section>
     <div class="solar-lab-panel" id="solarLabPanel" role="region" aria-label="Estudio Solar 3D Interactivo Lima">
       <div class="solar-lab-head">
-        <span class="panel-drag-handle" title="Arrastrar panel solar" aria-hidden="true">â‹®â‹®</span>
+        <span class="panel-drag-handle" title="Arrastrar panel solar" aria-hidden="true">⋮⋮</span>
         <span class="solar-bar-tag">☀️ SOLAR 3D · LIMA</span>
         <span class="solar-status-badge is-day" id="solarStatusBadge">Día</span>
         <span class="solar-telemetry">
           Elev: <strong id="solarElevVal">--°</strong> · Az: <strong id="solarAzimVal">--°</strong>
         </span>
-        <button type="button" class="panel-min-btn" id="btnMinSolarLab" title="Minimizar / expandir estudio solar" aria-label="Minimizar panel solar">â–¾</button>
+        <button type="button" class="panel-min-btn" id="btnMinSolarLab" title="Minimizar / expandir estudio solar" aria-label="Minimizar panel solar">▾</button>
       </div>
       <div class="solar-lab-body">
         <div class="solar-sliders-row">
@@ -1075,7 +1075,7 @@
   </div>
   <script>
     (function () {
-      var AR_MAP = {
+            var AR_MAP = {
         'A-P1':  { href: 'ar-a-p1.html', label: 'AR A-P1', title: 'Ver Áreas Comunes Piso 1 en Realidad Aumentada (Hoja Impresa)' },
         'A-201': { href: 'ar-a201.html', label: 'AR A-201', title: 'Ver Dpto. A-201 en Realidad Aumentada (Hoja Impresa)' },
         'A-301': { href: 'ar-a201.html', label: 'AR A-301', title: 'Ver Dpto. A-301 en Realidad Aumentada (Hoja Impresa)' },
@@ -1096,13 +1096,53 @@
         'A-502': { href: 'ar-a502.html', label: 'AR A-502', title: 'Ver Dpto. A-502 en Realidad Aumentada (Hoja Impresa)' },
         'A-503': { href: 'ar-a503.html', label: 'AR A-503', title: 'Ver Dpto. A-503 en Realidad Aumentada (Hoja Impresa)' },
         'A-504': { href: 'ar-a504.html', label: 'AR A-504', title: 'Ver Dpto. A-504 en Realidad Aumentada (Hoja Impresa)' },
+        'B-101': { href: 'ar-b101.html', label: 'AR B-101', title: 'Ver Dpto. B-101 en Realidad Aumentada (Hoja Impresa)' },
+        'B-102': { href: 'ar-b102.html', label: 'AR B-102', title: 'Ver Dpto. B-102 en Realidad Aumentada (Hoja Impresa)' },
+        'B-104': { href: 'ar-b104.html', label: 'AR B-104', title: 'Ver Dpto. B-104 en Realidad Aumentada (Hoja Impresa)' },
+        'B-201': { href: 'ar-b201.html', label: 'AR B-201', title: 'Ver Dpto. B-201 en Realidad Aumentada (Hoja Impresa)' },
+        'B-301': { href: 'ar-b201.html', label: 'AR B-301', title: 'Ver Dpto. B-301 en Realidad Aumentada (Hoja Impresa)' },
+        'B-401': { href: 'ar-b201.html', label: 'AR B-401', title: 'Ver Dpto. B-401 en Realidad Aumentada (Hoja Impresa)' },
         'B-202': { href: 'ar-b202.html', label: 'AR B-202', title: 'Ver Dpto. B-202 en Realidad Aumentada (Hoja Impresa)' },
         'B-302': { href: 'ar-b202.html', label: 'AR B-302', title: 'Ver Dpto. B-302 en Realidad Aumentada (Hoja Impresa)' },
         'B-402': { href: 'ar-b202.html', label: 'AR B-402', title: 'Ver Dpto. B-402 en Realidad Aumentada (Hoja Impresa)' },
+        'B-203': { href: 'ar-b203.html', label: 'AR B-203', title: 'Ver Dpto. B-203 en Realidad Aumentada (Hoja Impresa)' },
+        'B-303': { href: 'ar-b203.html', label: 'AR B-303', title: 'Ver Dpto. B-303 en Realidad Aumentada (Hoja Impresa)' },
         'B-204': { href: 'ar-b204.html', label: 'AR B-204', title: 'Ver Dpto. B-204 en Realidad Aumentada (Hoja Impresa)' },
         'B-304': { href: 'ar-b204.html', label: 'AR B-304', title: 'Ver Dpto. B-304 en Realidad Aumentada (Hoja Impresa)' },
+        'B-205': { href: 'ar-b205.html', label: 'AR B-205', title: 'Ver Dpto. B-205 en Realidad Aumentada (Hoja Impresa)' },
+        'B-305': { href: 'ar-b205.html', label: 'AR B-305', title: 'Ver Dpto. B-305 en Realidad Aumentada (Hoja Impresa)' },
+        'B-405': { href: 'ar-b205.html', label: 'AR B-405', title: 'Ver Dpto. B-405 en Realidad Aumentada (Hoja Impresa)' },
+        'B-501': { href: 'ar-b501.html', label: 'AR B-501', title: 'Ver Dpto. B-501 en Realidad Aumentada (Hoja Impresa)' },
+        'B-502': { href: 'ar-b502.html', label: 'AR B-502', title: 'Ver Dpto. B-502 en Realidad Aumentada (Hoja Impresa)' },
+        'B-503': { href: 'ar-b503.html', label: 'AR B-503', title: 'Ver Dpto. B-503 en Realidad Aumentada (Hoja Impresa)' },
         'B-504': { href: 'ar-b504.html', label: 'AR B-504', title: 'Ver Dpto. B-504 en Realidad Aumentada (Hoja Impresa)' },
+        'B-505': { href: 'ar-b505.html', label: 'AR B-505', title: 'Ver Dpto. B-505 en Realidad Aumentada (Hoja Impresa)' },
+        'C-101': { href: 'ar-c101.html', label: 'AR C-101', title: 'Ver Dpto. C-101 en Realidad Aumentada (Hoja Impresa)' },
+        'C-103': { href: 'ar-c103.html', label: 'AR C-103', title: 'Ver Dpto. C-103 en Realidad Aumentada (Hoja Impresa)' },
+        'C-105': { href: 'ar-c105.html', label: 'AR C-105', title: 'Ver Dpto. C-105 en Realidad Aumentada (Hoja Impresa)' },
+        'C-201': { href: 'ar-c201.html', label: 'AR C-201', title: 'Ver Dpto. C-201 en Realidad Aumentada (Hoja Impresa)' },
+        'C-301': { href: 'ar-c201.html', label: 'AR C-301', title: 'Ver Dpto. C-301 en Realidad Aumentada (Hoja Impresa)' },
+        'C-401': { href: 'ar-c201.html', label: 'AR C-401', title: 'Ver Dpto. C-401 en Realidad Aumentada (Hoja Impresa)' },
+        'C-202': { href: 'ar-c202.html', label: 'AR C-202', title: 'Ver Dpto. C-202 en Realidad Aumentada (Hoja Impresa)' },
+        'C-302': { href: 'ar-c202.html', label: 'AR C-302', title: 'Ver Dpto. C-302 en Realidad Aumentada (Hoja Impresa)' },
+        'C-402': { href: 'ar-c202.html', label: 'AR C-402', title: 'Ver Dpto. C-402 en Realidad Aumentada (Hoja Impresa)' },
+        'C-203': { href: 'ar-c203.html', label: 'AR C-203', title: 'Ver Dpto. C-203 en Realidad Aumentada (Hoja Impresa)' },
+        'C-303': { href: 'ar-c203.html', label: 'AR C-303', title: 'Ver Dpto. C-303 en Realidad Aumentada (Hoja Impresa)' },
+        'C-403': { href: 'ar-c203.html', label: 'AR C-403', title: 'Ver Dpto. C-403 en Realidad Aumentada (Hoja Impresa)' },
+        'C-204': { href: 'ar-c204.html', label: 'AR C-204', title: 'Ver Dpto. C-204 en Realidad Aumentada (Hoja Impresa)' },
+        'C-304': { href: 'ar-c204.html', label: 'AR C-304', title: 'Ver Dpto. C-304 en Realidad Aumentada (Hoja Impresa)' },
+        'C-404': { href: 'ar-c204.html', label: 'AR C-404', title: 'Ver Dpto. C-404 en Realidad Aumentada (Hoja Impresa)' },
+        'C-205': { href: 'ar-c205.html', label: 'AR C-205', title: 'Ver Dpto. C-205 en Realidad Aumentada (Hoja Impresa)' },
+        'C-305': { href: 'ar-c205.html', label: 'AR C-305', title: 'Ver Dpto. C-305 en Realidad Aumentada (Hoja Impresa)' },
+        'C-405': { href: 'ar-c205.html', label: 'AR C-405', title: 'Ver Dpto. C-405 en Realidad Aumentada (Hoja Impresa)' },
+        'C-206': { href: 'ar-c206.html', label: 'AR C-206', title: 'Ver Dpto. C-206 en Realidad Aumentada (Hoja Impresa)' },
+        'C-306': { href: 'ar-c206.html', label: 'AR C-306', title: 'Ver Dpto. C-306 en Realidad Aumentada (Hoja Impresa)' },
+        'C-406': { href: 'ar-c206.html', label: 'AR C-406', title: 'Ver Dpto. C-406 en Realidad Aumentada (Hoja Impresa)' },
         'C-501': { href: 'ar-c501.html', label: 'AR C-501', title: 'Ver Dpto. C-501 en Realidad Aumentada (Hoja Impresa)' },
+        'C-502': { href: 'ar-c502.html', label: 'AR C-502', title: 'Ver Dpto. C-502 en Realidad Aumentada (Hoja Impresa)' },
+        'C-503': { href: 'ar-c503.html', label: 'AR C-503', title: 'Ver Dpto. C-503 en Realidad Aumentada (Hoja Impresa)' },
+        'C-504': { href: 'ar-c504.html', label: 'AR C-504', title: 'Ver Dpto. C-504 en Realidad Aumentada (Hoja Impresa)' },
+        'C-505': { href: 'ar-c505.html', label: 'AR C-505', title: 'Ver Dpto. C-505 en Realidad Aumentada (Hoja Impresa)' },
         'D-101': { href: 'ar-d101.html', label: 'AR D-101', title: 'Ver Dpto. D-101 en Realidad Aumentada (Hoja Impresa)' },
         'D-102': { href: 'ar-d102.html', label: 'AR D-102', title: 'Ver Dpto. D-102 en Realidad Aumentada (Hoja Impresa)' },
         'D-201': { href: 'ar-d301.html', label: 'AR D-201', title: 'Ver Dpto. D-201 en Realidad Aumentada (Hoja Impresa)' },

@@ -939,6 +939,7 @@
     var roomBaseWorldDeg = null;
     var roomChangedAt = 0;
     var tmpDir = null;
+    var lastConeDeg = null;
 
     function getOrCreateCone(layer) {
       var cone = document.getElementById('minimapFovCone');
@@ -974,9 +975,12 @@
 
         if (!inRoom || !layer || !activeDot || !cam || !window.THREE) {
           var existing = document.getElementById('minimapFovCone');
-          if (existing) existing.style.display = 'none';
+          if (existing && existing.style.display !== 'none') existing.style.display = 'none';
           lastRoomKey = '';
           roomBaseWorldDeg = null;
+          lastConeDeg = null;
+          setTimeout(tick, 250);
+          return;
         } else {
           var cone = getOrCreateCone(layer);
           cone.style.display = 'block';
@@ -999,12 +1003,15 @@
           var basePlanDeg = getPlanBaseDeg(unitCode, roomId, roomTitle, isCommercial);
           var finalDeg = basePlanDeg + (worldDeg - 180);
           finalDeg = ((finalDeg % 360) + 360) % 360;
-          cone.style.transform = 'translate(-50%, -50%) rotate(' + finalDeg.toFixed(1) + 'deg)';
+          if (lastConeDeg === null || Math.abs(finalDeg - lastConeDeg) > 0.15) {
+            lastConeDeg = finalDeg;
+            cone.style.transform = 'translate(-50%, -50%) rotate(' + finalDeg.toFixed(1) + 'deg)';
+          }
         }
       } catch (_) {}
       requestAnimationFrame(tick);
     }
-    requestAnimationFrame(tick);
+    setTimeout(tick, 250);
   }
 
   function init() {
